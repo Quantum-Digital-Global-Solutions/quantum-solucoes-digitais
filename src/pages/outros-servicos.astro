@@ -1,0 +1,34 @@
+---
+/** Sites, landing pages e vídeos. Conteúdo em src/data/servicos.ts. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Abertura from '../components/servicos/Abertura.astro';
+import Sites from '../components/servicos/Sites.astro';
+import Paginas from '../components/servicos/Paginas.astro';
+import Videos from '../components/servicos/Videos.astro';
+import Pedido from '../components/servicos/Pedido.astro';
+import { PAGE } from '../data/servicos';
+---
+
+<BaseLayout title={PAGE.title} description={PAGE.description}>
+  <div class="serv">
+    <Abertura />
+    <Sites />
+    <Paginas />
+    <Videos />
+    <Pedido />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  @media (min-width: 861px) {
+    body .container { width: min(100% - clamp(48px, 7vw, 128px), 1680px); }
+  }
+  .serv .h2 { font-size: clamp(2.25rem, 5vw, 5rem); text-align: center; text-wrap: balance; }
+  .serv .sub { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.35vw, 1.5rem); line-height: 1.5; text-align: center; text-wrap: pretty; }
+  .serv .acao { margin-top: clamp(2rem, 3.4vw, 3.5rem); text-align: center; }
+  .serv .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #0a0a0a; color: #fff; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; transition: background 0.3s; }
+  .serv .go:hover { background: #333; }
+  .serv .go.w { background: #fff; color: #0a0a0a; }
+  .serv .go.w:hover { background: #dcdcdc; }
+  @media (max-width: 860px) { .serv .go { width: 100%; } }
+</style>

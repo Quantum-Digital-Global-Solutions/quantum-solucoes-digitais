@@ -1,0 +1,210 @@
+---
+/**
+ * Editor aberto: fotos reais do Sítio Hotel entram na linha do tempo e ganham corte, movimento, cor,
+ * legenda e trilha; no fim, o vídeo pronto toca na prévia. `dur` acompanha as cenas de sitio.mp4.
+ */
+const D = '/images/servicos/edicao/';
+const clipes = [
+  { n: 1, nome: 'entrada', dur: 1.4, pos: '50% 50%', leg: 'Pode entrar' },
+  { n: 2, nome: 'cafe', dur: 1.6, pos: '60% 50%', leg: 'O café já está na mesa' },
+  { n: 3, nome: 'piscina', dur: 1.5, pos: '45% 50%', leg: 'A piscina é logo ali' },
+  { n: 4, nome: 'jardim', dur: 1.4, pos: '82% 50%', leg: 'E o pet vem junto' },
+  { n: 5, nome: 'fachada', dur: 1.9, pos: '38% 50%', leg: 'Sítio Hotel' },
+];
+const passos = ['Fotos soltas', 'Cortes', 'Movimento', 'Cor', 'Legenda', 'Trilha', 'Vídeo pronto'];
+const onda = Array.from({ length: 110 }, (_, i) => Math.round(18 + 78 * Math.abs(Math.sin(i * 0.83) * Math.cos(i * 0.27))));
+---
+<div class="ed" data-ed data-p="0">
+  <div class="topo">
+    <div class="bin" aria-hidden="true">
+      <p>Fotos do Sítio Hotel</p>
+      <div>{clipes.map((c) => <figure data-foto><img src={`${D}${c.n}.webp`} alt="" width="1300" height="975" loading="lazy" decoding="async" /><figcaption>{c.nome}.jpg</figcaption></figure>)}</div>
+    </div>
+    <div class="tela">
+      <div class="previa" data-previa>
+        {clipes.map((c) => <img src={`${D}${c.n}.webp`} style={`object-position:${c.pos}`} alt="" width="1300" height="975" loading="lazy" decoding="async" data-cena />)}
+        <img class="cor" src={`${D}3.webp`} style="object-position:45% 50%" alt="" width="1300" height="975" loading="lazy" decoding="async" />
+        <p class="lg" aria-hidden="true"><span>A</span> <span>piscina</span><br /><span>é</span> <span>logo</span> <b>ali</b></p>
+        <video data-final muted playsinline preload="none" poster="/images/servicos/sitio-v.webp" width="540" height="1148" aria-label="Vídeo pronto do Sítio Hotel"><source src="/videos/sitio.mp4" type="video/mp4" /></video>
+        <span class="quadro" aria-hidden="true"></span>
+      </div>
+    </div>
+    <ol class="passos">{passos.map((p, k) => <li><button type="button" data-ir={k} aria-pressed={k === 0 ? 'true' : 'false'}>{p}</button></li>)}</ol>
+  </div>
+  <div class="linha" aria-hidden="true" data-linha>
+    <div class="regua">{Array.from({ length: 9 }, (_, i) => <i>{`0:0${i}`}</i>)}</div>
+    <div class="v">{clipes.map((c) => <div class="cl" data-cl style={`--d:${c.dur}`}><i style={`background-image:url(${D}${c.n}.webp)`} /><u /><u /></div>)}</div>
+    <div class="t">{clipes.map((c, k) => <div style={`--d:${c.dur};--k:${k}`}><span>{c.leg}</span></div>)}</div>
+    <div class="a">{onda.map((h, k) => <i style={`--h:${h}%;--k:${k}`} />)}</div>
+    <span class="ag" data-ag></span>
+  </div>
+  <span class="mao" data-mao aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 2.5 19.5 14l-6.6.7 3.7 6.6-2.7 1.4-3.6-6.7L5.6 20.600Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round" /></svg></span>
+</div>
+<script>
+  const ed = document.querySelector<HTMLElement>('[data-ed]');
+  if (ed) {
+    const um = <T extends HTMLElement>(s: string) => ed.querySelector<T>(s)!, todos = <T extends HTMLElement>(s: string) => [...ed.querySelectorAll<T>(s)];
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fotos = todos('[data-foto]'), cenas = todos('[data-cena]'), cls = todos('[data-cl]'), bts = todos('[data-ir]');
+    const mao = um('[data-mao]'), ag = um('[data-ag]'), fim = um<HTMLVideoElement>('[data-final]'), previa = um('[data-previa]'), linha = um('[data-linha]');
+    let vez = 0, raf = 0, visivel = false, atual = 0;
+    const espera = (ms: number, v: number) => new Promise<void>((ok, nao) => setTimeout(() => (v === vez ? ok() : nao()), ms));
+    const cena = (k: number) => cenas.forEach((c, i) => c.classList.toggle('on', i === k));
+    const leva = (el: Element, ms: number, fx = 0.5, fy = 0.5) => {
+      const a = ed.getBoundingClientRect(), b = el.getBoundingClientRect();
+      mao.style.transitionDuration = `${ms}ms`;
+      mao.style.transform = `translate(${b.left - a.left + b.width * fx}px, ${b.top - a.top + b.height * fy}px)`;
+    };
+    const passo = (p: number) => { atual = p; ed.dataset.p = String(p); bts.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === p)); b.classList.toggle('foi', i < p); }); };
+    const enche = (n: number) => { cls.forEach((c, i) => c.classList.toggle('on', i < n)); fotos.forEach((f, i) => f.classList.toggle('usada', i < n)); };
+    const agulha = (q: number) => (ag.style.transform = `translateX(${q * linha.clientWidth}px)`);
+
+    /* cada passo parte do estado em que o anterior terminou, então dá para começar de qualquer um */
+    const roda = async (p: number, segue: boolean) => {
+      const v = ++vez;
+      cancelAnimationFrame(raf);
+      fim.pause();
+      mao.classList.remove('pega');
+      try {
+        for (;;) {
+          passo(p);
+          if (p === 0) {
+            enche(0); cena(-1); agulha(0);
+            await espera(500, v);
+            for (let k = 0; k < fotos.length; k++) {
+              leva(fotos[k], 260); await espera(290, v);
+              mao.classList.add('pega'); mao.style.backgroundImage = `url(${fotos[k].querySelector('img')!.currentSrc})`;
+              leva(cls[k], 330); await espera(340, v);
+              mao.classList.remove('pega'); enche(k + 1); cena(k); await espera(170, v);
+            }
+            await espera(500, v);
+          } else {
+            enche(5);
+            if (p < 6) { cena(2); agulha(0.47); }
+            if (p === 1) {
+              for (let k = 0; k < 5; k++) { cena(k); leva(cls[k], 160, 1, 0.5); agulha((k + 0.6) / 5); cls[k].classList.remove('corta'); void cls[k].offsetWidth; cls[k].classList.add('corta'); await espera(330, v); }
+              cena(2); agulha(0.47); await espera(600, v);
+            } else if (p === 2) { leva(previa, 400, 0.6, 0.55); await espera(2000, v); }
+            else if (p === 3) { leva(previa, 300, 0.05, 0.6); await espera(350, v); leva(previa, 1100, 0.95, 0.6); await espera(1700, v); }
+            else if (p === 4) { leva(previa, 400, 0.72, 0.82); await espera(2300, v); }
+            else if (p === 5) { leva(linha, 1300, 0.96, 0.85); await espera(2100, v); }
+            else {
+              fim.currentTime = 0;
+              await fim.play().catch(() => {});
+              const f = () => { if (v !== vez) return; if (fim.duration) agulha(fim.currentTime / fim.duration); if (!fim.ended) raf = requestAnimationFrame(f); };
+              f();
+              await espera(8600, v);
+            }
+          }
+          if (!segue && p === 6) return;
+          p = (p + 1) % 7;
+        }
+      } catch { /* outro passo assumiu */ }
+    };
+    if (parado) { enche(5); cena(2); passo(6); fim.controls = true; }
+    else {
+      bts.forEach((b, k) => b.addEventListener('click', () => roda(k, true)));
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting === visivel) return;
+        visivel = e.isIntersecting;
+        if (visivel) { fim.preload = 'auto'; roda(atual === 6 ? 0 : atual, true); } else { vez++; fim.pause(); }
+      }, { threshold: 0.35 }).observe(ed);
+    }
+  }
+</script>
+<style>
+  .ed { --am: #ffd23c; position: relative; margin-top: clamp(2.25rem, 3.6vw, 3.5rem); padding: clamp(12px, 1.3vw, 22px); border-radius: 26px; background: #131315; color: #fff; overflow: hidden; }
+  .topo { --ph: clamp(330px, calc(100svh - 350px), 640px); display: grid; grid-template-columns: 1.05fr auto 1fr; gap: clamp(16px, 2.6vw, 48px); height: var(--ph); }
+  .bin { min-width: 0; display: flex; flex-direction: column; }
+  .bin p { font-size: 0.9375rem; font-weight: 600; }
+  .bin > div { flex: 1; min-height: 0; margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  figure { min-width: 0; min-height: 0; display: flex; flex-direction: column; transition: opacity 0.3s; }
+  figure img { flex: 1; min-height: 0; width: 100%; object-fit: cover; border-radius: 10px; filter: saturate(0.62) brightness(0.92) contrast(0.92); }
+  figure:first-child { grid-row: span 2; }
+  figcaption { margin-top: 5px; font-size: 0.75rem; color: #b9b9bd; }
+  .usada { opacity: 0.35; }
+
+  .tela { display: grid; place-items: center; }
+  .previa { position: relative; height: var(--ph); aspect-ratio: 540 / 1040; overflow: hidden; border-radius: 16px; background: #000; container-type: inline-size; }
+  /* foto solta: deitada, sobrando preto; depois do corte ela preenche o quadro vertical */
+  .previa img { position: absolute; left: 0; top: 34%; width: 100%; height: 32%; object-fit: cover; opacity: 0; filter: saturate(0.62) brightness(0.92) contrast(0.92); }
+  .previa img.on { opacity: 1; }
+  .ed:not([data-p='0']) .previa img { top: 0; height: 100%; }
+  [data-p='1'] .previa img.on { animation: soco 0.32s var(--ease-emphasis); }
+  .previa .cor { filter: saturate(1.18) contrast(1.05); clip-path: inset(0 100% 0 0); }
+  [data-p='3'] .cor, [data-p='4'] .cor, [data-p='5'] .cor { opacity: 1; clip-path: inset(0); }
+  [data-p='3'] .cor { transition: clip-path 1.1s 0.35s linear; }
+  [data-p='2'] .previa img.on { animation: zoom 1.9s var(--ease-standard) forwards; }
+  [data-p='3'] .previa img, [data-p='4'] .previa img, [data-p='5'] .previa img { transform: scale(1.22); }
+  [data-p='5'] .previa .cor { animation: bate 0.52s 4 ease-out; }
+  .quadro { position: absolute; inset: 0; border: 2px solid transparent; border-radius: 16px; transition: border-color 0.3s; }
+  [data-p='2'] .quadro { border-color: var(--am); }
+  .lg { position: absolute; left: 6%; right: 6%; bottom: 17%; text-align: center; font-size: 12cqw; font-weight: 700; line-height: 1.06; letter-spacing: -0.04em; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55); opacity: 0; }
+  .lg > :not(br) { display: inline-block; }
+  .lg b { padding: 0 0.16em 0.04em; border-radius: 0.16em; background: var(--am); color: #14210f; text-shadow: none; }
+  [data-p='4'] .lg, [data-p='5'] .lg { opacity: 1; }
+  [data-p='4'] .lg > * { animation: pula 0.42s var(--ease-emphasis) backwards; }
+  [data-p='4'] .lg > span:nth-of-type(1) { animation-delay: 0.45s; } [data-p='4'] .lg > span:nth-of-type(2) { animation-delay: 0.6s; } [data-p='4'] .lg > span:nth-of-type(3) { animation-delay: 0.78s; } [data-p='4'] .lg > span:nth-of-type(4) { animation-delay: 0.92s; } [data-p='4'] .lg > b { animation-delay: 1.1s; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  [data-p='6'] video { opacity: 1; }
+
+  .passos { align-self: center; display: grid; gap: clamp(2px, 0.8svh, 10px); }
+  .passos button { display: block; padding: 5px 0; text-align: left; font-size: clamp(1.25rem, min(2.5vw, 4.6svh), 2.75rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; color: #77777c; transition: color 0.35s, transform 0.5s var(--ease-emphasis); }
+  .passos button.foi { color: #b9b9bd; }
+  .passos button:hover { color: #fff; }
+  .passos [aria-pressed='true'] { color: var(--am); transform: translateX(10px); }
+
+  .linha { position: relative; margin-top: clamp(12px, 1.5vw, 22px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .regua { display: flex; justify-content: space-between; padding-right: 2%; font-size: 0.6875rem; color: #8e8e94; }
+  .regua i { font-style: normal; }
+  .v, .t { display: flex; gap: 3px; }
+  .v { height: 46px; border-radius: 8px; background: #1e1e21; }
+  .cl { position: relative; flex: 1 1 0; min-width: 0; opacity: 0; transform: scale(0.86); transition: flex-grow 0.7s var(--ease-emphasis), opacity 0.2s, transform 0.35s var(--ease-emphasis); }
+  .cl.on { opacity: 1; transform: none; }
+  .ed:not([data-p='0']) .cl { flex-grow: var(--d); }
+  .cl i { position: absolute; inset: 0; border-radius: 7px; background-size: auto 100%; filter: saturate(0.6) brightness(0.9); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); transition: filter 0.8s 0.5s; }
+  [data-p='3'] .cl i, [data-p='4'] .cl i, [data-p='5'] .cl i, [data-p='6'] .cl i { filter: saturate(1.15); }
+  .cl::after { content: ''; position: absolute; z-index: 1; top: -5px; bottom: -5px; right: -2px; width: 2px; background: var(--am); opacity: 0; }
+  .cl.corta::after { animation: lamina 0.5s; }
+  .cl u { position: absolute; bottom: 7px; left: 14%; width: 9px; height: 9px; rotate: 45deg; background: #fff; box-shadow: 0 0 0 1px #111; scale: 0; transition: scale 0.4s 0.2s var(--ease-emphasis); }
+  .cl u + u { left: auto; right: 14%; transition-delay: 0.5s; }
+  .ed:not([data-p='0'], [data-p='1']) .cl u { scale: 1; }
+  .t { height: 26px; border-radius: 7px; background: #1e1e21; }
+  .t div { flex: var(--d) 1 0; min-width: 0; display: flex; align-items: center; padding: 0 9px; border-radius: 6px; background: var(--am); color: #14210f; font-size: 0.75rem; font-weight: 600; clip-path: inset(0 100% 0 0 round 6px); transition: clip-path 0.4s calc(var(--k) * 0.16s) var(--ease-emphasis); }
+  .t span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  [data-p='4'] .t div, [data-p='5'] .t div, [data-p='6'] .t div { clip-path: inset(0 round 6px); }
+  .a { display: flex; align-items: center; gap: 2px; height: 30px; padding: 0 5px; border-radius: 7px; background: #1e1e21; overflow: hidden; }
+  .a i { flex: 1; min-width: 1px; height: var(--h); border-radius: 2px; background: #56cfa8; transform: scaleY(0); transition: transform 0.35s calc(var(--k) * 11ms) var(--ease-emphasis); }
+  [data-p='5'] .a i, [data-p='6'] .a i { transform: none; }
+  .ag { position: absolute; top: 12px; bottom: -4px; left: 0; width: 2px; background: #fff; }
+  .ag::before { content: ''; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top-color: #fff; }
+
+  .mao { position: absolute; z-index: 5; left: 0; top: 0; transition: transform 0.3s cubic-bezier(0.45, 0, 0.3, 1); pointer-events: none; background: 0 0 / 0 0 no-repeat; }
+  .mao.pega { width: 116px; height: 74px; border-radius: 8px; background-size: cover; background-position: center; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6); outline: 2px solid var(--am); margin: -20px 0 0 -30px; }
+  .mao.pega svg { margin: 20px 0 0 30px; }
+  .mao svg { display: block; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5)); }
+  [data-p='6'] .mao { opacity: 0; transition: opacity 0.3s; }
+  @keyframes soco { from { transform: scale(1.3); } }
+  @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.22); } }
+  @keyframes bate { 0% { transform: scale(1.29); } 100% { transform: scale(1.22); } }
+  @keyframes pula { from { opacity: 0; transform: translateY(0.6em) scale(0.7); } }
+  @keyframes lamina { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+
+  @media (max-width: 860px) {
+    .ed { border-radius: 20px; }
+    .topo { --ph: min(104vw, calc(100svh - 380px)); height: auto; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .previa { height: max(300px, var(--ph)); }
+    .bin > div { grid-template-columns: repeat(5, 1fr); grid-template-rows: 52px; gap: 6px; margin-top: 8px; }
+    figure:first-child { grid-row: auto; }
+    figcaption { display: none; }
+    .passos { order: -1; position: relative; width: 100%; height: 40px; }
+    .passos li { position: absolute; inset: 0; pointer-events: none; }
+    .passos button { width: 100%; text-align: center; font-size: 1.625rem; opacity: 0; transform: none !important; }
+    .passos [aria-pressed='true'] { opacity: 1; }
+    .t span { font-size: 0.6875rem; }
+    .t div { padding: 0 5px; }
+    .regua i:nth-child(even), .a i:nth-child(3n), .a i:nth-child(3n + 1) { display: none; }
+    .mao.pega { width: 78px; height: 52px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mao { display: none; } .ed * { transition: none !important; animation: none !important; } }
+</style>

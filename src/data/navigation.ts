@@ -23,7 +23,7 @@ export const SOLUTION_LINKS: NavLink[] = [
   { label: 'Imobiliárias e corretores', href: '/solucoes-para-imobiliarias' },
   { label: 'Hotéis, pousadas e Airbnb', href: '/solucoes-para-hospedagem' },
   { label: 'Posicionamento digital', href: '/#posicionamento' },
-  { label: 'Outras soluções digitais', href: '/solucoes-sob-medida' },
+  { label: 'Outras soluções digitais', href: '/outros-servicos' },
 ];
 
 export const NAV: NavItem[] = [

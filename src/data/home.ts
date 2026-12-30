@@ -104,7 +104,7 @@ export const solutions = {
       tag: 'Tecnologia sob medida',
       icon: 'sparkles',
       text: 'Além de fortalecer sua presença digital, desenvolvemos ferramentas e automações sob medida para simplificar processos, agilizar o atendimento e devolver tempo ao seu negócio.',
-      href: '/solucoes-sob-medida',
+      href: '/outros-servicos',
       cta: 'Explore as possibilidades',
     },
   ] satisfies { title: string; tag: string; icon: IconName; text: string; href: string; cta: string }[],
@@ -145,7 +145,7 @@ export const specialization = {
       'Nem todo desafio cabe em uma solução pronta.',
       'Criamos soluções digitais para empresas e profissionais de diferentes áreas, partindo da necessidade real do negócio. Presença digital, sites, funis, automações, ferramentas personalizadas e outras estruturas pensadas para resolver problemas específicos.',
     ],
-    href: '/solucoes-sob-medida',
+    href: '/outros-servicos',
     cta: 'Conheça as Soluções sob Medida',
   },
 };
@@ -164,7 +164,7 @@ export const custom = {
     { title: 'Ferramentas sob medida', text: 'Tenha funcionalidades desenvolvidas especificamente para as necessidades da sua operação.' },
     { title: 'Experiências digitais interativas', text: 'Facilite pedidos, agendamentos, cadastros e outras interações com seus clientes.' },
   ],
-  more: { label: 'Explore as possibilidades', href: '/solucoes-sob-medida' },
+  more: { label: 'Explore as possibilidades', href: '/outros-servicos' },
 };
 
 /* 7. PORTFÓLIO — briefing §10; conteúdo em src/data/portfolio.ts */

@@ -56,7 +56,7 @@ export const solutions = [
   {
     id: 'outras', kicker: 'Outras soluções digitais', title: 'Você traz a ideia, a gente dá forma',
     text: 'Landing pages, sites completos, vídeos editados para especialistas e imobiliárias, e ferramentas sob medida, como guias e cardápios digitais.',
-    cta: 'Conheça as soluções', href: '/solucoes-sob-medida', rgb: '201, 160, 99',
+    cta: 'Conheça as soluções', href: '/outros-servicos', rgb: '201, 160, 99',
   },
 ];
 
@@ -85,7 +85,7 @@ export const bioCards = [
   { id: 'imoveis', guide: 'Trabalha com imóveis?', title: 'Desperte o desejo do seu comprador', cta: 'Quero vender meus imóveis', href: '/solucoes-para-imobiliarias', rgb: '226, 120, 50' },
   { id: 'hotel', guide: 'Tem hotel, pousada ou Airbnb?', title: 'Posicione sua hospedagem de forma estratégica para vender mais', cta: 'Quero atrair hóspedes', href: '/solucoes-para-hospedagem', rgb: '232, 178, 20' },
   { id: 'posicao', guide: 'É especialista ou tem uma empresa?', title: 'Posicione seu negócio no digital e seja visto pelo valor que tem', cta: 'Quero me posicionar', href: W(`${ig}Quero conversar sobre o posicionamento digital do meu negócio.`), rgb: '190, 48, 78' },
-  { id: 'outras', guide: 'Precisa de outra solução?', title: 'Site, página de vendas e edição de vídeos', cta: 'Ver possibilidades', href: '/solucoes-sob-medida', rgb: '201, 160, 99' },
+  { id: 'outras', guide: 'Precisa de outra solução?', title: 'Site, página de vendas e edição de vídeos', cta: 'Ver possibilidades', href: '/outros-servicos', rgb: '201, 160, 99' },
   { id: 'quantum', guide: 'Quer saber quem somos?', title: 'Conheça a Quantum', cta: 'Visitar o site', href: '/', rgb: '255, 255, 255' },
 ];
 export const bioWhatsapp = W(`${ig}Gostaria de conversar sobre o meu negócio.`);

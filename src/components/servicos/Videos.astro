@@ -1,0 +1,69 @@
+---
+/** Vídeos: um editor aberto mostra a edição acontecendo; depois, o portfólio. */
+import { videoTypes, verticals, horizontal, quote } from '../../data/servicos';
+import Icon from '../Icon.astro';
+import Editor from './Editor.astro';
+const dev = import.meta.env.DEV;
+const vs = verticals.map((v, k) => ({ v, k })).filter(({ v }) => v || dev);
+---
+<section class="section vi" id="videos" data-tone="1" aria-labelledby="vi-title">
+  <div class="container">
+    <h2 class="h2" id="vi-title" data-split>Edição de vídeos e criação com IA</h2>
+    <p class="sub rv">Você envia o material bruto e recebe o vídeo pronto para publicar. <br class="quebra" />Ou criamos uma produção inteira com inteligência artificial, sem precisar de filmagem.</p>
+
+    <div class="rv"><Editor /></div>
+
+    <div class="para rv">
+      <h3>Criamos vídeos para cada objetivo</h3>
+      <ul>{videoTypes.map((v) => <li><strong>{v.t}</strong><span>{v.d}</span></li>)}</ul>
+    </div>
+
+    <div class="port">
+      <div class:list={['cels', `n${vs.length}`]}>
+        {vs.map(({ v, k }) => v ? (
+          <div class="cel rv"><video data-toca muted loop playsinline preload="none" poster={v.poster} width="540" height="1148" aria-label={v.alt}><source src={v.src} type="video/mp4" /></video></div>
+        ) : <div class="cel vaga rv"><p><b>Vídeo {k + 1}</b>Espaço reservado para vídeo vertical</p></div>)}
+      </div>
+    </div>
+    {(horizontal || dev) && (
+      <div class="hz rv">{horizontal ? <video data-toca muted loop playsinline preload="none" poster={(horizontal as any).poster} aria-label={(horizontal as any).alt}><source src={(horizontal as any).src} type="video/mp4" /></video> : <div class="vaga"><p><b>Vídeo horizontal</b>Espaço reservado para um vídeo deitado, como institucional ou comercial</p></div>}</div>
+    )}
+    <p class="modo rv">Contrate <strong>vídeos individuais</strong> ou <strong>pacotes de edição</strong>, de acordo com a sua necessidade</p>
+    <p class="acao rv"><a class="go" href={quote.video} target="_blank" rel="noopener" data-mag>Solicite um orçamento <Icon name="arrow" /></a></p>
+  </div>
+</section>
+<script>
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!parado) {
+    const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.25 });
+    document.querySelectorAll<HTMLVideoElement>('.vi [data-toca]').forEach((v) => vio.observe(v));
+  }
+</script>
+<style>
+  .para { margin-top: clamp(3.5rem, 5.5vw, 5.5rem); }
+  .para h3 { font-size: clamp(1.5rem, 2.1vw, 2.25rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; text-align: center; }
+  .para ul { margin-top: clamp(1.5rem, 2.4vw, 2.5rem); display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px clamp(20px, 2.4vw, 44px); }
+  .para li { padding-top: 18px; border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+  .para strong { display: block; font-size: clamp(1.125rem, 1.35vw, 1.5rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; }
+  .para span { display: block; margin-top: 6px; font-size: clamp(1rem, 1.1vw, 1.1875rem); line-height: 1.45; color: #55555a; text-wrap: pretty; }
+  @media (max-width: 1100px) { .para ul { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .para ul { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+  .port { margin-top: clamp(3rem, 5vw, 5.5rem); }
+  /* três celulares inteiros na tela, limitados pela altura da janela */
+  .cels { --pw: clamp(190px, min(25vw, calc((100svh - 150px) * 0.478)), 380px); display: flex; justify-content: center; gap: clamp(20px, 4vw, 76px); }
+  .cel { flex: none; width: var(--pw); aspect-ratio: 540 / 1130; overflow: hidden; border: calc(var(--pw) * 0.03) solid #0b0b0c; border-radius: calc(var(--pw) * 0.15); background: #0b0b0c; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.3); }
+  video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .vaga { display: grid; place-items: center; padding: 14px; background: repeating-linear-gradient(135deg, #1e1e1e 0 14px, #181818 14px 28px); color: #d0d0d0; text-align: center; font-size: 0.875rem; line-height: 1.4; }
+  .vaga b { display: block; margin-bottom: 6px; font-size: 1.0625rem; color: #fff; }
+  .hz { margin-top: clamp(3rem, 5vw, 5rem); aspect-ratio: 16 / 7; overflow: hidden; border-radius: 26px; background: #111; }
+  .hz .vaga { height: 100%; }
+  .modo { margin-top: clamp(2.5rem, 4.5vw, 4.5rem); text-align: center; text-wrap: balance; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; }
+  .modo strong { font-weight: 600; }
+  .vi .acao { margin-top: clamp(1.5rem, 2.4vw, 2.25rem); }
+  @media (max-width: 860px) {
+    .cels { --pw: 58vw; justify-content: flex-start; gap: 14px; margin-inline: calc(50% - 50vw); padding: 4px 24px 40px; overflow-x: auto; scrollbar-width: none; }
+    .cels.n1 { justify-content: center; }
+    .hz { aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 1100px) { .quebra { display: none; } }
+</style>

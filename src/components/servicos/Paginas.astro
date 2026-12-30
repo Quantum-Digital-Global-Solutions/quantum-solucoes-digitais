@@ -1,0 +1,111 @@
+---
+/** Landing pages: uma página de vendas real, parte por parte, e depois três exemplos. */
+import { anatomy, pages, pageTypes, quote } from '../../data/servicos';
+import Icon from '../Icon.astro';
+---
+<section class="pg" id="landing-pages" data-tone="0" aria-labelledby="pg-title">
+  <div class="container topo">
+    <h2 class="h2" id="pg-title" data-split>Landing pages e páginas de apresentação</h2>
+    <p class="sub rv">Páginas personalizadas para apresentar profissionais, empresas, serviços e produtos de forma estratégica, <br class="q" />com foco em autoridade, comunicação de valor e conversão.</p>
+  </div>
+
+  <div class="raio" data-raio>
+    <div class="fixo">
+      <ol>
+        {anatomy.map((a, k) => <li class={k === 0 ? 'on' : ''} data-parte><strong>{a.t}</strong><span>{a.d}</span></li>)}
+      </ol>
+      <div class="cel"><img src="/images/servicos/destrave-m.webp" alt="Página de vendas do Destrave Sistêmico" width="780" height="13900" loading="lazy" decoding="async" data-pagina /></div>
+    </div>
+  </div>
+
+  <div class="container ex">
+    <h3 class="rv">O que você quer vender?</h3>
+    <ul class="cards">
+      {pages.map((p) => (
+        <li class="rv" style={`--rgb:${p.rgb}`}>
+          <a href={p.href} target="_blank" rel="noopener" data-rola aria-label={`${p.want}: ${p.name} (abre em nova aba)`}>
+            <strong>{p.want}</strong>
+            <span class="v"><img src={`/images/servicos/${p.id}.webp`} alt="" width="1440" height="4200" loading="lazy" decoding="async" /></span>
+            <span class="nm">{p.name}<Icon name="arrow" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="tipos rv"><p>Também criamos páginas para</p><ul>{pageTypes.map((t) => <li>{t}</li>)}</ul></div>
+    <p class="seo rv">Todas preparadas para o Google (SEO) e para as respostas de inteligência artificial (GEO)</p>
+    <p class="acao rv"><a class="go w" href={quote.landing} target="_blank" rel="noopener" data-mag>Solicite um orçamento <Icon name="arrow" /></a></p>
+  </div>
+</section>
+<script>
+  import { anatomy } from '../../data/servicos';
+  const ra = document.querySelector<HTMLElement>('[data-raio]');
+  if (ra) {
+    const im = ra.querySelector<HTMLImageElement>('[data-pagina]')!, li = [...ra.querySelectorAll('[data-parte]')], n = li.length;
+    const lim = (v: number) => Math.min(1, Math.max(0, v));
+    let fila = false;
+    const mede = () => {
+      fila = false;
+      const r = ra.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      const p = lim(-r.top / Math.max(1, r.height - innerHeight)) * n;
+      const k = Math.min(n - 1, Math.floor(p));
+      /* para em cada parte e desliza até a próxima no último terço */
+      const t = lim((p - k - 0.62) / 0.38), e = t * t * (3 - 2 * t);
+      const y = anatomy[k].y + ((anatomy[k + 1]?.y ?? anatomy[k].y) - anatomy[k].y) * e;
+      im.style.transform = `translate3d(0, ${(-y / 390) * im.offsetWidth}px, 0)`;
+      const on = Math.min(n - 1, k + (t > 0.6 ? 1 : 0));
+      li.forEach((x, i) => { x.classList.toggle('on', i === on); x.classList.toggle('foi', i < on); });
+    };
+    const pede = () => { if (!fila) { fila = true; requestAnimationFrame(mede); } };
+    addEventListener('scroll', pede, { passive: true });
+    addEventListener('resize', pede);
+    mede();
+  }
+  if (matchMedia('(hover: none)').matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('play', e.isIntersecting)), { rootMargin: '-25% 0px -25% 0px' });
+    document.querySelectorAll('[data-rola]').forEach((a) => io.observe(a));
+  }
+</script>
+<style>
+  .topo { padding-top: clamp(4.5rem, 9vw, 8rem); }
+  @media (max-width: 1100px) { .q { display: none; } }
+  .raio { height: 420svh; }
+  .fixo { --p: min(26vw, calc((100svh - 150px) / 2.052)); position: sticky; top: 0; height: 100svh; min-height: 440px; padding-top: 70px; display: grid; place-items: center; overflow: hidden; }
+  .cel { width: var(--p); aspect-ratio: 390 / 800; overflow: hidden; border: calc(var(--p) * 0.028) solid #0b0b0c; border-radius: calc(var(--p) * 0.15); background: #1d021f; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 0 160px rgba(140, 30, 150, 0.5); }
+  .cel img { width: 100%; height: auto; will-change: transform; }
+  /* duas partes de cada lado do celular; só a parte atual acende */
+  ol { position: absolute; inset: 70px 0 0; width: min(100% - clamp(48px, 7vw, 128px), 1680px); margin: auto; }
+  ol li { position: absolute; width: calc(50% - var(--p) / 2 - 4vw); color: #858585; transition: color 0.5s; }
+  ol li:nth-child(odd) { left: 0; text-align: right; }
+  ol li:nth-child(even) { right: 0; }
+  ol li:nth-child(1), ol li:nth-child(2) { bottom: calc(50% + 5svh); }
+  ol li:nth-child(3), ol li:nth-child(4) { top: calc(50% + 5svh); }
+  ol strong { display: block; font-family: 'Instrument Sans', var(--font); font-size: clamp(2rem, 4.6vw, 5.25rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
+  ol span { display: inline-block; margin-top: 14px; max-width: 26ch; font-size: clamp(1.0625rem, 1.4vw, 1.5rem); line-height: 1.35; opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.5s var(--ease-emphasis); }
+  ol .on { color: #fff; }
+  ol .on span { opacity: 1; transform: none; }
+
+  .ex { padding-block: clamp(3rem, 6vw, 6rem) clamp(4.5rem, 9vw, 8rem); }
+  h3 { font-size: clamp(2rem, 4vw, 4rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; text-align: center; }
+  .cards { margin-top: clamp(2rem, 3.6vw, 3.75rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 28px); }
+  .cards a { display: block; overflow: hidden; padding: clamp(18px, 2vw, 34px) clamp(18px, 2vw, 34px) 0; border-radius: 26px; background: rgb(var(--rgb)); color: #fff; }
+  .cards strong { display: block; font-size: clamp(1.5rem, 2.3vw, 2.625rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; }
+  .v { display: block; height: clamp(300px, 32vw, 580px); margin-top: 20px; overflow: hidden; border-radius: 12px; container-type: size; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+  .v img { width: 100%; height: auto; transition: transform 1.4s var(--ease-standard); }
+  .nm { display: flex; justify-content: space-between; align-items: center; padding: 18px 0 20px; font-size: 1rem; font-weight: 500; }
+  .nm :global(.i) { width: 22px; height: 22px; }
+  a:hover .v img, a:focus-visible .v img, a:global(.play) .v img { transform: translateY(calc(-100% + 100cqh)); transition: transform 9s linear; }
+  .tipos { margin-top: clamp(2.5rem, 4.5vw, 5rem); display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px clamp(24px, 4vw, 72px); }
+  .tipos p { font-size: clamp(1.375rem, 2.2vw, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.04em; }
+  .tipos li { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.28); font-size: clamp(1.125rem, 1.45vw, 1.5rem); letter-spacing: -0.02em; line-height: 1.3; }
+  .seo { margin-top: clamp(2rem, 3.4vw, 3.5rem); text-align: center; text-wrap: balance; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; }
+  @media (max-width: 860px), (max-aspect-ratio: 4/5) {
+    .fixo { --p: min(62vw, calc((100svh - 270px) / 2.052)); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 20px; padding-top: 92px; }
+    ol { order: 1; position: relative; inset: auto; margin: 0; width: calc(100% - 48px); height: 130px; }
+    ol li, ol li:nth-child(n) { inset: 0; top: 0; bottom: auto; width: 100%; text-align: center; opacity: 0; transition: opacity 0.35s; }
+    ol li.on { opacity: 1; }
+    ol span { margin-top: 8px; }
+    .cards, .tipos { grid-template-columns: minmax(0, 1fr); }
+    .v { height: 84vw; }
+  }
+</style>

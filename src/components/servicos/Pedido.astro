@@ -1,0 +1,39 @@
+---
+/** Fechamento: a pessoa marca o que precisa e o WhatsApp abre com o pedido escrito. */
+import { quote, waBase } from '../../data/servicos';
+import Icon from '../Icon.astro';
+const itens = ['um site', 'uma página de vendas', 'vídeos'];
+---
+<section class="pe" id="contato" data-tone="0" data-tone-in="1" data-pe data-wa={waBase} aria-labelledby="pe-title">
+  <div class="container">
+    <h2 id="pe-title">Tem um projeto em mente?</h2>
+    <p class="q" id="pe-q">Eu quero</p>
+    <div class="op" role="group" aria-labelledby="pe-q">
+      {itens.map((t) => <button type="button" aria-pressed="false" data-item={t}><span>{t}</span></button>)}
+    </div>
+    <a class="go w" href={quote.talk} target="_blank" rel="noopener" data-fala data-mag>Converse com a Quantum <Icon name="arrow" /></a>
+  </div>
+</section>
+<script>
+  const pe = document.querySelector<HTMLElement>('[data-pe]');
+  if (pe) {
+    const bs = [...pe.querySelectorAll<HTMLButtonElement>('[data-item]')], a = pe.querySelector<HTMLAnchorElement>('[data-fala]')!;
+    const geral = a.href;
+    const faz = () => {
+      const q = bs.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.item!);
+      const lista = q.length > 1 ? `${q.slice(0, -1).join(', ')} e ${q[q.length - 1]}` : q[0] ?? '';
+      a.href = lista ? pe.dataset.wa + encodeURIComponent(`Olá! Quero ${lista}. Podemos conversar?`) : geral;
+    };
+    bs.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); faz(); }));
+  }
+</script>
+<style>
+  .pe { min-height: 74svh; display: grid; align-items: center; padding-block: clamp(5rem, 9vw, 8rem); background: var(--cor-vitrine, #5c0a18); color: #fff; transition: background 1s; text-align: center; }
+  h2 { font-size: clamp(1.25rem, 1.7vw, 1.875rem); font-weight: 600; letter-spacing: -0.03em; }
+  .q { margin-top: clamp(1.5rem, 4svh, 3rem); font-family: 'Instrument Sans', var(--font); font-size: clamp(1.75rem, 3.4vw, 3.875rem); font-weight: 500; line-height: 1; letter-spacing: -0.05em; }
+  .op { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px, 1.1vw, 18px); margin-top: clamp(14px, 1.6vw, 26px); }
+  .op button { padding: 0.1em 0.42em 0.18em; border-radius: 0.6em; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75); font-family: 'Instrument Sans', var(--font); font-size: clamp(1.625rem, 3.4vw, 3.875rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.05em; transition: background 0.35s, color 0.35s; }
+  .op button:hover { background: rgba(255, 255, 255, 0.16); }
+  .op [aria-pressed='true'], .op [aria-pressed='true']:hover { background: #fff; color: var(--cor-vitrine, #5c0a18); }
+  .go { margin-top: clamp(2rem, 5svh, 3.5rem); }
+</style>

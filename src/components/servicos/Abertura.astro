@@ -1,0 +1,106 @@
+---
+/** ABERTURA: projetos reais passam sozinhos no computador e no celular, com o vídeo do mesmo cliente ao lado. O fundo assume a cor de cada marca. */
+import { vitrine, quote } from '../../data/servicos';
+import Icon from '../Icon.astro';
+const v0 = vitrine[0];
+---
+<section class="ab" id="inicio" data-tone="0" data-ab aria-labelledby="ab-title" style={`--cor:${v0.cor}`}>
+  <div class="container g">
+    <div class="tx">
+      <h1 id="ab-title">Seu negócio visto pelo valor que ele tem</h1>
+      <p class="lead">Sites, páginas de vendas e vídeos sob medida para empresas, especialistas e marcas</p>
+      <a class="go w" href={quote.talk} target="_blank" rel="noopener" data-mag>Converse com a Quantum <Icon name="arrow" /></a>
+    </div>
+    <div class="palco" data-palco>
+      <div class="web dev">
+        <div class="barra" aria-hidden="true"><i /><i /><i /></div>
+        <div class="tela">{vitrine.map((v, k) => <img class:list={{ on: k === 0 }} {...(k ? { 'data-src': v.pc } : { src: v.pc, fetchpriority: 'high' })} alt="" width="1440" height="4200" data-pc />)}</div>
+      </div>
+      <div class="lp dev"><div class="cel">{vitrine.map((v, k) => <img class:list={{ on: k === 0 }} {...(k ? { 'data-src': v.cel } : { src: v.cel })} alt="" width="780" height="7000" data-cel />)}</div></div>
+      <div class="vd dev"><div class="cel">{vitrine.map((v, k) => <video class:list={{ on: k === 0 }} data-filme muted loop playsinline preload={k ? 'none' : 'auto'} poster={k ? undefined : `/images/servicos/${v.video}-v.webp`} data-poster={`/images/servicos/${v.video}-v.webp`} width="540" height="1148" aria-label={`Vídeo vertical: ${v.name}`}><source src={`/videos/${v.video}.mp4`} type="video/mp4" /></video>)}</div><span class="tag">Vídeo</span></div>
+      <div class="leg" role="group" aria-label="Projetos">
+        {vitrine.map((v, k) => <button type="button" aria-pressed={k === 0 ? 'true' : 'false'} aria-label={`${v.name}, ${v.kind}`} data-ver={k}><i /></button>)}
+        <p><strong data-nome>{v0.name}</strong><span data-tipo>{v0.kind}</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { vitrine } from '../../data/servicos';
+  const ab = document.querySelector<HTMLElement>('[data-ab]');
+  if (ab) {
+    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pega = <T extends HTMLElement>(s: string) => [...ab.querySelectorAll<T>(s)];
+    const pcs = pega<HTMLImageElement>('[data-pc]'), cels = pega<HTMLImageElement>('[data-cel]'), bts = pega('[data-ver]');
+    const nome = ab.querySelector('[data-nome]')!, tipo = ab.querySelector('[data-tipo]')!, filmes = pega<HTMLVideoElement>('[data-filme]');
+    let k = 0, hora = 0, visivel = true;
+    const carrega = (i: number) => { [pcs[i], cels[i]].forEach((m) => { if (m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; } }); filmes[i].poster ||= filmes[i].dataset.poster!; filmes[i].preload = 'auto'; };
+    const mostra = async (i: number) => {
+      carrega(i);
+      await Promise.all([pcs[i].decode(), cels[i].decode()]).catch(() => {});
+      k = i;
+      [pcs, cels, filmes].forEach((g: HTMLElement[]) => g.forEach((m, j) => m.classList.toggle('on', j === i)));
+      toca();
+      bts.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      ab.style.setProperty('--cor', vitrine[i].cor);
+      document.documentElement.style.setProperty('--cor-vitrine', vitrine[i].cor);
+      nome.textContent = vitrine[i].name;
+      tipo.textContent = vitrine[i].kind;
+      carrega((i + 1) % vitrine.length);
+      agenda();
+    };
+    /* o vídeo é sempre o do projeto na tela, desde o começo */
+    const toca = () => filmes.forEach((f, j) => { if (j !== k) return f.pause(); f.currentTime = 0; if (!parado && visivel) f.play().catch(() => {}); });
+    const agenda = () => { clearTimeout(hora); if (!parado && visivel) hora = window.setTimeout(() => mostra((k + 1) % vitrine.length), 7700); };
+    bts.forEach((b, i) => b.addEventListener('click', () => mostra(i)));
+    new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      ab.classList.toggle('fora', !visivel);
+      if (visivel) { toca(); agenda(); } else { clearTimeout(hora); filmes[k].pause(); }
+    }).observe(ab);
+    addEventListener('load', () => carrega(1));
+  }
+</script>
+<style>
+  .ab { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; background: var(--cor); color: #fff; transition: background 1.2s var(--ease-standard); }
+  .g { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 3.6vw, 72px); align-items: center; padding: 104px 0 40px; }
+  h1 { font-family: 'Instrument Sans', var(--font); font-size: clamp(2.75rem, min(5.5vw, 11svh), 7rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.055em; text-wrap: balance; }
+  .lead { margin-top: clamp(16px, 3svh, 30px); max-width: 36ch; font-size: clamp(1.125rem, 1.4vw, 1.5rem); line-height: 1.45; text-wrap: pretty; }
+  .ab .go { margin-top: clamp(22px, 4.4svh, 44px); }
+
+  .palco { position: relative; container-type: inline-size; aspect-ratio: 1000 / 800; justify-self: end; width: min(100%, calc((100svh - 150px) * 1.25)); }
+  .dev { position: absolute; }
+  .web { left: 0; top: 0; width: 88cqw; overflow: hidden; border-radius: 1.8cqw; background: #111; box-shadow: 0 5cqw 9cqw rgba(0, 0, 0, 0.35); }
+  .barra { display: flex; align-items: center; gap: 0.8cqw; height: 3.4cqw; padding: 0 1.6cqw; }
+  .barra i { width: 1cqw; height: 1cqw; border-radius: 50%; background: #5a5a5a; }
+  .tela { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+  .palco img { position: absolute; top: 0; left: 0; width: 100%; height: auto; opacity: 0; transition: opacity 0.9s; }
+  .palco img.on { opacity: 1; animation: desce 8s 0.9s cubic-bezier(0.45, 0, 0.4, 1) forwards; }
+  .lp img.on { --d: -14%; }
+  @keyframes desce { to { transform: translateY(var(--d, -30%)); } }
+  .cel { position: relative; overflow: hidden; aspect-ratio: 390 / 800; border: 0.7cqw solid #0b0b0c; border-radius: 3.8cqw; background: #0b0b0c; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 4cqw 8cqw rgba(0, 0, 0, 0.45); }
+  .lp { left: 42cqw; top: 27cqw; width: 25cqw; }
+  .vd { left: 71cqw; top: 15cqw; width: 28.6cqw; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s; }
+  video.on { opacity: 1; }
+  .tag { display: block; margin-top: 1.6cqw; text-align: center; font-size: max(13px, 1.8cqw); font-weight: 600; }
+  .leg { position: absolute; left: 0; top: 63cqw; width: 39cqw; display: flex; flex-wrap: wrap; column-gap: 0.9cqw; }
+  .leg p { width: 100%; margin-top: 0.6cqw; font-size: max(13px, 1.8cqw); line-height: 1.35; }
+  .leg strong { display: block; font-size: max(16px, 2.5cqw); font-weight: 600; letter-spacing: -0.03em; }
+  .leg button { flex: 1; padding: 12px 0; }
+  .leg i { display: block; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.35); transition: background 0.4s; }
+  .leg [aria-pressed='true'] i { background: #fff; }
+  .fora * { animation-play-state: paused !important; }
+
+  @media (max-width: 1000px), (max-aspect-ratio: 1/1) {
+    .g { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 100px 0 40px; }
+    h1 { font-size: clamp(2.5rem, 11.4vw, 6rem); }
+    .lead { max-width: 44ch; }
+    .palco { width: 100%; aspect-ratio: 1000 / 900; }
+    .web { width: 100cqw; }
+    .lp { left: 45cqw; top: 33cqw; width: 23cqw; }
+    .vd { left: 71cqw; top: 24cqw; width: 28cqw; }
+    .leg { top: 69cqw; width: 41cqw; }
+  }
+  @media (prefers-reduced-motion: reduce) { .palco img.on { animation: none; } }
+</style>

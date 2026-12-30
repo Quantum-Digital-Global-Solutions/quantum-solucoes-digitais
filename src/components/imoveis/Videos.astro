@@ -16,6 +16,7 @@ const phones = reels.map((r, k) => ({ r, k })).filter(({ r }) => r || import.met
         <div class="cel vaga rv"><p><b>Vídeo {k + 1}</b>Espaço reservado para o vídeo do Rafael</p></div>
       ))}
     </div>
+    <p class="modo rv">Trabalhamos com <strong>vídeos individuais</strong> ou <strong>pacotes</strong> para imobiliárias e corretores</p>
     <p class="acao rv"><a class="go" href={quote.video} target="_blank" rel="noopener" data-mag>Solicite um orçamento <Icon name="arrow" /></a></p>
   </div>
 </section>
@@ -39,7 +40,9 @@ const phones = reels.map((r, k) => ({ r, k })).filter(({ r }) => r || import.met
   .cel video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .vaga { display: grid; place-items: center; padding: 16px; background: repeating-linear-gradient(135deg, #1a1a1a 0 14px, #161616 14px 28px); text-align: center; font-size: 0.875rem; line-height: 1.4; color: #c9c9c9; }
   .vaga b { display: block; margin-bottom: 6px; font-size: 1.125rem; color: #fff; }
-  .acao { margin-top: clamp(2.5rem, 4vw, 4rem); text-align: center; }
+  .modo { margin-top: clamp(2.5rem, 4.5vw, 4.5rem); text-align: center; text-wrap: balance; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; }
+  .modo strong { font-weight: 600; }
+  .acao { margin-top: clamp(1.5rem, 2.4vw, 2.25rem); text-align: center; }
   .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #fff; color: #0a0a0a; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; transition: background 0.3s; }
   .go:hover { background: #dcdcdc; }
   @media (max-width: 860px) {

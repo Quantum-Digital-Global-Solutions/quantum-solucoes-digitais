@@ -13,4 +13,6 @@ const SITE_URL = undefined;
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
+  /** Página antiga, já divulgada: leva direto para a nova. */
+  redirects: { '/solucoes-sob-medida': '/outros-servicos' },
 });
