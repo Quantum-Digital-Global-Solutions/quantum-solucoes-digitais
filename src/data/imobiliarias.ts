@@ -38,3 +38,9 @@ export const reels: (Reel | null)[] = [
 ];
 
 export const landing: { desktop: string; mobile: string; url: string; alt: string } | null = null;
+
+/** Passeios 3D em public/passeio (pasta entregue pronta; não renomear arquivos). Projetos fictícios. */
+export const passeios = [
+  { nome: 'Condomínio Órbita', d: 'Ande pelas ruas, escolha um lote e entre na casa', acao: 'Passear pelo condomínio', href: '/passeio/condominio/', img: '/passeio/capa-condominio.webp', alt: 'Condomínio em 3D com lago, calçadão e casas' },
+  { nome: 'Edifício Prumo', d: 'Abra cada andar, escolha a unidade e veja a vista da sacada', acao: 'Visitar o prédio', href: '/passeio/predio/', img: '/passeio/capa-predio.webp', alt: 'Prédio em 3D visto da rua, com lojas no térreo e sacadas' },
+];
