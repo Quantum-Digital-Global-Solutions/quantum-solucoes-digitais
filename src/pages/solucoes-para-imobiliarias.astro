@@ -1,0 +1,24 @@
+---
+/** Página do serviço para o mercado imobiliário. Conteúdo em src/data/imobiliarias.ts. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/imoveis/Hero.astro';
+import Possibilidades from '../components/imoveis/Possibilidades.astro';
+import Videos from '../components/imoveis/Videos.astro';
+import Landing from '../components/imoveis/Landing.astro';
+import Final from '../components/imoveis/Final.astro';
+import { PAGE } from '../data/imobiliarias';
+---
+
+<BaseLayout title={PAGE.title} description={PAGE.description}>
+  <Hero />
+  <Possibilidades />
+  <Videos />
+  <Landing />
+  <Final />
+</BaseLayout>
+
+<style is:global>
+  @media (min-width: 861px) {
+    body .container { width: min(100% - clamp(48px, 7vw, 128px), 1680px); }
+  }
+</style>

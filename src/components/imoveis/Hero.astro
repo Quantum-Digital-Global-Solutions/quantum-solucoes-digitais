@@ -1,0 +1,243 @@
+---
+/**
+ * HERO: quem vende imóveis vive a experiência que o comprador dele deveria viver.
+ * 1) terreno vazio  2) a casa é desenhada em luz  3) a casa fica pronta
+ * 4) na rolagem, a pessoa anda até a porta, ela abre, e a pessoa entra na casa.
+ */
+import Icon from '../Icon.astro';
+const M = '(max-aspect-ratio: 4/5)';
+/** todo computador recebe a versão grande, mesmo em monitor comum; o celular tem fotos próprias */
+const G = '(min-width: 700px)';
+---
+<section class="cena" id="inicio" data-tone="0" data-cena aria-labelledby="im-title">
+  <div class="pin">
+    <div class="mundo" data-mundo aria-hidden="true">
+      <picture><source media={M} srcset="/images/imoveis/lote-m.webp" /><source media={G} srcset="/images/imoveis/lote-g.webp" /><img class="lote" src="/images/home/terreno-vazio.webp" alt="" width="1600" height="1200" fetchpriority="high" /></picture>
+      <picture><source media={M} srcset="/images/imoveis/fio-m.webp" /><source media={G} srcset="/images/imoveis/linhas-g.webp" /><img class="fio" src="/images/imoveis/linhas.webp" alt="" width="1600" height="1200" /></picture>
+      <picture><source media={M} srcset="/images/imoveis/casa-m.webp" /><source media={G} srcset="/images/imoveis/casa-g.webp" /><img class="casa" data-casa src="/images/home/terreno-casa.webp" alt="" width="1600" height="1200" /></picture>
+      <span class="luz"></span>
+    </div>
+    <div class="portal" data-portal aria-hidden="true">
+      <picture><source media={M} srcset="/images/imoveis/dentro-m.webp" /><source media={G} srcset="/images/imoveis/dentro-g.webp" /><img data-dentro decoding="async" src="/images/imoveis/dentro.webp" alt="" width="1920" height="1080" /></picture>
+    </div>
+    <picture class="perto" aria-hidden="true"><source media={M} srcset="/images/imoveis/porta-m.webp" /><img data-perto src="/images/imoveis/porta.webp" alt="" width="2304" height="1728" decoding="async" /></picture>
+    <canvas class="tela" data-tela aria-hidden="true"></canvas>
+    <span class="sombra" aria-hidden="true"></span>
+
+    <div class="container abre" data-abre>
+      <p class="kick">Soluções digitais para o mercado imobiliário</p>
+      <h1 id="im-title">Antes de comprar um imóvel, o cliente precisa conseguir <em>se imaginar nele</em></h1>
+      <div class="pe">
+        <p class="lead">Criamos experiências digitais que valorizam imóveis, dão vida a empreendimentos e despertam o desejo de compra.</p>
+        <a class="solid" href="#videos" data-mag>Conheça nossas soluções <Icon name="arrow" /></a>
+      </div>
+    </div>
+    <button class="entre" type="button" data-entre><i></i><span>Entre</span></button>
+
+    <div class="container chega" data-chega>
+      <h2>Venda possibilidades, não apenas metros quadrados</h2>
+    </div>
+    <small class="ilu">Imagens ilustrativas</small>
+  </div>
+</section>
+
+<script>
+  const cena = document.querySelector<HTMLElement>('[data-cena]');
+  if (cena && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const $ = <T extends HTMLElement>(s: string) => cena.querySelector<T>(s)!;
+    const pin = $('.pin'), tela = $<HTMLCanvasElement>('[data-tela]'), g = tela.getContext('2d')!;
+    const casa = $<HTMLImageElement>('[data-casa]'), dentro = $<HTMLImageElement>('[data-dentro]'), perto = $<HTMLImageElement>('[data-perto]');
+    const abre = $('[data-abre]'), chega = $('[data-chega]'), entre = $<HTMLButtonElement>('[data-entre]');
+    const alto = matchMedia('(max-aspect-ratio: 4/5)');
+    /* porta em fração da imagem; `rec` é o recorte da foto de perto (x, y, largura, altura); `py` é o object-position vertical definido no CSS */
+    const cenas = {
+      largo: { w: 1600, h: 1200, x0: 0.731, x1: 0.773, y0: 0.366, y1: 0.496, px: 0.5, py: 0.4, rec: [0.56, 0.2, 0.4, 0.4] },
+      alto: { w: 1016, h: 1806, x0: 0.672, x1: 0.738, y0: 0.472, y1: 0.566, px: 0.62, py: 0.5, rec: [0.46, 0.36, 0.5, 0.32] },
+    };
+    const lim = (v: number) => Math.min(1, Math.max(0, v));
+    const faixa = (p: number, a: number, b: number) => { const t = lim((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+    /* A caminhada é desenhada num canvas do tamanho da janela. Ampliar a própria imagem com CSS
+       criava uma camada gigante, e o navegador deixava pedaços em branco na volta. */
+    const desenha = (img: HTMLImageElement, x: number, y: number, w: number, h: number, W: number, H: number) => {
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      if (!img.complete || !nw) return false;
+      const l = Math.max(0, x), t = Math.max(0, y), r = Math.min(W, x + w), b = Math.min(H, y + h);
+      if (r <= l || b <= t) return true;
+      g.drawImage(img, ((l - x) / w) * nw, ((t - y) / h) * nh, ((r - l) / w) * nw, ((b - t) / h) * nh, l, t, r - l, b - t);
+      return true;
+    };
+    let fila = false;
+    const mede = () => {
+      fila = false;
+      const r = cena.getBoundingClientRect();
+      const W = pin.clientWidth, H = pin.clientHeight;
+      if (r.bottom < 0) return;
+      const p = lim(-r.top / Math.max(1, r.height - H));
+      const c = alto.matches ? cenas.alto : cenas.largo;
+      const k = Math.max(W / c.w, H / c.h);
+      const ox = (W - c.w * k) * c.px, oy = (H - c.h * k) * c.py;
+      const dx = ox + c.x0 * c.w * k, dy = oy + c.y0 * c.h * k;
+      const dw = (c.x1 - c.x0) * c.w * k, dh = (c.y1 - c.y0) * c.h * k;
+      const cx = dx + dw / 2, cy = dy + dh / 2;
+
+      /* aproximação: escala exponencial = passo constante para quem caminha */
+      const fim = Math.max(W / dw, H / dh) * 1.06;
+      const s = Math.exp(Math.log(fim) * faixa(p, 0.05, 0.66));
+      const e = (1 - 1 / s) / (1 - 1 / fim);
+      const X = cx + (W / 2 - cx) * e, Y = cy + (H / 2 - cy) * e;
+
+      const caminhando = p > 0.001;
+      tela.style.visibility = caminhando ? 'visible' : 'hidden';
+      if (caminhando) {
+        const d = Math.min(devicePixelRatio || 1, 2);
+        const tw = Math.round(W * d), th = Math.round(H * d);
+        if (tela.width !== tw || tela.height !== th) { tela.width = tw; tela.height = th; }
+        g.setTransform(d, 0, 0, d, 0, 0);
+        g.clearRect(0, 0, W, H);
+        g.imageSmoothingQuality = 'high';
+        desenha(casa, X + (ox - cx) * s, Y + (oy - cy) * s, c.w * k * s, c.h * k * s, W, H);
+        /* de perto, a mesma fachada em resolução maior, encaixada no lugar exato */
+        const f = c.rec;
+        desenha(perto, X + (ox + f[0] * c.w * k - cx) * s, Y + (oy + f[1] * c.h * k - cy) * s, f[2] * c.w * k * s, f[3] * c.h * k * s, W, H);
+
+        /* a porta abre e mostra a casa por dentro, do tamanho da porta */
+        const abertura = faixa(p, 0.12, 0.34);
+        if (abertura > 0) {
+          const L = X - (dw * s) / 2, T = Y - (dh * s) / 2;
+          const si = Math.min(1, Math.max((dw * s) / W, (dh * s) / H)) * (1 + (1 - faixa(p, 0.6, 1)) * 0.06);
+          const nw = dentro.naturalWidth || 16, nh = dentro.naturalHeight || 9;
+          const ki = Math.max(W / nw, H / nh) * si, iw = nw * ki, ih = nh * ki;
+          const fx = alto.matches ? 0.5 : 0.45;
+          g.save();
+          g.beginPath();
+          g.rect(L, T, dw * s * abertura, dh * s);
+          g.clip();
+          desenha(dentro, X - (W * si) / 2 + (W * si - iw) * fx, Y - (H * si) / 2 + (H * si - ih) / 2, iw, ih, W, H);
+          g.restore();
+        }
+      }
+
+      const some = 1 - faixa(p, 0.03, 0.17);
+      abre.style.opacity = String(some);
+      abre.style.visibility = some < 0.02 ? 'hidden' : 'visible';
+      abre.style.translate = `0 ${(1 - some) * -40}px`;
+      const v = faixa(p, 0.68, 0.82);
+      chega.style.opacity = String(v);
+      chega.style.translate = `0 ${(1 - v) * 40}px`;
+      cena.style.setProperty('--fora', String(some));
+      cena.style.setProperty('--v', String(v));
+      entre.style.left = `${cx}px`;
+      entre.style.top = `${cy}px`;
+      entre.classList.toggle('off', p > 0.02);
+      if (p > 0.03) cena.classList.add('pronta');
+    };
+    const pede = () => { if (!fila) { fila = true; requestAnimationFrame(mede); } };
+    addEventListener('scroll', pede, { passive: true });
+    addEventListener('resize', pede);
+    alto.addEventListener('change', pede);
+    [casa, dentro, perto].forEach((i) => i.addEventListener('load', pede));
+    mede();
+
+    /* "Entre": caminha sozinho até dentro da casa; qualquer gesto da pessoa interrompe */
+    entre.addEventListener('click', () => {
+      const de = scrollY, ate = cena.offsetTop + (cena.offsetHeight - pin.clientHeight) * 0.86, t0 = performance.now(), dur = 4200;
+      let vivo = true;
+      const para = () => (vivo = false);
+      ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, para, { once: true, passive: true }));
+      const anda = (t: number) => {
+        if (!vivo) return;
+        const q = lim((t - t0) / dur);
+        scrollTo({ top: de + (ate - de) * (q < 0.5 ? 2 * q * q : 1 - (2 - 2 * q) ** 2 / 2), behavior: 'instant' });
+        if (q < 1) requestAnimationFrame(anda);
+      };
+      requestAnimationFrame(anda);
+    });
+  }
+</script>
+
+<style>
+  .cena { --fora: 1; --v: 0; position: relative; height: 420svh; background: #0a0a0a; color: #fff; }
+  .pin { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
+  .mundo, .portal { position: absolute; inset: 0; }
+  .mundo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .portal { visibility: hidden; }
+  .perto { position: absolute; width: 1px; height: 1px; overflow: hidden; visibility: hidden; }
+  .tela { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+  .portal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; }
+  .sombra { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5, 5, 5, 0.78), rgba(5, 5, 5, 0.42) 45%, transparent 68%), linear-gradient(rgba(5, 5, 5, 0.45), transparent 26%); opacity: var(--fora); }
+
+  /* nascimento da casa, depois da abertura */
+  .lote { filter: brightness(0.82); }
+  :global(.js) .fio { clip-path: inset(0 100% 0 0); }
+  :global(.js) .casa { clip-path: inset(100% 0 0 0); }
+  .luz { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: #dbe8ff; box-shadow: 0 0 40px 10px rgba(150, 190, 255, 0.75); opacity: 0; }
+  :global(.js.go) .fio { animation: risca 1.9s 1s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+  :global(.js.go) .luz { animation: corre 1.9s 1s cubic-bezier(0.6, 0, 0.3, 1); }
+  :global(.js.go) .casa { animation: ergue 1.8s 3.1s cubic-bezier(0.5, 0, 0.15, 1) forwards; }
+  .pronta .casa { animation: none !important; clip-path: none !important; }
+  .pronta .luz { display: none; }
+  @keyframes risca { to { clip-path: inset(0); } }
+  @keyframes ergue { to { clip-path: inset(0); } }
+  @keyframes corre { 0% { left: 0; opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+
+  .abre { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 70px; font-family: 'Instrument Sans', var(--font); }
+  .kick { font-size: clamp(1rem, 1.25vw, 1.25rem); color: #ececec; }
+  h1 { margin-top: 18px; max-width: 12.6ch; font-size: clamp(2.5rem, min(4.7vw, 8.6svh), 5.75rem); font-weight: 500; line-height: 1; letter-spacing: -0.05em; }
+  h1 em { font-weight: 600; }
+  .lead { margin-top: 24px; max-width: 40ch; font-size: clamp(1.0625rem, 1.35vw, 1.4375rem); line-height: 1.45; color: #f0f0f0; }
+  .pe { display: block; }
+  .solid { margin-top: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; padding: 0 28px; border-radius: 999px; background: #fff; color: #080808; font-weight: 500; letter-spacing: -0.01em; transition: background 0.35s; }
+  .solid:hover { background: #dedede; }
+
+  .entre { position: absolute; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: -28px 0 0 -28px; opacity: 0; color: #fff; }
+  .entre i { width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); animation: pulsa 1.9s infinite; }
+  .entre span { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; padding: 7px 15px; border-radius: 999px; background: #fff; color: #0a0a0a; font-size: 0.9375rem; font-weight: 600; }
+  :global(.js.go) .entre { animation: surge 0.6s 5s forwards; }
+  .pronta .entre { opacity: 1; animation: none !important; }
+  .entre.off { visibility: hidden; }
+  .entre:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 50%; }
+  @keyframes surge { to { opacity: 1; } }
+  @keyframes pulsa { to { box-shadow: 0 0 0 22px rgba(255, 255, 255, 0); } }
+
+  .chega { position: absolute; left: 0; right: 0; bottom: clamp(56px, 9svh, 96px); opacity: 0; pointer-events: none; }
+  .pin::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(5, 5, 5, 0.86)); opacity: var(--v); pointer-events: none; }
+  .chega { z-index: 1; }
+  .chega h2 { max-width: 17ch; font-family: 'Instrument Sans', var(--font); font-size: clamp(2.375rem, 6vw, 7rem); font-weight: 500; line-height: 1; letter-spacing: -0.05em; }
+  .ilu { position: absolute; z-index: 1; right: 16px; bottom: 14px; padding: 4px 9px; border-radius: 999px; background: rgba(10, 10, 10, 0.6); font-size: 0.6875rem; }
+
+  @media (max-aspect-ratio: 4/5) {
+    .mundo img { object-position: 62% 50%; }
+    .portal img { object-position: 50% 50%; }
+    .sombra { background: linear-gradient(rgba(5, 5, 5, 0.82), rgba(5, 5, 5, 0.5) 30%, transparent 46%, transparent 60%, rgba(5, 5, 5, 0.88) 84%); }
+    .abre { justify-content: space-between; padding-top: 92px; padding-bottom: 46px; }
+    .kick { font-size: 0.9375rem; }
+    h1 { margin-top: 10px; margin-bottom: auto; max-width: none; font-size: clamp(1.75rem, min(8.7vw, 4.7svh), 4rem); text-wrap: balance; }
+    .lead { margin-top: 0; max-width: 52ch; font-size: clamp(0.9375rem, 4.2vw, 1.375rem); }
+    .solid { width: 100%; margin-top: 16px; }
+    .chega { bottom: 64px; }
+  }
+
+  /* celular deitado */
+  @media (max-height: 520px) and (min-aspect-ratio: 4/5) {
+    .pin { min-height: 0; }
+    .abre { padding-top: 66px; }
+    .kick { display: none; }
+    h1 { margin-top: 0; font-size: 2rem; }
+    .lead { margin-top: 12px; font-size: 0.9375rem; max-width: 44ch; }
+    .solid { margin-top: 14px; height: 46px; align-self: flex-start; }
+  }
+
+  /* sem animação: a casa pronta e, abaixo, a casa por dentro */
+  @media (prefers-reduced-motion: reduce) {
+    .cena { height: auto; }
+    .pin { position: relative; height: 200svh; }
+    .mundo, .sombra { bottom: 50%; }
+    .abre { bottom: 50%; }
+    .fio, .luz, .entre { display: none; }
+    .casa { clip-path: none !important; animation: none !important; }
+    .portal { visibility: visible; top: 50%; }
+    .chega { opacity: 1; }
+    .pin::after { inset: 70% 0 0; opacity: 1; }
+  }
+  :global(.no-js) .entre { display: none; }
+</style>

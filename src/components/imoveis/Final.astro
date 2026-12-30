@@ -1,0 +1,38 @@
+---
+/** Fechamento: o projeto em luz vira a casa pronta conforme a pessoa chega (--ip vem do main.ts). */
+import { quote } from '../../data/imobiliarias';
+import Icon from '../Icon.astro';
+const M = '(max-aspect-ratio: 4/5)';
+/** todo computador recebe a versão grande, mesmo em monitor comum; o celular tem fotos próprias */
+const G = '(min-width: 700px)';
+---
+<section class="fim" id="contato" data-tone="0" data-tone-in="1" data-par aria-labelledby="fim-title">
+  <picture aria-hidden="true"><source media={M} srcset="/images/imoveis/fio-m.webp" /><source media={G} srcset="/images/imoveis/linhas-g.webp" /><img src="/images/imoveis/linhas.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async" /></picture>
+  <picture aria-hidden="true"><source media={M} srcset="/images/imoveis/casa-m.webp" /><source media={G} srcset="/images/imoveis/casa-g.webp" /><img class="casa" src="/images/home/terreno-casa.webp" alt="" width="1600" height="1200" loading="lazy" decoding="async" /></picture>
+  <div class="container">
+    <h2 id="fim-title">Mostre ao comprador o que ele ainda não consegue enxergar</h2>
+    <a class="go" href={quote.talk} target="_blank" rel="noopener" data-mag>Converse com a Quantum <Icon name="arrow" /></a>
+  </div>
+  <small>Imagens ilustrativas</small>
+</section>
+<style>
+  .fim { --ip: 0; --w: clamp(0, calc((var(--ip) - 0.45) / 0.5), 1); position: relative; isolation: isolate; display: grid; align-items: center; min-height: 100svh; overflow: hidden; background: #0a0a0a; color: #fff; }
+  .fim picture { position: absolute; z-index: -2; inset: 0; }
+  .fim img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .fim .casa { clip-path: inset(0 0 0 calc((1 - var(--w)) * 100%)); }
+  .fim::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(5, 5, 5, 0.8), rgba(5, 5, 5, 0.45) 48%, transparent 72%); }
+  h2 { max-width: 13ch; font-size: clamp(2.25rem, min(5vw, 9svh), 5.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; }
+  .go { margin-top: 2rem; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 0 34px; border-radius: 999px; background: #fff; color: #0a0a0a; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; transition: background 0.3s; }
+  .go:hover { background: #dcdcdc; }
+  small { position: absolute; right: 16px; bottom: 14px; padding: 4px 9px; border-radius: 999px; background: rgba(10, 10, 10, 0.6); font-size: 0.6875rem; }
+  @media (max-aspect-ratio: 4/5) {
+    .fim { align-items: stretch; }
+    .fim img { object-position: 62% 50%; }
+    .fim::before { background: linear-gradient(rgba(5, 5, 5, 0.82), rgba(5, 5, 5, 0.45) 32%, transparent 48%, transparent 66%, rgba(5, 5, 5, 0.7)); }
+    .fim .container { display: flex; flex-direction: column; justify-content: space-between; padding: 96px 0 56px; }
+    h2 { max-width: none; font-size: clamp(1.875rem, min(9vw, 5svh), 4rem); text-wrap: balance; }
+    .go { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fim { --ip: 1 !important; } }
+  :global(.no-js) .fim { --ip: 1; }
+</style>

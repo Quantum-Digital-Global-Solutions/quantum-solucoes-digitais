@@ -1,0 +1,54 @@
+---
+/** Landing pages: computador e celular lado a lado. O material entra por `landing` em data/imobiliarias.ts. */
+import { landing, quote } from '../../data/imobiliarias';
+import Icon from '../Icon.astro';
+const dev = import.meta.env.DEV;
+---
+<section class="section" id="landing-pages" data-tone="1" aria-labelledby="lp-title">
+  <div class="container">
+    <h2 class="h2" id="lp-title" data-split>Landing pages para lançamentos imobiliários</h2>
+    <p class="sub rv">Páginas exclusivas para apresentar seu empreendimento, valorizar seus diferenciais e captar potenciais compradores.</p>
+    <p class="sub b rv">Para lançamentos de edifícios, condomínios e loteamentos.</p>
+    {(landing || dev) && (
+      <div class="palco rv">
+        <div class="pc"><div class="barra" aria-hidden="true"><i /><i /><i /></div>
+          <div class="tela">{landing ? <img src={landing.desktop} alt={landing.alt} width="1440" height="900" loading="lazy" decoding="async" /> : <p><b>Landing page no computador</b>Espaço reservado para a demonstração do Rafael</p>}</div>
+        </div>
+        <div class="fone"><div class="tela">{landing ? <img src={landing.mobile} alt="" width="560" height="1212" loading="lazy" decoding="async" /> : <p><b>No celular</b>Espaço reservado</p>}</div></div>
+      </div>
+    )}
+    <div class="acoes rv">
+      {(landing || dev) && <a class="go claro" href={landing?.url ?? '#landing-pages'} {...(landing ? { target: '_blank', rel: 'noopener' } : {})}>Explore a demonstração</a>}
+      <a class="go" href={quote.landing} target="_blank" rel="noopener" data-mag>Solicite um orçamento <Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>
+<style>
+  .h2, .sub { text-align: center; text-wrap: balance; }
+  .h2 { font-size: clamp(2.25rem, 5vw, 5rem); }
+  .sub { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.5vw, 1.5rem); line-height: 1.5; }
+  .sub.b { margin-top: 0.4rem; font-weight: 600; }
+  .palco { position: relative; width: min(100%, 1240px); margin: clamp(2.5rem, 5vw, 5rem) auto 0; padding-right: 9%; padding-bottom: 5%; }
+  .pc { overflow: hidden; border-radius: 18px; background: #161616; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.22); }
+  .barra { display: flex; gap: 7px; padding: 13px 16px; }
+  .barra i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+  .pc .tela { aspect-ratio: 1440 / 900; }
+  .fone { position: absolute; right: 0; bottom: 0; width: 21%; overflow: hidden; padding: 0.7%; border-radius: clamp(16px, 2.4vw, 36px); background: #0b0b0c; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 30px 70px rgba(0, 0, 0, 0.35); }
+  .fone .tela { aspect-ratio: 560 / 1160; overflow: hidden; border-radius: clamp(13px, 2vw, 30px); }
+  .tela { display: grid; place-items: center; background: repeating-linear-gradient(135deg, #e6e6e4 0 16px, #dfdfdc 16px 32px); color: #3a3a3a; }
+  .tela img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .tela p { padding: 10px; text-align: center; font-size: clamp(0.6875rem, 1.2vw, 1rem); line-height: 1.4; }
+  .tela b { display: block; font-size: 1.25em; color: #0a0a0a; }
+  .acoes { margin-top: clamp(2.5rem, 4vw, 4rem); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #0a0a0a; color: #fff; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; transition: background 0.3s; }
+  .go:hover { background: #333; }
+  .claro { background: none; color: #0a0a0a; box-shadow: inset 0 0 0 1.5px #0a0a0a; }
+  .claro:hover { background: rgba(0, 0, 0, 0.07); }
+  @media (max-width: 860px) {
+    #landing-pages { scroll-margin-top: 36px; }
+    .palco { padding-right: 0; padding-bottom: 22%; }
+    .pc .tela p { padding-right: 36%; }
+    .fone { right: 4%; width: 31%; padding: 1.2%; }
+    .go { width: 100%; }
+  }
+</style>

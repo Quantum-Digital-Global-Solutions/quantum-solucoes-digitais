@@ -41,7 +41,7 @@ export const solutions = [
   {
     id: 'imobiliarias', kicker: 'Imobiliárias, corretores e loteamentos', title: 'Venda o que ainda não existe',
     text: 'Vídeos e sites que mostram a casa no terreno, o bairro no loteamento e a vida que cabe no imóvel, antes mesmo da primeira obra.',
-    cta: 'Conversar sobre meus imóveis', href: W('Olá! Trabalho com imóveis e quero conhecer as soluções da Quantum.'), rgb: '226, 120, 50',
+    cta: 'Conheça as soluções', href: '/solucoes-para-imobiliarias', rgb: '226, 120, 50',
   },
   {
     id: 'hospedagem', kicker: 'Hotéis, pousadas e Airbnb', title: 'Ninguém reserva só um quarto',
@@ -82,7 +82,7 @@ export const composer = {
 /** /bio */
 const ig = 'Olá! Vim pelo Instagram. ';
 export const bioCards = [
-  { id: 'imoveis', guide: 'Trabalha com imóveis?', title: 'Desperte o desejo do seu comprador', cta: 'Quero vender meus imóveis', href: W(`${ig}Trabalho com imóveis e quero conhecer as soluções da Quantum.`), rgb: '226, 120, 50' },
+  { id: 'imoveis', guide: 'Trabalha com imóveis?', title: 'Desperte o desejo do seu comprador', cta: 'Quero vender meus imóveis', href: '/solucoes-para-imobiliarias', rgb: '226, 120, 50' },
   { id: 'hotel', guide: 'Tem hotel, pousada ou Airbnb?', title: 'Posicione sua hospedagem de forma estratégica para vender mais', cta: 'Quero atrair hóspedes', href: '/solucoes-para-hospedagem', rgb: '232, 178, 20' },
   { id: 'posicao', guide: 'É especialista ou tem uma empresa?', title: 'Posicione seu negócio no digital e seja visto pelo valor que tem', cta: 'Quero me posicionar', href: W(`${ig}Quero conversar sobre o posicionamento digital do meu negócio.`), rgb: '190, 48, 78' },
   { id: 'outras', guide: 'Precisa de outra solução?', title: 'Site, página de vendas e edição de vídeos', cta: 'Ver possibilidades', href: '/solucoes-sob-medida', rgb: '201, 160, 99' },
