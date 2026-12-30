@@ -1,26 +1,20 @@
 ---
 /**
- * /bio — página de links do Instagram. Mobile primeiro; sem Header, Footer, loader ou JavaScript.
- * Mesmo Design System do site (preto, branco, cinzas e roxo como detalhe).
- * WhatsApp: whatsappUrl de src/data/site.ts (número real já configurado).
+ * /bio: página de links do Instagram. Mobile primeiro; sem Header, Footer, loader ou JavaScript.
+ * Cada cartão fala com um público e mostra trabalho real. Conteúdo em src/data/inicio.ts.
  */
 import '../styles/global.css';
 import IconSprite from '../components/IconSprite.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, LOGO, whatsappUrl } from '../data/site';
+import Phone from '../components/home/Phone.astro';
+import { SITE, LOGO } from '../data/site';
+import { bioCards, bioWhatsapp } from '../data/inicio';
 
 const TITLE = 'Quantum Soluções Digitais | Links';
-const DESCRIPTION = 'Links oficiais da Quantum Soluções Digitais: conheça a Quantum, as soluções para hospedagem, saúde e sob medida e fale com a gente.';
+const DESCRIPTION = 'Links oficiais da Quantum Soluções Digitais: soluções para imobiliárias, hotéis, pousadas, Airbnb, especialistas e empresas.';
 const CANONICAL = 'https://quantumsolucoesdigitais.com.br/bio';
 
-const links = [
-  { label: 'Conheça a Quantum', href: '/' },
-  { label: 'Soluções para Hospedagem', href: '/solucoes-para-hospedagem' },
-  { label: 'Soluções para Saúde', href: '/solucoes-para-saude' },
-  { label: 'Soluções Sob Medida', href: '/solucoes-sob-medida' },
-  // [PENDÊNCIA] se o WhatsApp deixar de existir em site.ts, o card é omitido (nenhum link é inventado).
-  ...(whatsappUrl ? [{ label: 'Fale com a Quantum', href: whatsappUrl, external: true }] : []),
-];
+const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 ---
 
 <!doctype html>
@@ -44,231 +38,94 @@ const links = [
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,500;0,600;1,600&family=Inter:wght@400;500;600&display=swap" />
     <link rel="preload" as="image" href={LOGO.light} />
   </head>
   <body class="bio">
     <IconSprite />
     <main class="page">
-      <header class="top">
+      <header class="in">
         <img class="logo" src={LOGO.light} alt={LOGO.alt} width={LOGO.width} height={LOGO.height} fetchpriority="high" />
+        <h1>Negócios diferentes exigem estratégias digitais <em>diferentes</em></h1>
       </header>
 
-      <nav aria-label="Links da Quantum">
+      <nav aria-label="Soluções da Quantum">
         <ul class="list">
-          {
-            links.map((l, k) => (
-              <li style={`--i:${k}`}>
-                <a class="card" href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>
-                  <span class="n">{String(k + 1).padStart(2, '0')}</span>
-                  <span class="t">{l.label}</span>
-                  <span class="go" aria-hidden="true">
-                    <Icon name="arrow" />
-                  </span>
-                </a>
-              </li>
-            ))
-          }
+          {bioCards.map((c, k) => (
+            <li class="in" style={`--i:${k + 1}`}>
+              <a class:list={['card', c.id]} href={c.href} style={`--rgb:${c.rgb}`} {...ext(c.href)}>
+                <span class="art" aria-hidden="true">
+                  {c.id === 'imoveis' && <img class="full" src="/images/home/terreno-casa.webp" alt="" width="1600" height="1200" />}
+                  {c.id === 'hotel' && <><Phone eager src="/images/home/sitio-m.webp" /><Phone eager src="/images/home/sitio-instagram.webp" w={560} h={1138} /></>}
+                  {c.id === 'posicao' && <><Phone eager src="/images/home/jessbio-m.webp" /><Phone eager src="/images/home/luiza-m.webp" /></>}
+                  {c.id === 'outras' && <><span class="phone reel"><span><video src="/videos/edicao-imovel-p.mp4" poster="/images/home/edicao-imovel.webp" width="320" height="680" autoplay muted loop playsinline preload="metadata" tabindex="-1"></video><i></i></span></span><Phone eager src="/images/home/relogio-m.webp" /></>}
+                  {c.id === 'quantum' && <img class="mark" src="/images/favicon.webp" alt="" />}
+                </span>
+                <span class="tx">
+                  <span class="g">{c.guide}</span>
+                  <span class="t">{c.title}</span>
+                  <span class="b">{c.cta} <Icon name="right" /></span>
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
-
-      <p class="sig">quantumsolucoesdigitais.com.br</p>
     </main>
+
+    <div class="dock"><a href={bioWhatsapp} {...ext(bioWhatsapp)}><Icon name="message" /> Converse com a Quantum</a></div>
   </body>
 </html>
 
 <style is:global>
-  html,
-  body.bio {
-    background: #000;
-    color: #fafafa;
-  }
-  body.bio {
-    min-height: 100svh;
-  }
+  html, body.bio { background: #050505; color: #fafafa; }
 </style>
 
 <style>
-  .page {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100svh;
-    width: min(100%, 560px);
-    margin-inline: auto;
-    padding: clamp(2.5rem, 7svh, 4.5rem) 20px max(1.75rem, env(safe-area-inset-bottom));
-  }
-  /* luz roxa discreta no topo (atmosfera do ds2, nunca identidade) */
-  .page::before {
-    content: '';
-    position: fixed;
-    z-index: -1;
-    inset: 0 0 auto 0;
-    height: 60svh;
-    pointer-events: none;
-    background: radial-gradient(520px 300px at 50% -4%, rgba(var(--amb-violet), 0.2), transparent 72%);
-  }
+  .page { position: relative; isolation: isolate; width: min(100%, 540px); margin-inline: auto; padding: 32px 16px calc(116px + env(safe-area-inset-bottom)); overflow-x: clip; }
+  header { display: grid; justify-items: center; text-align: center; }
+  .logo { width: 148px; height: auto; filter: invert(1); }
+  h1 { margin-top: 22px; font: 500 clamp(1.75rem, 8.1vw, 2.5rem) / 1.02 'Instrument Sans', var(--font); letter-spacing: -0.05em; text-wrap: balance; }
+  h1 em { font-weight: 600; }
 
-  .top {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .logo {
-    width: clamp(168px, 52vw, 212px);
-    height: auto;
-    /* logo.webp é preto sobre branco: inverte para branco sobre o fundo preto (igual ao Header) */
-    filter: invert(1);
-  }
+  .list { margin-top: 26px; display: grid; gap: 12px; }
+  .card { position: relative; display: flex; flex-direction: row; --pw: clamp(82px, 23vw, 116px); min-height: 268px; padding: 0; overflow: hidden; border-radius: 24px; background: radial-gradient(90% 130% at 88% 100%, rgba(var(--rgb), 0.85), rgba(var(--rgb), 0.18) 75%), #131313; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13); -webkit-tap-highlight-color: transparent; transition: transform 0.4s var(--ease-emphasis); }
+  .card:active { transform: scale(0.98); }
+  .card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .tx { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; width: calc(100% - var(--pw) * 2 - 8px); padding: 20px 0 20px 20px; }
+  .g { font-size: 0.8125rem; line-height: 1.3; color: #dcdcdc; }
+  .tx .t { margin: 6px 0 16px; font-size: clamp(1.25rem, 5.7vw, 1.5rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; text-wrap: balance; }
+  .b { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 15px; border-radius: 999px; background: #fff; color: #0a0a0a; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+  .art { position: absolute; inset: 0; }
+  .full { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .imoveis .art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 5%, rgba(5, 5, 5, 0.92) 78%); }
+  .imoveis .tx { width: 100%; justify-content: flex-end; padding-right: 20px; }
+  .imoveis .t { max-width: 15ch; font-size: clamp(1.5rem, 7vw, 1.875rem); }
+  .imoveis .b { margin-top: 0; }
+  .hotel .tx .t, .posicao .tx .t { font-size: clamp(1.0625rem, 4.85vw, 1.5rem); line-height: 1.12; }
+  /* vídeo dentro do celular, com barra de progresso; quem pediu menos movimento vê só a capa */
+  .reel { width: var(--pw); aspect-ratio: 560 / 1194; padding: calc(var(--pw) * 0.028); border-radius: calc(var(--pw) * 0.15); background: #0b0b0c; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 30px 70px rgba(0, 0, 0, 0.5); }
+  .reel > span { position: relative; display: block; height: 100%; overflow: hidden; border-radius: calc(var(--pw) * 0.125); background: url(/images/home/edicao-imovel.webp) center / cover; }
+  .reel video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .reel i { position: absolute; left: 9%; right: 9%; bottom: 5%; height: 2px; border-radius: 9px; background: rgba(255, 255, 255, 0.4); overflow: hidden; }
+  .reel i::after { content: ''; position: absolute; inset: 0; background: #fff; transform-origin: left; animation: reel 9s linear infinite; }
+  @keyframes reel { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { .reel video, .reel i { display: none; } }
+  .quantum { min-height: 196px; background: #fff; color: #0a0a0a; }
+  .quantum .g { color: #555; }
+  .quantum .b { background: #0a0a0a; color: #fff; }
+  .mark { position: absolute; right: -44px; top: 50%; width: 220px; height: auto; translate: 0 -50%; }
+  /* dois celulares com o mesmo destaque: o da esquerda termina antes do botão, o da direita desce um pouco */
+  .art :global(.phone) { position: absolute; transition: translate 0.6s var(--ease-emphasis); }
+  .art :global(.phone:nth-child(1)) { right: calc(var(--pw) - 2px); top: 12px; rotate: -3deg; }
+  .art :global(.phone:nth-child(2)) { right: 8px; top: 56px; rotate: 3deg; }
+  @media (hover: hover) { .card:hover :global(.phone) { translate: 0 -8px; } .card:hover .b :global(.i) { transform: translateX(3px); } }
 
-  nav {
-    width: 100%;
-    margin-top: clamp(2.25rem, 6svh, 3.5rem);
-  }
-  .list {
-    display: grid;
-    gap: 10px;
-  }
-  .card {
-    position: relative;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 14px;
-    min-height: 68px;
-    padding: 16px 18px 16px 20px;
-    border-radius: 16px;
-    color: var(--ink);
-    background: #fff;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.06);
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.5s var(--ease-emphasis), box-shadow 0.5s var(--ease-standard), background 0.4s;
-  }
-  /* fio roxo na borda esquerda: aparece no hover/foco */
-  .card::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 18px;
-    bottom: 18px;
-    width: 2px;
-    border-radius: 2px;
-    background: rgb(var(--amb-violet));
-    transform: scaleY(0);
-    transition: transform 0.5s var(--ease-emphasis);
-  }
-  .n {
-    align-self: start;
-    padding-top: 0.35em;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--n500);
-    font-variant-numeric: tabular-nums;
-  }
-  .t {
-    font-size: clamp(1.0625rem, 4.6vw, 1.1875rem);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-  .go {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    color: var(--ink);
-    background: rgba(0, 0, 0, 0.04);
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
-    transition: transform 0.6s var(--ease-emphasis), background 0.5s, color 0.5s;
-  }
-  .go :global(.i) {
-    width: 14px;
-    height: 14px;
-  }
+  .dock { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; padding: 28px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, #050505 55%); pointer-events: none; }
+  .dock a { pointer-events: auto; display: flex; align-items: center; justify-content: center; gap: 10px; width: min(100%, 508px); height: 56px; margin-inline: auto; border-radius: 999px; background: #fff; color: #0a0a0a; font-weight: 600; letter-spacing: -0.02em; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); }
+  .dock a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-  @media (hover: hover) {
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 18px 44px rgba(var(--amb-violet), 0.2), 0 2px 6px rgba(0, 0, 0, 0.1);
-    }
-    .card:hover::before {
-      transform: scaleY(1);
-    }
-    .card:hover .go {
-      transform: rotate(45deg);
-      background: var(--ink);
-      color: #fff;
-    }
-  }
-  /* toque: feedback imediato e discreto */
-  .card:active {
-    transform: scale(0.985);
-    background: #f1f1f1;
-    transition-duration: 0.12s;
-  }
-  .card:focus-visible {
-    outline: 2px solid rgb(var(--amb-violet));
-    outline-offset: 3px;
-  }
-  .card:focus-visible::before {
-    transform: scaleY(1);
-  }
-
-  .sig {
-    margin-top: auto;
-    padding-top: clamp(2.5rem, 7svh, 4rem);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--n500);
-  }
-
-  /* entrada suave em cascata (CSS puro, sem JavaScript) */
-  .top,
-  .list li,
-  .sig {
-    animation: bioIn 0.9s var(--ease-emphasis) both;
-  }
-  .list li {
-    animation-delay: calc(0.18s + var(--i) * 0.08s);
-  }
-  .top {
-    animation-delay: 0.05s;
-  }
-  .sig {
-    animation-delay: 0.7s;
-  }
-  @keyframes bioIn {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @media (min-width: 900px) {
-    .page {
-      width: min(100%, 600px);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .top,
-    .list li,
-    .sig {
-      animation: none;
-    }
-    .card,
-    .card::before,
-    .go {
-      transition: none;
-    }
-  }
+  .in { animation: bioIn 0.9s var(--ease-emphasis) calc(var(--i, 0) * 0.09s) both; }
+  @keyframes bioIn { from { opacity: 0; transform: translateY(22px); } }
+  @media (prefers-reduced-motion: reduce) { .in { animation: none; } }
 </style>

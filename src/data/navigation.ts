@@ -19,22 +19,24 @@ export interface NavItem {
 }
 
 export const SOLUTION_LINKS: NavLink[] = [
-  { label: 'Soluções para Hospedagem', href: '/solucoes-para-hospedagem' },
-  { label: 'Soluções para Saúde', href: '/solucoes-para-saude' },
-  { label: 'Soluções sob Medida', href: '/solucoes-sob-medida' },
+  // Imobiliárias e Posicionamento ainda não têm página própria: levam ao bloco da Home.
+  { label: 'Imobiliárias e corretores', href: '/#imobiliarias' },
+  { label: 'Hotéis, pousadas e Airbnb', href: '/solucoes-para-hospedagem' },
+  { label: 'Posicionamento digital', href: '/#posicionamento' },
+  { label: 'Outras soluções digitais', href: '/solucoes-sob-medida' },
 ];
 
 export const NAV: NavItem[] = [
   { label: 'Soluções', children: SOLUTION_LINKS },
   // Fase 2: trocar por '/portfolio' quando houver cases reais.
   { label: 'Portfólio', href: '/#portfolio' },
-  { label: 'Processo', href: '/#processo' },
+  { label: 'Como trabalhamos', href: '/#processo' },
   { label: 'Sobre', href: '/#sobre' },
 ];
 
 export const FOOTER_LINKS: NavLink[] = [
   { label: 'Portfólio', href: '/#portfolio' },
-  { label: 'Processo', href: '/#processo' },
+  { label: 'Como trabalhamos', href: '/#processo' },
   { label: 'Sobre', href: '/#sobre' },
   { label: 'Contato', href: CTA.headerHref },
 ];

@@ -1,0 +1,77 @@
+---
+/** Portfólio: cada janela percorre o site real no hover (desktop) ou quando está na tela (toque). */
+import { works } from '../../data/inicio';
+import Icon from '../Icon.astro';
+import Phone from './Phone.astro';
+---
+<section class="section" id="portfolio" data-tone="0" aria-labelledby="wk-title">
+  <div class="container">
+    <div class="head">
+      <h2 class="h2" id="wk-title" data-split>Conheça alguns dos nossos projetos</h2>
+      <p class="rv">Estratégias e soluções desenvolvidas para negócios reais, com diferentes desafios e objetivos.</p>
+    </div>
+    <ul>
+      {works.map((w) => (
+        <li class="rv" style={`--rgb:${w.rgb}`}>
+          <a href={w.href} target="_blank" rel="noopener" aria-label={`${w.name}: ${w.kind} (abre em nova aba)`} data-work>
+            <span class="view"><img src={`/images/home/${w.id}-long.webp`} alt="" width="1000" height="2500" loading="lazy" decoding="async" /></span>
+            <span class="cap"><span><strong>{w.name}</strong>{w.kind}</span><Icon name="arrow" /></span>
+          </a>
+        </li>
+      ))}
+      <li class="app rv" style="--rgb:28, 96, 52">
+        <div class="box">
+          <div class="t"><strong>Guia do hóspede e cardápio digital</strong><p>Além do site, o Sítio Hotel ganhou duas ferramentas próprias, sem precisar instalar aplicativo.</p>
+            <figure><img src="/images/Feedback2.jpg" alt="Mensagem no WhatsApp: Bom dia! Cada vez mais chique esse aplicativo" width="1170" height="323" loading="lazy" decoding="async" /><figcaption>Mensagem da gestora do hotel</figcaption></figure>
+          </div>
+          <div class="ph"><Phone src="/images/guia.jpg" alt="Guia do hóspede" w={1170} h={2007} /><Phone src="/images/cardapio.jpg" alt="Cardápio digital" w={1170} h={1983} /></div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+<script>
+  if (matchMedia('(hover: none)').matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('play', e.isIntersecting)), { rootMargin: '-25% 0px -25% 0px' });
+    document.querySelectorAll('[data-work]').forEach((a) => io.observe(a));
+  }
+</script>
+<style>
+  .head .h2 { font-size: clamp(2.25rem, 5vw, 5rem); }
+  .head p { margin-top: clamp(1rem, 1.6vw, 1.5rem); font-size: clamp(1.125rem, 1.4vw, 1.375rem); line-height: 1.6; }
+  ul { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+  li { grid-column: span 5; min-width: 0; }
+  li:nth-child(1), li:nth-child(4) { grid-column: span 7; }
+  li:nth-child(5) { grid-column: span 5; }
+  li.app { grid-column: span 7; }
+  a, .box { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 24px; color: #fafafa; background: linear-gradient(rgba(var(--rgb), 0.62), rgba(var(--rgb), 0.2)), #121212; }
+  .view { display: block; height: clamp(300px, 33vw, 560px); margin: clamp(16px, 2vw, 28px) clamp(16px, 2vw, 28px) 0; overflow: hidden; border-radius: 12px; container-type: size; }
+  .view img { width: 100%; height: auto; transition: transform 1.4s var(--ease-standard); }
+  .cap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(16px, 2vw, 28px) 22px; font-size: 0.9375rem; line-height: 1.4; color: #e2e2e2; }
+  .cap strong, .t strong { display: block; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; color: #fff; }
+  .cap :global(.i) { width: 22px; height: 22px; transition: transform 0.5s var(--ease-emphasis); }
+  a:hover .view img, a:focus-visible .view img, a:global(.play) .view img { transform: translateY(calc(-100% + 100cqh)); transition: transform 9s linear; }
+  a:hover .cap :global(.i) { transform: translate(4px, -4px); }
+  .box { flex-direction: row; gap: 12px; }
+  .t { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: clamp(20px, 2.6vw, 36px); padding-right: 0; }
+  .t strong { font-size: clamp(1.375rem, 2.2vw, 1.875rem); line-height: 1.1; }
+  .t p { margin-top: 12px; max-width: 40ch; line-height: 1.55; color: #dedede; }
+  figure { margin-top: auto; padding-top: 24px; }
+  figure img { width: 100%; max-width: 340px; height: auto; border-radius: 12px; }
+  figcaption { margin-top: 8px; font-size: 0.8125rem; color: #cfcfcf; }
+  .ph { position: relative; flex: none; width: 47%; min-height: 420px; }
+  .ph :global(.phone) { --pw: clamp(120px, 12.4vw, 210px); position: absolute; }
+  .ph :global(.phone:nth-child(1)) { left: 0; top: 24%; }
+  .ph :global(.phone:nth-child(2)) { left: 46%; top: 8%; }
+  @media (max-width: 860px) {
+    ul { grid-template-columns: 1fr; gap: 16px; }
+    li, li:nth-child(n), li.app { grid-column: 1; }
+    .view { height: 76vw; }
+    .box { flex-direction: column; }
+    .t { padding: 24px 20px 0; }
+    .ph { width: 100%; min-height: 300px; }
+    .ph :global(.phone) { --pw: 146px; }
+    .ph :global(.phone:nth-child(1)) { left: calc(50% - 154px); }
+    .ph :global(.phone:nth-child(2)) { left: calc(50% + 8px); }
+  }
+</style>

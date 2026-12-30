@@ -13,14 +13,14 @@ export const SITE = {
   lang: 'pt-BR',
   locale: 'pt_BR',
   /** [ADAPTAR] direção de mensagem do briefing §2 — não é slogan oficial. */
-  tagline: 'Posicionamento digital estratégico e soluções inteligentes para o seu negócio.',
+  tagline: 'Estratégias de posicionamento e soluções digitais de acordo com a realidade de cada negócio.',
   /** Briefing §1 — fato confirmado. */
   serviceArea: 'Atendimento remoto · Brasil e exterior',
   /** SEO da Home — [CONTEÚDO NOVO NECESSÁRIO] revisar com o cliente. */
   seo: {
-    title: 'Quantum Soluções Digitais — Estratégia, design e tecnologia para o seu negócio',
+    title: 'Quantum Soluções Digitais | Estratégia digital para cada negócio',
     description:
-      'Posicionamento digital estratégico e soluções inteligentes para ajudar seu negócio a conquistar clientes, simplificar processos e ganhar tempo.',
+      'Posicionamento, sites e soluções digitais para imobiliárias, hotéis, pousadas, especialistas e empresas. Estratégia de acordo com a realidade do seu negócio.',
   },
 } as const;
 
@@ -45,9 +45,11 @@ export const CONTACT = {
   email: 'quantumdigital.info@gmail.com' as string | null,
 };
 
-export const whatsappUrl = CONTACT.whatsapp
-  ? `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`
-  : null;
+/** Link do WhatsApp com mensagem própria (cada botão pode dizer de onde a pessoa veio). */
+export const waLink = (message: string = CONTACT.whatsappMessage) =>
+  CONTACT.whatsapp ? `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}` : null;
+
+export const whatsappUrl = waLink();
 
 export const emailUrl = CONTACT.email ? `mailto:${CONTACT.email}` : null;
 

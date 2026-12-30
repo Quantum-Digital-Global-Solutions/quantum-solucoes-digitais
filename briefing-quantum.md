@@ -717,3 +717,17 @@ Não copiar textos ou fatos da referência.
 [INFORMAÇÃO A DEFINIR] Extensão do domínio, fornecedor, plano e condições do bônus de 1 ano de domínio e hospedagem.  
 [INFORMAÇÃO A DEFINIR] Valores para sites com mais de uma página (hoje: [CONSULTAR PROPOSTA PERSONALIZADA]).  
 [INFORMAÇÃO A DEFINIR] Detalhes do vídeo institucional bônus (duração, formato, quantidade de fotos, revisões).
+
+---
+
+## 17. Atualização de dezembro de 2026: nova Home e nova /bio
+
+Esta seção prevalece sobre as anteriores onde houver conflito (inclusive §7 e §13).
+
+- **Frase central:** "Negócios diferentes exigem estratégias digitais diferentes."
+- **Conceito visual:** a Quantum é preto e branco; a cor vem do trabalho de cada cliente.
+- **Quatro frentes:** Imobiliárias e profissionais do mercado imobiliário; Hotéis, pousadas e Airbnb; Estratégia de posicionamento digital; Outras soluções digitais.
+- **Edição de vídeos** volta a fazer parte da oferta, em "Outras soluções digitais".
+- **Conteúdo:** `src/data/inicio.ts`. **Componentes:** `src/components/home/`.
+
+[INFORMAÇÃO A DEFINIR] Páginas próprias de Imobiliárias e de Posicionamento digital (hoje os botões abrem o WhatsApp).

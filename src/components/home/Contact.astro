@@ -1,0 +1,72 @@
+---
+/** Fechamento: a pessoa monta a frase e o WhatsApp abre com a mensagem pronta. */
+import { composer } from '../../data/inicio';
+import { CONTACT, waLink } from '../../data/site';
+import Icon from '../Icon.astro';
+---
+<section class="section" id="contato" data-tone="1" aria-labelledby="ct-title">
+  <div class="container">
+    <h2 class="h2" id="ct-title" data-split>Vamos pensar o digital do seu negócio de forma estratégica?</h2>
+    <p class="sub rv">Sua empresa tem características próprias. Sua estratégia digital também precisa ter.</p>
+    <form class="rv" data-composer data-phone={CONTACT.whatsapp}>
+      <p class="phrase" aria-live="polite"><b data-verb>Tenho</b> <span data-out="b">{composer.business[0]}</span> e quero <span data-out="g">{composer.goal[0]}</span>.</p>
+      <div class="opts">
+        <fieldset><legend>Seu negócio</legend><div>{composer.business.map((v, k) => <label><input type="radio" name="b" value={v} checked={k === 0} /><span>{v.replace(/^(uma?|outro) /, (m) => (m === 'outro ' ? 'outro ' : ''))}</span></label>)}</div></fieldset>
+        <fieldset><legend>O que você precisa</legend><div>{composer.goal.map((v, k) => <label><input type="radio" name="g" value={v} checked={k === 0} /><span>{v}</span></label>)}</div></fieldset>
+      </div>
+      <a class="send" href={waLink() ?? '#'} target="_blank" rel="noopener" data-send>Converse com a Quantum <Icon name="arrow" /></a>
+      <p class="note">Abre o WhatsApp com a sua frase pronta. Atendimento remoto no Brasil e no exterior.</p>
+    </form>
+  </div>
+</section>
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-composer]');
+  if (f) {
+    const send = f.querySelector<HTMLAnchorElement>('[data-send]')!;
+    const verb = f.querySelector<HTMLElement>('[data-verb]')!;
+    const upd = () => {
+      const d = new FormData(f);
+      // "Tenho uma empresa", mas "Sou especialista"
+      const v0 = d.get('b') === 'especialista' ? 'Sou' : 'Tenho';
+      verb.textContent = v0;
+      (['b', 'g'] as const).forEach((k) => {
+        const o = f.querySelector<HTMLElement>(`[data-out=${k}]`)!;
+        const v = String(d.get(k));
+        if (o.textContent !== v) { o.textContent = v; o.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 350 }); }
+      });
+      send.href = `https://wa.me/${f.dataset.phone}?text=${encodeURIComponent(`Olá! ${v0} ${d.get('b')} e quero ${d.get('g')}. Podemos conversar?`)}`;
+    };
+    f.addEventListener('change', upd);
+    f.addEventListener('submit', (e) => e.preventDefault());
+    upd();
+  }
+</script>
+<style>
+  .h2 { margin-inline: auto; text-align: center; text-wrap: balance; font-size: clamp(2.25rem, 5vw, 5rem); }
+  .sub { margin: 1.25rem auto 0; text-align: center; text-wrap: balance; font-size: clamp(1.125rem, 1.4vw, 1.375rem); line-height: 1.6; }
+  form { margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(24px, 4.4vw, 64px); border-radius: 28px; background: #0a0a0a; color: #fafafa; }
+  .phrase { min-height: 2.3em; font-size: clamp(1.875rem, 4.6vw, 4.75rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.045em; }
+  .phrase b { font-weight: inherit; }
+  .phrase span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+  .opts { margin-top: clamp(1.75rem, 4vw, 3rem); display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(24px, 4vw, 56px); }
+  fieldset { border: 0; min-width: 0; }
+  legend { margin-bottom: 12px; color: #b5b5b5; font-size: 0.9375rem; }
+  fieldset div { display: flex; flex-wrap: wrap; gap: 8px; }
+  label { position: relative; cursor: pointer; }
+  label input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  label span { display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 0.9375rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26); transition: background 0.3s, color 0.3s; }
+  label span::first-letter { text-transform: uppercase; }
+  label:hover span { background: rgba(255, 255, 255, 0.1); }
+  input:checked + span { background: #fff; color: #0a0a0a; }
+  input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+  .send { margin-top: clamp(2rem, 4vw, 3rem); display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 0 36px; border-radius: 999px; background: #fff; color: #0a0a0a; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; transition: background 0.3s; }
+  .send:hover { background: #dcdcdc; }
+  .note { margin-top: 14px; font-size: 0.875rem; color: #b5b5b5; }
+  @media (max-width: 860px) {
+    form { margin-inline: -8px; }
+    .phrase { min-height: 3.4em; }
+    .opts { grid-template-columns: 1fr; }
+    label span { padding: 0 15px; }
+    .send { width: 100%; padding: 0 16px; }
+  }
+</style>

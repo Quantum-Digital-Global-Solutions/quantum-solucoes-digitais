@@ -1,0 +1,100 @@
+---
+/** "Estar no digital não é o mesmo que saber utilizá-lo": o mesmo caminho, três decisões. */
+import { decisions, decisionLabels } from '../../data/inicio';
+---
+<section class="section" id="entender" data-tone="1" aria-labelledby="dec-title">
+  <div class="container">
+    <div class="head">
+      <h2 class="h2" id="dec-title" data-split>Estar no digital não é o mesmo que saber utilizá-lo</h2>
+      <div class="rv" style="--d:.2s">
+        <p>Ter um site, produzir conteúdo e estar nas redes sociais são partes de uma estratégia. Por si só, não garantem resultados. Um hotel não conquista hóspedes do mesmo jeito que uma imobiliária atrai compradores.</p>
+        
+      </div>
+    </div>
+
+    <div class="board rv" data-dec>
+      <div class="top"><p>Troque o negócio e veja o que muda</p>
+      <div class="tabs" role="tablist" aria-label="Tipo de negócio">
+        {decisions.map((d, k) => <button type="button" role="tab" id={`dt-${d.id}`} aria-controls={`dp-${d.id}`} aria-selected={k === 0 ? 'true' : 'false'} tabindex={k === 0 ? 0 : -1}>{d.tab}</button>)}
+      </div></div>
+      <div class="panels">
+        {decisions.map((d, k) => (
+          <div class:list={['panel', k === 0 && 'on']} role="tabpanel" id={`dp-${d.id}`} aria-labelledby={`dt-${d.id}`}>
+            <p class="who">{d.who}</p>
+            <ol>
+              {d.steps.map((s, i) => <li style={`--i:${i}`}><span>{decisionLabels[i]}</span><p>{s}</p></li>)}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="fim" data-tone="0">
+    <p class="end h2" data-split>Por isso, não acreditamos em fórmulas prontas.</p>
+    <p class="after rv">Antes de definir o que fazer, é preciso entender o negócio, seu mercado, seu público e como seus clientes tomam decisões. É a partir desse entendimento que desenvolvemos nossas soluções.</p>
+    </div>
+  </div>
+</section>
+<script>
+  const el = document.querySelector<HTMLElement>('[data-dec]');
+  if (el) {
+    const tabs = [...el.querySelectorAll<HTMLElement>('[role=tab]')];
+    const panels = [...el.querySelectorAll<HTMLElement>('[role=tabpanel]')];
+    const set = (i: number, focus = false) => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => p.classList.toggle('on', k === i));
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => set(k));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') set((k + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') set((k - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+  }
+</script>
+<style>
+  .head { text-align: center; }
+  .head .h2 { font-size: clamp(2.25rem, 5.2vw, 5.5rem); line-height: 1.04; letter-spacing: -0.045em; text-wrap: balance; }
+  .head p { margin: clamp(1.25rem, 2vw, 2rem) auto 0; max-width: 88ch; font-size: clamp(1.125rem, 1.5vw, 1.5rem); line-height: 1.5; text-wrap: balance; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; }
+  .top p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); font-weight: 500; letter-spacing: -0.015em; }
+  .board { margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(20px, 3vw, 40px); border-radius: 28px; background: #0a0a0a; color: #fafafa; }
+  .tabs { display: flex; gap: 6px; width: fit-content; padding: 5px; border-radius: 999px; background: #1c1c1c; }
+  .tabs button { min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 0.9375rem; font-weight: 500; color: #bdbdbd; transition: background 0.4s, color 0.4s; }
+  .tabs [aria-selected='true'] { background: #fff; color: #0a0a0a; }
+  .panels { display: grid; }
+  .panel { grid-area: 1 / 1; visibility: hidden; }
+  .panel.on { visibility: visible; }
+  .who { margin-top: clamp(1.75rem, 4vw, 3.5rem); font-size: clamp(2.25rem, 5.4vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
+  ol { margin-top: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: repeat(4, 1fr); }
+  li { position: relative; padding: 28px 28px 8px 0; }
+  li::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: rgba(255, 255, 255, 0.28); transform-origin: left; }
+  li::after { content: ''; position: absolute; top: -4px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
+  li span { font-size: 0.9375rem; color: #a8a8a8; }
+  li p { margin-top: 8px; font-size: clamp(1.0625rem, 1.4vw, 1.4375rem); line-height: 1.4; letter-spacing: -0.01em; }
+  .panel.on .who { animation: up 0.8s var(--ease-emphasis) both; }
+  .panel.on li::before { animation: grow 0.7s var(--ease-emphasis) calc(var(--i) * 0.14s) both; }
+  .panel.on li::after, .panel.on li span, .panel.on li p { animation: up 0.7s var(--ease-emphasis) calc(var(--i) * 0.14s + 0.08s) both; }
+  @keyframes up { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .fim { margin-top: clamp(4.5rem, 12vh, 8rem); padding-top: 1.5rem; }
+  .end { margin: 0 auto; text-align: center; font-size: clamp(2.25rem, 5vw, 5rem); }
+  .after { margin: 1.5rem auto 0; max-width: 92ch; text-align: center; font-size: clamp(1.125rem, 1.4vw, 1.375rem); line-height: 1.55; text-wrap: pretty; }
+  @media (max-width: 860px) {
+    .top { flex-direction: column; align-items: stretch; }
+    .board { margin-inline: -8px; }
+    .tabs { width: 100%; }
+    .tabs button { flex: 1; padding: 0 6px; }
+    ol { grid-template-columns: 1fr; }
+    li { padding: 0 0 24px 26px; }
+    li:last-child { padding-bottom: 0; }
+    li::before { width: 1px; height: 100%; right: auto; left: 4px; top: 8px; transform-origin: top; }
+    li:last-child::before { display: none; }
+    li::after { top: 6px; }
+    li p { margin-top: 4px; }
+    .panel.on li::before { animation-name: growY; }
+    @keyframes growY { from { transform: scaleY(0); } }
+  }
+</style>
