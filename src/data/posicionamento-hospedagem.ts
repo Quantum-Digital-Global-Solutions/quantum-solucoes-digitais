@@ -98,7 +98,7 @@ export const fechamento: Fechamento = {
 };
 
 export const sitio = [
-  { src: '/images/home/sitio-reserva.webp', t: 'Reserva direta pelo site', alt: 'Campo de reserva do site do Sítio Hotel, com chegada, saída e hóspedes' },
+  { src: '/images/home/sitio-motor.webp', t: 'Motor de reservas', alt: 'Motor de reservas do Sítio Hotel, com chegada, partida e número de hóspedes' },
   { src: '/images/guia.jpg', t: 'Guia digital do hóspede', alt: 'Guia digital do hóspede do Sítio Hotel, com clima, Wi-Fi e café da manhã' },
   { src: '/images/cardapio.jpg', t: 'Cardápio digital', alt: 'Cardápio digital do Sítio Hotel, com pedido enviado pelo WhatsApp' },
   { src: '/images/home/sitio-instagram.webp', t: 'Instagram', alt: 'Instagram do Sítio Hotel, com bio, destaques e posts fixados' },

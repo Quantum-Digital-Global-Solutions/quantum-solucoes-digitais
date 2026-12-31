@@ -81,10 +81,10 @@ export const fechamento: Fechamento = {
   ],
   casos: [
     {
-      nome: 'Luiza Bassotto', area: 'Gastroenterologia veterinária', nota: 'O site não faz parte deste pacote',
-      texto: 'O link da bio separa quem tem um animal de quem é médico-veterinário. Cada pessoa encontra o seu caminho sem precisar perguntar.',
+      nome: 'Luiza Bassotto', area: 'Gastroenterologia veterinária', grande: true, nota: 'O site não faz parte deste pacote',
+      texto: 'Os posts fixados apresentam a Luiza e mostram como ela atende. O link da bio separa quem tem um animal de quem é médico-veterinário, e cada pessoa encontra o seu caminho.',
       web: { src: '/images/home/luiza-top.webp', alt: 'Página inicial do site da veterinária Luiza Bassotto' },
-      cels: [{ src: '/images/home/luizabio-m.webp', alt: 'Link da bio de Luiza Bassotto, com caminhos para tutores e para médicos-veterinários', w: 560, h: 1212, leg: 'Link da bio' }],
+      cels: [{ src: '/images/home/luiza-instagram.webp', alt: 'Instagram de Luiza Bassotto, com bio, destaques e posts fixados', w: 780, h: 1489, leg: 'Instagram' }, { src: '/images/home/luizabio-m.webp', alt: 'Link da bio de Luiza Bassotto, com caminhos para tutores e para médicos-veterinários', w: 560, h: 1212, leg: 'Link da bio' }],
     },
     {
       nome: 'Jéssica Sesti', area: 'Mentora sistêmica', grande: true, nota: 'A página de vendas não faz parte deste pacote',
@@ -92,7 +92,7 @@ export const fechamento: Fechamento = {
       /* topo da página sem o aparelho com o aplicativo do curso: atrás dos celulares ele confundia */
       web: { src: '/images/home/destrave-fundo.webp', alt: 'Página de vendas do programa Destrave Sistêmico, de Jéssica Sesti' },
       cels: [
-        { src: '/images/home/jessica-instagram.webp', alt: 'Instagram de Jéssica Sesti, com bio, destaques e posts fixados', w: 780, h: 1581, leg: 'Instagram' },
+        { src: '/images/home/jessica-instagram.webp', alt: 'Instagram de Jéssica Sesti, com bio, destaques e posts fixados', w: 780, h: 1496, leg: 'Instagram' },
         { src: '/images/home/jessbio-m.webp', alt: 'Link da bio de Jéssica Sesti, com uma chamada para cada serviço', w: 560, h: 1212, leg: 'Link da bio' },
       ],
     },
