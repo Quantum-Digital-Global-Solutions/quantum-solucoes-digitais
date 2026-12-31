@@ -1,56 +1,33 @@
 ---
-/** Vídeos imobiliários: o portfólio em celulares. */
-import { reels, quote } from '../../data/imobiliarias';
-import Icon from '../Icon.astro';
-const phones = reels.map((r, k) => ({ r, k })).filter(({ r }) => r || import.meta.env.DEV);
+/** Vídeos imobiliários: três trabalhos com som e, embaixo, o preço. */
+import { videos, precoVideo, quote } from '../../data/imobiliarias';
+import VideoCapa from '../VideoCapa.astro';
+import PrecoVideos from '../PrecoVideos.astro';
 ---
 <section class="section vid" id="videos" data-tone="0" aria-labelledby="vid-title">
   <div class="container">
     <h2 class="h2" id="vid-title" data-split>Vídeos imobiliários</h2>
     <p class="sub rv">Transformamos a apresentação de imóveis e empreendimentos em experiências visuais que despertam desejo.</p>
-
-    <div class:list={['cels', `n${phones.length}`]}>
-      {phones.map(({ r, k }) => r ? (
-        <div class="cel rv"><video data-toca muted loop playsinline preload="none" poster={r.poster} width="540" height="1148" aria-label={r.alt}><source src={r.src} type="video/mp4" /></video></div>
-      ) : (
-        <div class="cel vaga rv"><p><b>Vídeo {k + 1}</b>Espaço reservado para o vídeo do Rafael</p></div>
-      ))}
+    <div class="tres">
+      {videos.map((v) => <VideoCapa {...v} pasta="imoveis" />)}
     </div>
-    <p class="modo rv">Trabalhamos com <strong>vídeos individuais</strong> ou <strong>pacotes</strong> para imobiliárias e corretores</p>
-    <p class="acao rv"><a class="go" href={quote.video} target="_blank" rel="noopener" data-mag>Solicite um orçamento <Icon name="arrow" /></a></p>
+    <p class="aviso">Alguns ambientes e cenas são imagens ilustrativas, criadas com inteligência artificial.</p>
+    <PrecoVideos pv={precoVideo} links={quote} claro />
+    <p class="mais rv">Quer vídeos diferentes ou com mais tempo? <a href={quote.outros} target="_blank" rel="noopener">Consulte condições</a></p>
   </div>
 </section>
-<script>
-  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!parado) {
-    const vio = new IntersectionObserver((es) => es.forEach((e) => {
-      const v = e.target as HTMLVideoElement;
-      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
-    }), { threshold: 0.25 });
-    document.querySelectorAll<HTMLVideoElement>('[data-toca]').forEach((v) => vio.observe(v));
-  }
-</script>
 <style>
   .h2, .sub { text-align: center; text-wrap: balance; }
   .h2 { font-size: clamp(2.25rem, 5vw, 5rem); }
   .sub { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.5vw, 1.5rem); line-height: 1.5; }
-  .cels { --pw: clamp(150px, 19vw, 320px); margin-top: clamp(2.5rem, 4.5vw, 5rem); display: flex; justify-content: center; gap: clamp(14px, 2.4vw, 44px); }
-  .cel { flex: none; width: var(--pw); aspect-ratio: 540 / 1130; overflow: hidden; border-radius: calc(var(--pw) * 0.15); border: calc(var(--pw) * 0.03) solid #0b0b0c; background: #0b0b0c; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24), 0 30px 70px rgba(0, 0, 0, 0.5); }
-  .cel:nth-child(even) { margin-top: 36px; }
-  .cel video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .vaga { display: grid; place-items: center; padding: 16px; background: repeating-linear-gradient(135deg, #1a1a1a 0 14px, #161616 14px 28px); text-align: center; font-size: 0.875rem; line-height: 1.4; color: #c9c9c9; }
-  .vaga b { display: block; margin-bottom: 6px; font-size: 1.125rem; color: #fff; }
-  .modo { margin-top: clamp(2.5rem, 4.5vw, 4.5rem); text-align: center; text-wrap: balance; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; }
-  .modo strong { font-weight: 600; }
-  .acao { margin-top: clamp(1.5rem, 2.4vw, 2.25rem); text-align: center; }
-  .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #fff; color: #0a0a0a; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; transition: background 0.3s; }
-  .go:hover { background: #dcdcdc; }
-  @media (max-width: 860px) {
-    .vid { scroll-margin-top: 36px; }
-    .cels { --pw: 62vw; justify-content: flex-start; margin-inline: calc(50% - 50vw); padding: 4px 20px 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .cels.n1 { justify-content: center; }
-    .cel { scroll-snap-align: center; }
-    .cel:nth-child(even) { margin-top: 0; }
-    .go { width: 100%; }
+  /* a largura acompanha a altura da janela: o vídeo inteiro cabe na tela */
+  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 44px); width: min(100%, clamp(860px, calc((100svh - 190px) * 1.6875 + 80px), 1480px)); margin: clamp(2.5rem, 4.5vw, 5rem) auto 0; }
+  .aviso { margin-top: clamp(1.5rem, 2.2vw, 2.25rem); font-size: 1rem; line-height: 1.45; color: #b4b4b4; text-align: center; text-wrap: balance; }
+  .mais { margin-top: clamp(2rem, 3.4vw, 3.5rem); text-align: center; text-wrap: balance; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; }
+  .mais a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 860px) { .vid { scroll-margin-top: 36px; } }
+  @media (max-width: 700px) {
+    .tres { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+    .tres > :global(:last-child) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
   }
 </style>

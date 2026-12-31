@@ -1,10 +1,9 @@
 /**
  * Conteúdo de /solucoes-para-imobiliarias. Copy enviada pela Roselle (dezembro de 2026).
  *
- * PARA COLOCAR O MATERIAL DO RAFAEL:
- * - vídeos: arquivo .mp4 vertical em public/videos/ e capa em public/images/imoveis/, e preencher `reels`;
- * - landing page: preencher `landing` com as capturas (desktop e celular) e o link.
- * Enquanto estiver `null`, o espaço reservado aparece só na prévia local, nunca no site publicado.
+ * Vídeos: .mp4 e capa .webp com o mesmo nome em public/videos/imoveis/.
+ * Os do Montes Altos mostram a Imobiliária Wesz; a Roselle confirmou a autorização por escrito (31/12/2026).
+ * Landing page: preencher `landing` com as capturas (desktop e celular) e o link.
  */
 import { waLink } from './site';
 const W = (m: string) => waLink(m) ?? '/#contato';
@@ -16,7 +15,9 @@ export const PAGE = {
 };
 
 export const quote = {
-  video: W('Olá! Quero um orçamento de vídeos imobiliários.'),
+  pacote: W('Olá! Quero o pacote de 4 vídeos imobiliários de R$ 998.'),
+  video: W('Olá! Quero um vídeo imobiliário de R$ 350.'),
+  outros: W('Olá! Quero consultar as condições para vídeos imobiliários diferentes ou com mais tempo.'),
   landing: W('Olá! Quero um orçamento de landing page para um lançamento imobiliário.'),
   talk: W('Olá! Trabalho com imóveis e quero conversar com a Quantum.'),
 };
@@ -29,13 +30,12 @@ export const possibilities: { from: string; to: string; a: string; b: string; ag
   { from: 'Um empreendimento ainda no papel,', to: 'um novo estilo de vida', a: `${I}bairro-antes.webp`, b: `${I}bairro-depois.webp`, alt: 'Um loteamento de terra e o mesmo bairro pronto' },
 ];
 
-export interface Reel { src: string; poster: string; alt: string }
-export const reels: (Reel | null)[] = [
-  { src: '/videos/edicao-imovel.mp4', poster: '/images/home/edicao-imovel.webp', alt: 'Vídeo vertical: um terreno vazio vira projeto, casa pronta e a vida dentro dela' },
-  null,
-  null,
-  null,
+export const videos = [
+  { id: 'montes-altos-lote-66', nome: 'Venda de lote', alt: 'Vídeo de um lote à venda no Residencial Montes Altos' },
+  { id: 'montes-altos-obra-e-casa', nome: 'Da obra à casa pronta', alt: 'Vídeo do loteamento em obra e da corretora mostrando a casa' },
+  { id: 'pavilhao-aluga-se', nome: 'Aluguel de pavilhão comercial', alt: 'Vídeo de um pavilhão comercial para alugar' },
 ];
+export const precoVideo = { qtd: 4, vezes: '12x de', parcela: ['101', ',55'], pacote: 'R$ 998', cada: 'R$ 249,50', umParcela: ['35', ',62'], um: 'R$ 350', limite: 'Para vídeos de até 1 minuto' };
 
 export const landing: { desktop: string; mobile: string; url: string; alt: string } | null = null;
 

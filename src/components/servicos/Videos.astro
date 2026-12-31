@@ -1,7 +1,8 @@
 ---
 /** Vídeos: um editor aberto mostra a edição acontecendo; depois, os vídeos de demonstração. */
-import { videoTypes, demonstracao, precoVideo as pv, quote } from '../../data/servicos';
-import Icon from '../Icon.astro';
+import { videoTypes, demonstracao, precoVideo, quote } from '../../data/servicos';
+import VideoCapa from '../VideoCapa.astro';
+import PrecoVideos from '../PrecoVideos.astro';
 import Editor from './Editor.astro';
 ---
 <section class="section vi" id="videos" data-tone="1" aria-labelledby="vi-title">
@@ -21,50 +22,13 @@ import Editor from './Editor.astro';
         <h3>Cada especialista, um estilo de edição</h3>
         <p>Você grava falando para a câmera. A gente cuida do corte, das legendas, das animações, da trilha e do ritmo.</p>
       </div>
-      {demonstracao.map((v) => (
-        <figure class="rv">
-          <div class="tela">
-            <video controls playsinline preload="none" poster={`/videos/demonstracao/${v.id}.webp`} width="720" height="1280" aria-label={v.alt}><source src={`/videos/demonstracao/${v.id}.mp4`} type="video/mp4" /></video>
-            <button type="button" hidden aria-label={`Assistir: ${v.nome}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor" /></svg></button>
-          </div>
-          <figcaption>{v.nome}</figcaption>
-        </figure>
-      ))}
+      {demonstracao.map((v) => <VideoCapa {...v} pasta="demonstracao" />)}
       <p class="aviso">Vídeos de demonstração com personagens criados por inteligência artificial.</p>
     </div>
-    <div class="preco rv" id="preco-videos">
-      <div class="val">
-        <h3>Pacote com {pv.qtd} vídeos</h3>
-        <p class="em">{pv.vezes}</p>
-        <p class="n"><small>R$</small>{pv.parcela[0]}<sup>{pv.parcela[1]}</sup></p>
-        <p class="parc">ou <strong>{pv.pacote}</strong> à vista</p>
-        <p class="cada">Cada vídeo sai por {pv.cada} à vista</p>
-        <p class="lim">{pv.limite}</p>
-        <a class="go w" href={quote.pacote} target="_blank" rel="noopener" data-mag>Quero o pacote <Icon name="arrow" /></a>
-      </div>
-      <div class="val">
-        <h3>Vídeo individual</h3>
-        <p class="em">{pv.vezes}</p>
-        <p class="n"><small>R$</small>{pv.umParcela[0]}<sup>{pv.umParcela[1]}</sup></p>
-        <p class="parc">ou <strong>{pv.um}</strong> à vista</p>
-        <p class="lim">{pv.limite}</p>
-        <a class="go vz" href={quote.video} target="_blank" rel="noopener" data-mag>Quero um vídeo <Icon name="arrow" /></a>
-      </div>
-    </div>
+    <PrecoVideos pv={precoVideo} links={quote} />
     <p class="mais rv">Precisa de vídeos mais longos ou de outra quantidade? <a href={quote.outros} target="_blank" rel="noopener">Fale com a gente</a></p>
   </div>
 </section>
-<script>
-  // a capa fica limpa com um botão de tocar; os controles aparecem durante o vídeo, e só um toca por vez
-  const demos = [...document.querySelectorAll<HTMLElement>('[data-demo] .tela')].map((t) => ({ v: t.querySelector('video')!, b: t.querySelector('button')! }));
-  demos.forEach(({ v, b }) => {
-    v.controls = false;
-    b.hidden = false;
-    b.addEventListener('click', () => { v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); });
-    v.addEventListener('play', () => { b.hidden = true; v.controls = true; demos.forEach((o) => { if (o.v !== v) o.v.pause(); }); });
-    v.addEventListener('ended', () => { if (document.fullscreenElement) return; v.controls = false; v.load(); b.hidden = false; });
-  });
-</script>
 <style>
   .para { margin-top: clamp(3.5rem, 5.5vw, 5.5rem); }
   .para h3 { font-size: clamp(1.5rem, 2.1vw, 2.25rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; text-align: center; }
@@ -79,40 +43,14 @@ import Editor from './Editor.astro';
   .dt { grid-column: 1 / -1; padding-bottom: clamp(1.75rem, 2.6vw, 2.75rem); text-align: center; }
   .dt h3 { font-size: clamp(1.5rem, 2.5vw, 2.875rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
   .dt p { margin: 14px auto 0; font-size: clamp(1.0625rem, 1.25vw, 1.375rem); line-height: 1.45; color: #55555a; text-wrap: balance; }
-  .demo figure { min-width: 0; margin: 0; }
-  .tela { position: relative; overflow: hidden; aspect-ratio: 9 / 16; border-radius: 18px; }
-  .tela video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .tela button { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; width: 100%; padding: 4.5%; border: 0; background: none; color: #0a0a0a; cursor: pointer; }
-  .tela button[hidden] { display: none; }
-  .tela svg { width: clamp(40px, 20%, 68px); height: auto; padding: clamp(8px, 4%, 14px); border-radius: 50%; background: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28); transition: transform 0.25s; }
-  .tela button:hover svg { transform: scale(1.1); }
-  .tela button:focus-visible { outline: 3px solid #fff; outline-offset: -7px; border-radius: 18px; }
-  .demo figcaption { margin-top: 12px; font-size: clamp(1rem, 1.15vw, 1.25rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; text-align: center; }
   .aviso { grid-column: 1 / -1; margin-top: clamp(1.5rem, 2.2vw, 2.25rem); font-size: 1rem; line-height: 1.45; color: #55555a; text-align: center; text-wrap: balance; }
   @media (max-width: 1000px) {
     .demo { grid-template-columns: repeat(5, clamp(210px, 62vw, 270px)); gap: 0 14px; margin-inline: calc(50% - 50vw); padding-inline: 24px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 24px; scrollbar-width: none; }
     .demo::-webkit-scrollbar { display: none; }
-    .demo figure { scroll-snap-align: start; }
+    .demo > :global(figure) { scroll-snap-align: start; }
     .dt, .aviso { position: sticky; left: 0; justify-self: start; width: calc(100vw - 48px); }
   }
-  /* mesmo desenho dos blocos de preço de Sites e Páginas */
-  .preco { margin-top: clamp(3.5rem, 6vw, 6rem); display: grid; grid-template-columns: 1fr 1fr; border-radius: 26px; background: #0a0a0a; color: #fff; scroll-margin-top: 110px; }
-  .val { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(26px, 3.6vw, 64px); }
-  .preco h3 { font-size: clamp(1.25rem, 1.7vw, 1.875rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
-  .n { display: flex; align-items: flex-start; margin-top: 10px; font-family: 'Instrument Sans', var(--font); font-size: clamp(5rem, 9vw, 9.5rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.06em; }
-  .em { margin-top: 14px; font-size: clamp(1.5rem, 2.3vw, 2.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
-  .n sup { margin: 0.2em 0 0 0.14em; font-size: 0.42em; line-height: 1; letter-spacing: -0.05em; vertical-align: baseline; }
-  .n small { margin: 0.32em 0.35em 0 0; font-size: 0.26em; line-height: 1; letter-spacing: -0.02em; }
-  .parc { margin-top: 14px; font-size: clamp(1.125rem, 1.4vw, 1.5rem); letter-spacing: -0.02em; }
-  .preco strong { font-weight: 600; white-space: nowrap; }
-  .cada { margin-top: 6px; font-size: clamp(1.125rem, 1.4vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; color: #ffd23c; }
-  .val + .val { border-left: 1px solid #3a3a3d; }
-  .lim { margin: 14px 0 clamp(1.5rem, 2.2vw, 2.25rem); font-size: clamp(1.0625rem, 1.2vw, 1.25rem); line-height: 1.4; }
-  .preco .go { margin-top: auto; }
-  .preco .vz { background: none; box-shadow: inset 0 0 0 1.5px #fff; }
-  .preco .vz:hover { background: #fff; color: #0a0a0a; }
   .mais { margin-top: clamp(2rem, 3.4vw, 3.5rem); text-align: center; text-wrap: balance; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; }
   .mais a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 860px) { .preco { grid-template-columns: minmax(0, 1fr); } .val + .val { border-left: 0; border-top: 1px solid #3a3a3d; } }
   @media (max-width: 1100px) { .quebra { display: none; } }
 </style>
