@@ -5,7 +5,7 @@
 import { waLink } from './site';
 import { fechamento as empresas, type Estrategia, type Fechamento } from './empresas';
 export const PAGE = {
-  canonical: 'https://quantumsolucoesdigitais.com.br/solucoes-para-hospedagem',
+  canonical: 'https://quantumsolucoesdigitais.com.br/solucoes-para-hospedagem/',
   title: 'Posicionamento Digital Estratégico para Hospedagens | Quantum',
   description: 'Estratégias de posicionamento para hotéis, pousadas e acomodações independentes que desejam valorizar seus diferenciais, atrair os hóspedes certos e gerar mais oportunidades de reserva.',
 };
