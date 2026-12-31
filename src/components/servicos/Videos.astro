@@ -28,16 +28,18 @@ const vs = verticals.map((v, k) => ({ v, k })).filter(({ v }) => v || dev);
     <div class="preco rv" id="preco-videos">
       <div class="val">
         <h3>Pacote com {pv.qtd} vídeos</h3>
-        <p class="n"><small>R$</small>{pv.pacote}</p>
-        <p class="parc">à vista, ou até <strong>{pv.parcelas}</strong></p>
-        <p class="cada">Cada vídeo sai por {pv.cada}</p>
+        <p class="em">{pv.vezes}</p>
+        <p class="n"><small>R$</small>{pv.parcela[0]}<sup>{pv.parcela[1]}</sup></p>
+        <p class="parc">ou <strong>{pv.pacote}</strong> à vista</p>
+        <p class="cada">Cada vídeo sai por {pv.cada} à vista</p>
         <p class="lim">{pv.limite}</p>
         <a class="go w" href={quote.pacote} target="_blank" rel="noopener" data-mag>Quero o pacote <Icon name="arrow" /></a>
       </div>
       <div class="val">
         <h3>Vídeo individual</h3>
-        <p class="n"><small>R$</small>{pv.um}</p>
-        <p class="parc">à vista, ou até <strong>{pv.umParcelas}</strong></p>
+        <p class="em">{pv.vezes}</p>
+        <p class="n"><small>R$</small>{pv.umParcela[0]}<sup>{pv.umParcela[1]}</sup></p>
+        <p class="parc">ou <strong>{pv.um}</strong> à vista</p>
         <p class="lim">{pv.limite}</p>
         <a class="go vz" href={quote.video} target="_blank" rel="noopener" data-mag>Quero um vídeo <Icon name="arrow" /></a>
       </div>
@@ -73,6 +75,8 @@ const vs = verticals.map((v, k) => ({ v, k })).filter(({ v }) => v || dev);
   .val { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(26px, 3.6vw, 64px); }
   .preco h3 { font-size: clamp(1.25rem, 1.7vw, 1.875rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
   .n { display: flex; align-items: flex-start; margin-top: 10px; font-family: 'Instrument Sans', var(--font); font-size: clamp(5rem, 9vw, 9.5rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.06em; }
+  .em { margin-top: 14px; font-size: clamp(1.5rem, 2.3vw, 2.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+  .n sup { margin: 0.2em 0 0 0.14em; font-size: 0.42em; line-height: 1; letter-spacing: -0.05em; vertical-align: baseline; }
   .n small { margin: 0.32em 0.35em 0 0; font-size: 0.26em; line-height: 1; letter-spacing: -0.02em; }
   .parc { margin-top: 14px; font-size: clamp(1.125rem, 1.4vw, 1.5rem); letter-spacing: -0.02em; }
   .preco strong { font-weight: 600; white-space: nowrap; }

@@ -36,8 +36,9 @@ import Icon from '../Icon.astro';
     <div class="preco rv" id="preco-pagina">
       <div class="val">
         <h3>Sua página pronta por</h3>
-        <p class="n"><small>R$</small>{pr.vista}</p>
-        <p class="parc">à vista, ou até <strong>{pr.parcelas}</strong></p>
+        <p class="em">{pr.vezes}</p>
+        <p class="n"><small>R$</small>{pr.parcela[0]}<sup>{pr.parcela[1]}</sup></p>
+        <p class="parc">ou <strong>{pr.vista}</strong> à vista</p>
         <a class="go" href={quote.landing} target="_blank" rel="noopener" data-mag>Quero a minha página <Icon name="arrow" /></a>
       </div>
       <div class="det">
@@ -118,6 +119,8 @@ import Icon from '../Icon.astro';
   .val { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
   .preco h3 { font-size: clamp(1.25rem, 1.7vw, 1.875rem); letter-spacing: -0.03em; text-align: left; }
   .n { display: flex; align-items: flex-start; margin-top: 10px; font-family: 'Instrument Sans', var(--font); font-size: clamp(5rem, 9vw, 9.5rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.06em; font-variant-numeric: lining-nums; }
+  .em { margin-top: 14px; font-size: clamp(1.5rem, 2.3vw, 2.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+  .n sup { margin: 0.2em 0 0 0.14em; font-size: 0.42em; line-height: 1; letter-spacing: -0.05em; vertical-align: baseline; }
   .n small { margin: 0.32em 0.35em 0 0; font-size: 0.26em; line-height: 1; letter-spacing: -0.02em; }
   .parc { margin-top: 14px; font-size: clamp(1.125rem, 1.4vw, 1.5rem); letter-spacing: -0.02em; }
   .parc strong { font-weight: 600; white-space: nowrap; }

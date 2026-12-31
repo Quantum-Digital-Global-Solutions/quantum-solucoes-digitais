@@ -45,9 +45,9 @@ export const custoSite = [
   { t: 'Conteúdo', d: 'Textos e fotos prontos ou criados do zero' },
 ];
 /** Preço da página única. Ao mudar o valor, mudar também a mensagem `quote.landing`. */
-export const precoPagina = { vista: '494', parcelas: '12x de R$ 50,27', mensal: 'R$ 29', itens: ['Design personalizado', 'Perfeita no celular e no computador', 'Preparada para o Google e para as respostas de IA'] };
+export const precoPagina = { vezes: '12x de', parcela: ['50', ',27'], vista: 'R$ 494', mensal: 'R$ 29', itens: ['Design personalizado', 'Perfeita no celular e no computador', 'Preparada para o Google e para as respostas de IA'] };
 /** Preço dos vídeos. Ao mudar, mudar também as mensagens `quote.pacote` e `quote.video`. */
-export const precoVideo = { qtd: 10, pacote: '494', parcelas: '12x de R$ 50,27', cada: 'R$ 49,40', um: '98', umParcelas: '12x de R$ 9,97', limite: 'Para vídeos de até 1 minuto' };
+export const precoVideo = { qtd: 10, vezes: '12x de', parcela: ['50', ',27'], pacote: 'R$ 494', cada: 'R$ 49,40', umParcela: ['9', ',97'], um: 'R$ 98', limite: 'Para vídeos de até 1 minuto' };
 
 /** Partes da página do Destrave: `y` é a posição na captura de celular (390px de largura). */
 export const anatomy = [
