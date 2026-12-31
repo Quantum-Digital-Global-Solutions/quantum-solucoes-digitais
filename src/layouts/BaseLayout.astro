@@ -10,9 +10,11 @@ interface Props {
   description?: string;
   /** URL canônica absoluta. Sem ela, usa o domínio de astro.config.mjs (quando definido). */
   canonical?: string;
+  /** Tela de abertura (contador 000→100). Só a home usa. */
+  opening?: boolean;
 }
 
-const { title = SITE.seo.title, description = SITE.seo.description, canonical: canonicalProp } = Astro.props;
+const { title = SITE.seo.title, description = SITE.seo.description, canonical: canonicalProp, opening = false } = Astro.props;
 
 // Canonical e og:url: valor explícito da página ou, quando o domínio final estiver definido em astro.config.mjs, o da rota atual.
 const canonical = canonicalProp ?? (Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null);
@@ -53,15 +55,15 @@ const canonical = canonicalProp ?? (Astro.site ? new URL(Astro.url.pathname, Ast
     />
     <link rel="preload" as="image" href={LOGO.light} />
 
-    <!-- Abertura: a cortina roda uma vez por sessão; nunca prende a página -->
-    <script is:inline>
+    <!-- Abertura: só na home, uma vez por sessão; nunca prende a página -->
+    <script is:inline define:vars={{ opening }}>
       (function () {
         var h = document.documentElement;
         h.classList.remove('no-js');
         h.classList.add('js');
-        var seen = false;
+        var seen = !opening;
         try {
-          seen = sessionStorage.getItem('q-intro') === '1';
+          seen = seen || sessionStorage.getItem('q-intro') === '1';
         } catch (e) {}
         h.classList.add(seen ? 'intro-seen' : 'loading');
         setTimeout(function () {
@@ -77,15 +79,17 @@ const canonical = canonicalProp ?? (Astro.site ? new URL(Astro.url.pathname, Ast
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <IconSprite />
 
-    <div class="loader" aria-hidden="true">
-      <div class="loader-half l"></div>
-      <div class="loader-half r"></div>
-      <div class="loader-in">
-        <img class="loader-logo" style="filter:invert(1)" src={LOGO.light} alt="" width={LOGO.width} height={LOGO.height} />
-        <span class="loader-line"></span>
-        <span class="loader-count">000</span>
+    {opening && (
+      <div class="loader" aria-hidden="true">
+        <div class="loader-half l"></div>
+        <div class="loader-half r"></div>
+        <div class="loader-in">
+          <img class="loader-logo" style="filter:invert(1)" src={LOGO.light} alt="" width={LOGO.width} height={LOGO.height} />
+          <span class="loader-line"></span>
+          <span class="loader-count">000</span>
+        </div>
       </div>
-    </div>
+    )}
 
     <div class="progress" aria-hidden="true"></div>
     <Header />

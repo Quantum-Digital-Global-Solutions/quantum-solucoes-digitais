@@ -58,13 +58,14 @@ const open = () => {
   opened = true;
   html.classList.add('go', 'is-open');
   html.classList.remove('loading');
-  try {
-    sessionStorage.setItem('q-intro', '1');
-  } catch {
-    /* armazenamento indisponível: a abertura volta a rodar na próxima visita */
-  }
   const loader = qs('.loader');
   if (loader) {
+    /* só a home tem a abertura: entrar antes por outra página não a gasta */
+    try {
+      sessionStorage.setItem('q-intro', '1');
+    } catch {
+      /* armazenamento indisponível: a abertura volta a rodar na próxima visita */
+    }
     loader.classList.add('out');
     setTimeout(() => loader.remove(), 1100);
   }
