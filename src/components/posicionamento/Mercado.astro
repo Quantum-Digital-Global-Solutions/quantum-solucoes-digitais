@@ -1,0 +1,66 @@
+---
+/** Empresas: "O mercado mudou", com a simulação de busca. */
+import { mercado } from '../../data/empresas';
+---
+<section class="section mer" data-tone="1" aria-labelledby="mer-t">
+  <div class="container">
+    <h2 class="tt" id="mer-t" data-split>O mercado mudou.<br /> A forma de conquistar clientes também</h2>
+    <div class="duo">
+      <div class="tx rv">
+        <p>Talvez sua empresa tenha crescido durante anos por meio de indicações, da reputação construída no mercado ou da sua localização.</p>
+        <p><strong>Mas o comportamento do consumidor mudou.</strong></p>
+        <p>Hoje, seus potenciais clientes pesquisam, comparam, avaliam e formam uma opinião sobre sua empresa antes mesmo de entrar em contato.</p>
+        <p>Se sua presença digital não comunica seus diferenciais, você pode estar perdendo clientes para concorrentes que simplesmente sabem se apresentar melhor.</p>
+      </div>
+      <div class="busca rv" data-ciclo="3400" data-k="0">
+        <div class="abas">{mercado.map((m, k) => <button type="button" data-b aria-pressed={k ? 'false' : 'true'}>{m.t}</button>)}</div>
+        <div class="res">
+          <p class="barra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4" /></svg>móveis sob medida</p>
+          <div class="r r1"><span class="ft vazia"></span><div><b>Empresa com 28 anos de mercado</b><p>Móveis em geral</p><ul><li>Sem fotos dos trabalhos</li><li>Não explica como atende</li></ul></div></div>
+          <div class="r r2"><span class="ft" style="background-image:url(/images/imoveis/sala-depois.webp)"></span><div><b>Empresa com 3 anos de mercado</b><p>Móveis sob medida para casas e apartamentos</p><ul><li>Mostra cada casa entregue</li><li>Explica todas as etapas</li></ul></div><em>Escolhida</em></div>
+          <div class="r r3"><span class="ft vazia"></span><div><b>Empresa com 12 anos de mercado</b><p>Fale conosco</p></div></div>
+        </div>
+        <div class="leg" aria-live="off">{mercado.map((m) => <p data-v>{m.d}</p>)}</div>
+        <small>Simulação ilustrativa</small>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .mer { background: #f5f5f5; color: #0a0a0a; }
+  .duo { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 96px); align-items: center; margin-top: clamp(2.5rem, 4.6vw, 5rem); }
+  .tx p { font-size: clamp(1.125rem, 1.4vw, 1.5rem); line-height: 1.5; text-wrap: pretty; }
+  .tx p + p { margin-top: 1.1em; }
+  .tx strong { font-size: 1.35em; font-weight: 600; line-height: 1.2; letter-spacing: -0.035em; }
+  .busca { padding: clamp(18px, 2.2vw, 40px); border-radius: 26px; background: #0a0a0a; color: #fff; }
+  .abas { display: flex; flex-wrap: wrap; gap: 6px; }
+  .abas button { padding: 10px 16px; border-radius: 99px; font-size: clamp(0.9375rem, 1.1vw, 1.125rem); font-weight: 600; letter-spacing: -0.02em; color: #b4b4b4; transition: background 0.4s, color 0.4s; }
+  .abas [aria-pressed='true'] { background: #fff; color: #0a0a0a; }
+  .res { margin-top: 18px; padding: clamp(12px, 1.3vw, 22px); border-radius: 18px; background: #fff; color: #0a0a0a; }
+  .barra { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 99px; background: #efefef; font-size: 1rem; }
+  .barra svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .r { position: relative; display: grid; grid-template-columns: clamp(76px, 7.4vw, 124px) 1fr; gap: 16px; align-items: center; margin-top: 10px; padding: 10px; border-radius: 14px; box-shadow: inset 0 0 0 2px transparent; transition: opacity 0.6s, box-shadow 0.6s, background 0.6s; }
+  .ft { height: clamp(76px, 6.2vw, 104px); border-radius: 10px; background: #ddd center / cover; }
+  .vazia { background: linear-gradient(135deg, #e4e4e4 49.4%, #cfcfcf 49.6% 50.4%, #e4e4e4 50.6%); }
+  .r b { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  .r p { font-size: 0.9375rem; color: #55555a; line-height: 1.35; }
+  .r ul { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 0.9375rem; font-weight: 500; opacity: 0; transition: opacity 0.6s; }
+  .r1 li { color: #a52a1a; } .r2 li { color: #1c6b34; }
+  .r em { position: absolute; right: 12px; top: 10px; padding: 5px 12px; border-radius: 99px; background: #0a0a0a; color: #fff; font-size: 0.8125rem; font-style: normal; font-weight: 600; opacity: 0; scale: 0.8; transition: opacity 0.5s, scale 0.5s var(--ease-emphasis); }
+  .busca:not([data-k='0']) .r3 { opacity: 0.22; }
+  .busca:is([data-k='1'], [data-k='2']) :is(.r1, .r2) { box-shadow: inset 0 0 0 2px #0a0a0a; }
+  .busca:is([data-k='2'], [data-k='3']) .r ul { opacity: 1; }
+  .busca[data-k='3'] .r1 { opacity: 0.22; }
+  .busca[data-k='3'] .r2 { background: #f2f2f0; box-shadow: inset 0 0 0 2px #0a0a0a; }
+  .busca[data-k='3'] .r em { opacity: 1; scale: 1; }
+  .leg { display: grid; margin-top: 18px; font-size: clamp(1.125rem, 1.4vw, 1.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; }
+  .leg p { grid-area: 1 / 1; opacity: 0; transition: opacity 0.4s; }
+  .leg .on { opacity: 1; }
+  .busca small { display: block; margin-top: 10px; font-size: 0.8125rem; color: #b4b4b4; }
+  @media (max-width: 1000px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) {
+    .abas button { padding: 9px 13px; }
+    .r em { top: auto; bottom: 10px; }
+    .r ul { flex-direction: column; }
+  }
+</style>

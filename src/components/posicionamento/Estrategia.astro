@@ -1,0 +1,225 @@
+---
+/** As seis perguntas e, ao lado, a folha sendo preenchida; depois diagnóstico, guia folheável e vitrine. */
+import type { Estrategia } from '../../data/empresas';
+interface Props { c: Estrategia; tres?: boolean }
+const { c, tres = false } = Astro.props;
+const { perguntas, direcao, diagnostico, guia, vitrine, mapa } = c;
+---
+<section class="section est" data-tone="0" aria-labelledby="est-t">
+  <div class="container">
+    <h2 class="tt" id="est-t" data-split>{c.titulo}</h2>
+    {c.intro.map((t) => <p class="sb rv">{t}</p>)}
+    <div class="folha">
+      <p class="cab" aria-hidden="true"><span></span><span>Exemplo: {c.exemplo}</span></p>
+      <dl>{perguntas.map((p) => <div class="ln rv"><dt>{p.q}</dt><dd><span>{p.r}</span></dd></div>)}</dl>
+      <div class="ln dir rv"><p>A direção que nasce dessas respostas</p><p class="fr">{direcao}</p></div>
+    </div>
+    <small class="fict">{c.ficticia}</small>
+    <p class="fim rv"><strong>{c.fim[0]}</strong>{c.fim[1]}</p>
+  </div>
+</section>
+
+<section class="section ent" data-tone="1" aria-labelledby="ent-t">
+  <div class="container">
+    <h2 class="tt" id="ent-t" data-split>{c.entrega}</h2>
+
+    <article class="bl dg rv">
+      <div class="info">
+        <h3>Diagnóstico estratégico</h3>
+        <p>{c.textoDiagnostico}</p>
+        <ul class="ls">{diagnostico.map((d) => <li>{d}</li>)}</ul>
+      </div>
+      <figure class="mapa" data-mapa>
+        <div class="pl" aria-hidden="true">
+          <span class="ex t">{mapa.t}</span><span class="ex b">{mapa.b}</span><span class="ex l">{mapa.l}</span><span class="ex r">{mapa.r}</span>
+          {[[17, 72], [27, 82], [33, 63], [22, 40], [61, 74], [73, 84], [80, 66], [44, 78]].map(([x, y]) => <i style={`left:${x}%;top:${y}%`} />)}
+          <span class="livre">Espaço livre</span><b>{c.nome}</b>
+        </div>
+        <figcaption>Exemplo de análise: {mapa.legenda}</figcaption>
+      </figure>
+    </article>
+
+    <article class="bl gu rv" data-ciclo="4600" data-k="0">
+      <div class="info">
+        <h3>Guia Estratégico de Posicionamento Digital</h3>
+        <p>{c.textoGuia}</p>
+        <div class="it">{guia.map((g, k) => <button type="button" data-b aria-pressed={k ? 'false' : 'true'}>{g.t}</button>)}</div>
+      </div>
+      <div class="livro">
+        {guia.map((g, k) => (
+          <div class:list={['pg', g.tipo]} data-v>
+            <p class="ca"><span>{c.nome}</span><span>{k + 1}</span></p>
+            <h4>{g.t}</h4>
+            {g.tipo === 'frase' && <><p class="gr">{g.frase}</p><p class="no">{g.nota}</p></>}
+            {g.tipo === 'lista' && <ul>{g.itens.map((i) => <li>{i}</li>)}</ul>}
+            {g.tipo === 'passos' && <dl>{g.passos.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
+            {g.tipo === 'pares' && <table><thead><tr><th>{g.cab[0]}</th><th>{g.cab[1]}</th></tr></thead><tbody>{g.pares.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table>}
+          </div>
+        ))}
+      </div>
+    </article>
+
+    <article class:list={["bl vi rv", { tres }]} data-ciclo="4200" data-k="0">
+      <div class="info">
+        <h3>{c.tituloVitrine}</h3>
+        <p>{c.textoVitrine}</p>
+        <div class="it">{vitrine.map((v, k) => <button type="button" data-b aria-pressed={k ? 'false' : 'true'}><b>{v.t}</b><span>{v.d}</span></button>)}</div>
+        <p class="obs">Os materiais são entregues prontos para publicação. Quando a estratégia inicial exigir a gravação de vídeos ou stories, você recebe os roteiros e orientações correspondentes.</p>
+      </div>
+      <div class="cels"><slot /><small>{c.ficticia}</small></div>
+    </article>
+  </div>
+</section>
+<script>
+  /* um só motor: passa sozinho enquanto está na tela e para quando a pessoa escolhe */
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-ciclo]').forEach((el) => {
+    const bs = [...el.querySelectorAll<HTMLElement>('[data-b]')], vs = [...el.querySelectorAll<HTMLElement>('[data-v]')];
+    let k = 0, t = 0, solto = !quieto;
+    const vai = (i: number) => {
+      k = i;
+      el.dataset.k = String(i);
+      bs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      vs.forEach((v, j) => { v.classList.toggle('on', j === i); v.classList.toggle('foi', j < i); v.inert = j !== i; });
+      /* no celular as abas rolam para o lado: a atual fica sempre à vista */
+      const fila = bs[i].parentElement!;
+      if (fila.scrollWidth > fila.clientWidth) fila.scrollTo({ left: bs[i].offsetLeft - fila.offsetLeft - 18, behavior: quieto ? 'auto' : 'smooth' });
+    };
+    vai(0);
+    bs.forEach((b, i) => b.addEventListener('click', () => { solto = false; clearInterval(t); vai(i); }));
+    new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting && solto) t = window.setInterval(() => vai((k + 1) % bs.length), +el.dataset.ciclo!); }, { threshold: 0.35 }).observe(el);
+  });
+  const mapa = document.querySelector('[data-mapa]');
+  if (mapa) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { mapa.classList.add('vai'); o.disconnect(); } }, { threshold: 0.5 }).observe(mapa);
+</script>
+<style>
+  .folha { --q: 46%; position: relative; margin-top: clamp(2.5rem, 4.4vw, 4.5rem); }
+  /* a folha é uma só, atrás das respostas */
+  .folha::before { content: ''; position: absolute; inset: 0 0 0 var(--q); border-radius: 20px; background: var(--papel); }
+  .cab, .ln { position: relative; display: grid; grid-template-columns: var(--q) 1fr; }
+  .cab span:last-child { padding: clamp(20px, 2vw, 34px) clamp(20px, 3vw, 56px) 14px; color: var(--marca); font-size: 1rem; font-weight: 600; }
+  .ln > * { padding-block: clamp(16px, 1.5vw, 28px); line-height: 1.3; }
+  .ln > :first-child { padding-right: clamp(16px, 3vw, 56px); border-top: 1px solid rgba(255, 255, 255, 0.24); font-size: clamp(1.125rem, 1.5vw, 1.625rem); font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
+  .ln > :last-child { margin-inline: clamp(20px, 3vw, 56px); border-top: 1px solid var(--fio); color: var(--tinta); font-size: clamp(1.125rem, 1.5vw, 1.625rem); font-weight: 600; letter-spacing: -0.03em; }
+  .ln dd span { background: linear-gradient(var(--grifo), var(--grifo)) 0 88% / 0% 36% no-repeat; }
+  /* a resposta aparece como se fosse escrita e depois marcada */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .ln dd span { display: inline-block; clip-path: inset(0 100% 0 0); transition: clip-path 1.1s 0.45s var(--ease-standard); }
+    :global(.js) .ln.in dd span { clip-path: inset(0 -2% 0 0); }
+  }
+  .dir > :first-child { font-weight: 600; }
+  .dir .fr { padding-block: clamp(24px, 2.6vw, 48px) clamp(28px, 3vw, 56px); font-family: 'Instrument Sans', var(--font); font-size: clamp(1.625rem, 2.9vw, 3.25rem); line-height: 1.06; letter-spacing: -0.045em; text-wrap: balance; }
+  .fict { display: block; margin-top: 12px; text-align: right; font-size: 0.8125rem; color: #b4b4b4; }
+  .fim { margin-top: clamp(3rem, 5.4vw, 5.5rem); text-align: center; font-size: clamp(1.125rem, 1.35vw, 1.5rem); line-height: 1.5; }
+  .fim strong { display: block; margin-bottom: 0.5em; font-size: clamp(1.625rem, 2.9vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.045em; text-wrap: balance; }
+
+  .est { background: #000; color: #fafafa; }
+  .ent { background: #f5f5f5; color: #0a0a0a; }
+  .bl { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 4vw, 80px); align-items: center; margin-top: clamp(16px, 1.6vw, 28px); padding: clamp(24px, 4vw, 76px); border-radius: 28px; }
+  .dg { margin-top: clamp(2.5rem, 4.4vw, 4.5rem); background: #fff; color: #0a0a0a; }
+  .gu { background: #0a0a0a; color: #fff; }
+  .vi { background: #fff; color: #0a0a0a; }
+  h3 { font-size: clamp(1.75rem, 2.9vw, 3.25rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; text-wrap: balance; }
+  .info > p { margin-top: 1rem; font-size: clamp(1.0625rem, 1.25vw, 1.375rem); line-height: 1.5; text-wrap: pretty; }
+  .ls { margin-top: clamp(1.25rem, 2vw, 2rem); }
+  .ls li { padding: 13px 0; border-top: 1px solid #dcdcdc; font-size: clamp(1.0625rem, 1.25vw, 1.375rem); font-weight: 500; letter-spacing: -0.02em; }
+
+  .pl { position: relative; aspect-ratio: 5 / 4; border-radius: 20px; background: linear-gradient(#cfcfcf, #cfcfcf) 50% / 1px 100% no-repeat, linear-gradient(#cfcfcf, #cfcfcf) 50% / 100% 1px no-repeat, #f3f3f3; font-size: clamp(0.8125rem, 1vw, 1.0625rem); }
+  .ex { position: absolute; z-index: 1; padding: 3px 8px; background: #f3f3f3; font-weight: 500; white-space: nowrap; }
+  .t { top: 10px; left: 50%; translate: -50%; } .b { bottom: 10px; left: 50%; translate: -50%; } .l { left: 8px; top: 50%; translate: 0 -50%; } .r { right: 8px; top: 50%; translate: 0 -50%; }
+  .pl i { position: absolute; width: 4.2%; aspect-ratio: 1; margin: -2.1%; border-radius: 50%; background: #8f8f94; }
+  .livre { position: absolute; left: 58%; top: 13%; width: 34%; height: 30%; display: grid; place-items: end center; padding-bottom: 8px; border: 2px dashed #0a0a0a; border-radius: 18px; color: #0a0a0a; font-weight: 600; }
+  .pl b { position: absolute; left: 75%; top: 25%; display: grid; place-items: center; width: 15%; aspect-ratio: 1; margin: -7.5%; border-radius: 50%; background: var(--tinta); color: var(--papel); font-family: 'Instrument Sans', var(--font); font-size: clamp(1rem, 1.6vw, 1.75rem); font-weight: 600; letter-spacing: -0.05em; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .mapa:not(.vai) .livre { opacity: 0; scale: 0.8; } :global(.js) .mapa:not(.vai) b { left: 36%; top: 70%; scale: 0.5; }
+    .livre { transition: opacity 0.7s 0.5s, scale 0.7s 0.5s var(--ease-emphasis); } .pl b { transition: left 1.3s 1.3s var(--ease-emphasis), top 1.3s 1.3s var(--ease-emphasis), scale 1.3s 1.3s var(--ease-emphasis); }
+  }
+  figcaption { margin-top: 14px; font-size: 0.9375rem; line-height: 1.4; color: #55555a; }
+
+  .it { margin-top: clamp(1.25rem, 2vw, 2rem); }
+  .it button { display: block; width: 100%; padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, 0.24); text-align: left; font-size: clamp(1.0625rem, 1.25vw, 1.375rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.76); transition: color 0.3s, padding 0.5s var(--ease-emphasis); }
+  .it button:hover { color: #fff; }
+  .it [aria-pressed='true'] { color: #fff; font-weight: 600; padding-left: 16px; box-shadow: inset 4px 0 #fff; }
+
+  .livro { position: relative; aspect-ratio: 1 / 1.1; perspective: 2200px; }
+  .livro::before, .livro::after { content: ''; position: absolute; inset: 0; border-radius: 8px; background: var(--pilha1); transform: translate(12px, 12px); }
+  .livro::before { background: var(--pilha2); transform: translate(22px, 22px); }
+  .pg { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; padding: clamp(22px, 3vw, 56px); border-radius: 8px; background: var(--papel); color: var(--tinta); transform-origin: 0 50%; backface-visibility: hidden; opacity: 0; visibility: hidden; transition: transform 0.9s var(--ease-standard), opacity 0.3s 0.6s, visibility 0s 0.9s; }
+  .pg.on { opacity: 1; visibility: visible; transition: transform 0.9s var(--ease-standard), opacity 0.2s, visibility 0s; }
+  .pg.foi { z-index: 2; transform: rotateY(-105deg); }
+  .ca { display: flex; justify-content: space-between; font-weight: 600; color: var(--marca); }
+  h4 { margin-top: clamp(16px, 2vw, 34px); font-size: clamp(1.0625rem, 1.35vw, 1.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+  .pg > :last-child:not(.no) { margin-top: auto; }
+  .gr { margin-top: auto; font: 600 clamp(2rem, 3.8vw, 4.25rem)/1.02 'Instrument Sans', var(--font); letter-spacing: -0.055em; text-wrap: balance; }
+  .no { margin-top: 20px; font-size: clamp(1rem, 1.15vw, 1.25rem); }
+  .pg li { padding: clamp(12px, 1.35vw, 24px) 0; border-top: 1px solid var(--fio); font: 600 clamp(1.25rem, 2vw, 2.25rem)/1.12 'Instrument Sans', var(--font); letter-spacing: -0.04em; }
+  .pg dl > div { padding: clamp(12px, 1.4vw, 26px) 0; border-top: 1px solid var(--fio); }
+  .pg dt { color: var(--marca); font-size: clamp(0.9375rem, 1.1vw, 1.1875rem); font-weight: 600; }
+  .pg dd { margin-top: 4px; font: 600 clamp(1.1875rem, 1.75vw, 2rem)/1.14 'Instrument Sans', var(--font); letter-spacing: -0.035em; text-wrap: balance; }
+  table { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.25; }
+  th { padding-bottom: 12px; color: var(--marca); font-size: clamp(0.9375rem, 1.1vw, 1.1875rem); font-weight: 600; }
+  td { width: 50%; padding: clamp(14px, 1.5vw, 28px) 14px clamp(14px, 1.5vw, 28px) 0; border-top: 1px solid var(--fio); vertical-align: top; font-size: clamp(1rem, 1.35vw, 1.5rem); letter-spacing: -0.02em; }
+  td:last-child { font-weight: 600; }
+
+  .vi .it button span { display: grid; grid-template-rows: 0fr; overflow: hidden; max-height: 0; opacity: 0; font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; line-height: 1.45; transition: max-height 0.5s var(--ease-standard), opacity 0.4s; }
+  .vi .it b { font-weight: inherit; }
+  .vi .it button { border-color: #dcdcdc; color: #5c5c61; }
+  .vi .it button:hover, .vi .it [aria-pressed='true'] { color: #0a0a0a; }
+  .vi .it [aria-pressed='true'] { box-shadow: inset 4px 0 #0a0a0a; }
+  .vi .it [aria-pressed='true'] span { max-height: 110px; opacity: 1; margin-top: 4px; }
+  .obs { padding-top: 18px; border-top: 1px solid #dcdcdc; }
+  .info > .obs { font-size: 1.0625rem; }
+  .cels { --pw: clamp(200px, 18.5vw, 340px); position: relative; display: flex; justify-content: center; gap: clamp(12px, 1.6vw, 28px); padding-bottom: 34px; }
+  .cels small { position: absolute; bottom: 0; font-size: 0.8125rem; color: #5c5c61; }
+  .cels :global(:is(.veio, .ig, .mlink)) { box-shadow: 0 18px 44px rgba(0, 0, 0, 0.2); transition: opacity 0.5s, scale 0.6s var(--ease-emphasis); }
+  .cels :global([data-p]) { transition: opacity 0.5s; }
+  .vi .cels :global([data-p]) { opacity: 0.2; }
+  .vi[data-k='0'] .cels :global([data-p='0']), .vi[data-k='1'] .cels :global([data-p='1']), .vi[data-k='2'] .cels :global([data-p='2']), .vi[data-k='3'] .cels :global([data-p='3']) { opacity: 1; }
+  .vi:not([data-k='1']) .cels :global(.link) { opacity: 0.42; scale: 0.94; }
+
+  /* especialistas: antes, depois e link da bio lado a lado; a parte atual acende nos dois perfis */
+  .tres { grid-template-columns: 0.62fr 1.5fr; gap: clamp(24px, 3vw, 60px); }
+  .tres .cels { --pw: clamp(180px, 16.6vw, 330px); --w: var(--pw); align-items: flex-start; }
+  .tres .cels :global(figure) { flex: none; }
+  .tres .cels :global(figcaption) { margin: 0 0 12px; text-align: center; font-size: clamp(1.0625rem, 1.25vw, 1.375rem); font-weight: 600; letter-spacing: -0.02em; color: #0a0a0a; }
+  .vi.tres .cels :global(.mlink) { transition: opacity 0.5s; }
+  @media (min-width: 1001px) { .vi.tres:not([data-k='1']) .cels :global(.mlink) { opacity: 0.3; } }
+
+  @media (max-width: 1000px) {
+    .bl { grid-template-columns: minmax(0, 1fr); }
+    .livro { aspect-ratio: auto; height: clamp(480px, 122vw, 760px); margin: 0 14px 22px 0; }
+    .livro::before { transform: translate(12px, 14px); } .livro::after { transform: translate(6px, 7px); }
+  }
+  @media (max-width: 1000px) {
+    /* telefones logo depois do texto; explicações todas abertas, para a página não pular */
+    .vi { gap: 0; }
+    .vi .info { display: contents; }
+    .vi .cels { order: 1; margin-top: 28px; }
+    .vi .it { order: 2; }
+    .vi .obs { order: 3; }
+    .vi .it button { padding-left: 16px; }
+    .vi.tres .cels :global([data-p]) { opacity: 1; }
+    .vi .it b { font-weight: 600; }
+    .vi .it button span { max-height: none; opacity: 1; margin-top: 4px; }
+  }
+  @media (max-width: 700px) {
+    td { padding-block: 11px; font-size: 0.9375rem; }
+    .pg dd, .pg li { font-size: 1.125rem; }
+    .bl { padding: 26px 18px; border-radius: 24px; }
+    .folha::before { display: none; }
+    .cab, .ln { grid-template-columns: minmax(0, 1fr); }
+    .cab span:first-child { display: none; }
+    .cab span:last-child { padding: 0 0 10px; color: var(--papel); }
+    .ln > :first-child { padding: 20px 0 12px; }
+    .ln > :last-child { margin: 0 0 6px; padding: 14px 18px; border: 0; border-radius: 12px; background: var(--papel); }
+    .dir .fr { padding-block: 24px; }
+    .cels { --pw: 41vw; gap: 10px; }
+    .cels small { text-align: center; }
+    .tres .cels { --pw: 60vw; justify-content: flex-start; gap: 16px; margin-inline: -18px; padding-inline: 18px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 18px; }
+    .tres .cels :global(figure) { scroll-snap-align: start; }
+    .tres .cels small { left: 18px; }
+    .gu .it { display: flex; gap: 6px; margin-inline: -18px; padding-inline: 18px; overflow-x: auto; scrollbar-width: none; }
+    .gu .it button { width: auto; flex: none; padding: 10px 15px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, 0.14); white-space: nowrap; font-size: 0.9375rem; }
+    .gu .it [aria-pressed='true'] { background: #fff; color: #0a0a0a; box-shadow: none; }
+  }
+</style>

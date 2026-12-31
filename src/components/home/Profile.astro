@@ -1,8 +1,9 @@
 ---
 /** Perfil de rede social simulado (pessoa fictícia). `good` = com posicionamento. Tudo em em: escala pela largura --w. */
 import Icon from '../Icon.astro';
-interface Props { good?: boolean; class?: string }
-const { good = false, class: c } = Astro.props;
+/** `capas` troca os textos das publicações; `fixos` marca as três primeiras como fixadas. `data-p` separa bio, link, posts e destaques. */
+interface Props { good?: boolean; class?: string; capas?: string[]; fixos?: boolean }
+const { good = false, class: c, capas, fixos = false } = Astro.props;
 const p = good
   ? { user: 'marinaduarte.dermatovet', name: 'Marina Duarte | Dermatologia Veterinária', cat: 'Médica-veterinária', bio: ['Seu cão não para de se coçar?', 'Investigo a causa antes de tratar', 'Dermatologia de cães e gatos', 'Consulta presencial e online'], pic: 'perfil-marina', sheet: 'feed-com',
       covers: ['Por que a coceira sempre volta?', '3 sinais de alergia no seu cão', 'Ouvido com cheiro forte?', 'Gato também tem alergia', 'De quanto em quanto tempo dar banho?', 'Como é a primeira consulta'] }
@@ -14,20 +15,20 @@ const alt = good
 <div class:list={['ig', { good }, c]} role="img" aria-label={alt}>
   <div class="in" aria-hidden="true">
     <p class="bar"><b>{p.user}</b><i></i></p>
-    <div class="head">
+    <div class="head" data-p="0">
       <span class="pic">{p.pic ? <img src={`/images/home/${p.pic}.webp`} alt="" width="200" height="200" loading="lazy" decoding="async" /> : <span class="tile" style="--s:url(/images/home/feed-sem.webp);--c:0;--r:0"></span>}</span>
       <span class="num"><b>84</b>posts</span><span class="num"><b>912</b>seguidores</span><span class="num"><b>640</b>seguindo</span>
     </div>
     <div class="bio">
-      <b>{p.name}</b>
-      {p.cat && <small>{p.cat}</small>}
-      {p.bio.map((b) => <span>{b}</span>)}
-      {good && <u>Agende uma avaliação <Icon name="right" /></u>}
+      <b data-p="0">{p.name}</b>
+      {p.cat && <small data-p="0">{p.cat}</small>}
+      {p.bio.map((b) => <span data-p="0">{b}</span>)}
+      {good && <u data-p="1">Agende uma avaliação <Icon name="right" /></u>}
     </div>
-    <div class="acts"><span>Seguir</span><span>Mensagem</span></div>
-    {good && <div class="hl">{([['stethoscope', 'Consulta'], ['message', 'Relatos'], ['check', 'Cuidados'], ['compass', 'Onde atendo']] as const).map(([i, t]) => <span><em><Icon name={i} /></em>{t}</span>)}</div>}
+    <div class="acts" data-p="x"><span>Seguir</span><span>Mensagem</span></div>
+    {good && <div class="hl" data-p="3">{([['stethoscope', 'Consulta'], ['message', 'Relatos'], ['check', 'Cuidados'], ['compass', 'Onde atendo']] as const).map(([i, t]) => <span><em><Icon name={i} /></em>{t}</span>)}</div>}
     <div class="feed">
-      {p.covers.map((t, k) => <span class="tile" style={`--s:url(/images/home/${p.sheet}.webp);--c:${k % 3};--r:${Math.floor(k / 3)}`}>{t && <b>{t}</b>}</span>)}
+      {(capas ?? p.covers).map((t, k) => <span class:list={["tile", { fixo: fixos && k < 3 }]} data-p={k < 3 ? "2" : "x"} style={`--s:url(/images/home/${p.sheet}.webp);--c:${k % 3};--r:${Math.floor(k / 3)}`}>{t && <b>{t}</b>}</span>)}
     </div>
   </div>
 </div>
@@ -55,5 +56,6 @@ const alt = good
   .feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
   .tile { position: relative; background: #ddd var(--s) calc(var(--c) * 50%) calc(var(--r) * 100%) / 300% 200%; }
   .feed .tile { aspect-ratio: 4 / 5; background-size: 375% 200%; background-position: calc((var(--c) * 1.25 + 0.125) / 2.75 * 100%) calc(var(--r) * 100%); }
+  .fixo::after { content: ''; position: absolute; right: 0.6em; top: 0.6em; width: 0.9em; height: 0.9em; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #fff; box-shadow: 0 0 0.4em rgba(0, 0, 0, 0.4); }
   .feed b { position: absolute; inset: auto 0 0; padding: 2.2em 0.55em 0.6em; background: linear-gradient(transparent, rgba(16, 48, 37, 0.94) 55%); color: #fff; font-size: 0.84em; font-weight: 600; line-height: 1.15; text-wrap: balance; }
 </style>

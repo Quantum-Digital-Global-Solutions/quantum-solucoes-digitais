@@ -1,0 +1,23 @@
+---
+/** Moldura comum das páginas de posicionamento (empresas e especialistas). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+interface Props { title: string; description: string; exemplo?: 'marina' }
+const { title, description, exemplo } = Astro.props;
+---
+<BaseLayout title={title} description={description}><div class:list={['emp', exemplo]}><slot /></div></BaseLayout>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  /* cores do material do exemplo: a página em si fica sempre neutra */
+  .emp { --papel: #f3ebdf; --tinta: #3d2314; --marca: #8a5230; --fio: #d3c1a8; --grifo: #e9c9a0; --pilha1: #dccdb8; --pilha2: #c6b49b; }
+  .emp.marina { --papel: #f1f2ee; --tinta: #12362a; --marca: #2f6b55; --fio: #cdd1c7; --grifo: #c9e0d1; --pilha1: #dcded6; --pilha2: #c3c7bc; }
+  @media (min-width: 861px) { body .emp .container { width: min(100% - clamp(48px, 7vw, 128px), 1680px); } }
+  .emp .tt { font-size: clamp(2.125rem, 4.3vw, 4.75rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; text-align: center; text-wrap: balance; }
+  .emp .sb { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.35vw, 1.5rem); line-height: 1.5; text-align: center; text-wrap: pretty; }
+  .emp .acao { margin-top: clamp(2.5rem, 4vw, 4rem); text-align: center; }
+  .emp .go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #0a0a0a; color: #fff; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; transition: background 0.3s; }
+  .emp .go:hover { background: #333; }
+  .emp .go.w { background: #fff; color: #0a0a0a; }
+  .emp .go.w:hover { background: #dcdcdc; }
+  @media (max-width: 860px) { .emp .go { width: 100%; padding-inline: 18px; white-space: nowrap; } }
+</style>

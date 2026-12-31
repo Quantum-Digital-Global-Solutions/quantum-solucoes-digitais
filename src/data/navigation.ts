@@ -19,10 +19,9 @@ export interface NavItem {
 }
 
 export const SOLUTION_LINKS: NavLink[] = [
-  // Posicionamento ainda não tem página própria: leva ao bloco da Home.
   { label: 'Imobiliárias e corretores', href: '/solucoes-para-imobiliarias' },
   { label: 'Hotéis, pousadas e Airbnb', href: '/solucoes-para-hospedagem' },
-  { label: 'Posicionamento digital', href: '/#posicionamento' },
+  { label: 'Posicionamento digital', href: '/posicionamento-digital' },
   { label: 'Outras soluções digitais', href: '/outros-servicos' },
 ];
 

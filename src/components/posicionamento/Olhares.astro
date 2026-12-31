@@ -1,0 +1,55 @@
+---
+/** Especialistas: a mesma profissional, vista por quem já conhece o trabalho e por quem ainda não conhece. */
+import Icon from '../Icon.astro';
+import Profile from '../home/Profile.astro';
+import { olhares } from '../../data/especialistas';
+---
+<section class="section olh" data-tone="1" aria-labelledby="olh-t">
+  <div class="container">
+    <h2 class="tt" id="olh-t" data-split>Sua competência profissional não deveria passar despercebida</h2>
+    <div class="duo">
+      <div class="tx rv">
+        <p>Você investiu anos estudando, desenvolvendo conhecimento e construindo sua experiência profissional.</p>
+        <p>Quem já conhece seu trabalho provavelmente reconhece o seu valor.</p>
+        <p><strong>Mas e quem ainda não conhece você?</strong></p>
+        <p>Talvez você ainda dependa de indicações para conquistar clientes. Talvez já tenha tentado produzir conteúdo, mas sem saber exatamente o que comunicar ou como transformar essa presença em oportunidades de contratação.</p>
+        <p>Enquanto isso, profissionais que não necessariamente possuem mais competência conseguem atrair clientes porque sabem se posicionar e comunicar seu valor.</p>
+      </div>
+      <figure class="qd rv">
+        <div class="ld">
+          <h3>Quem já conhece vê</h3>
+          <span class="rt" role="img" aria-label="Retrato de Marina, profissional fictícia"></span>
+          <ul>{olhares.conhece.map((t) => <li><Icon name="check" />{t}</li>)}</ul>
+        </div>
+        <div class="ld nao">
+          <h3>Quem não conhece vê</h3>
+          <div class="pf"><Profile /></div>
+        </div>
+        <figcaption>{olhares.ficticia}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<style>
+  .olh { background: #f5f5f5; color: #0a0a0a; }
+  .duo { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 5vw, 96px); align-items: center; margin-top: clamp(2.5rem, 4.6vw, 5rem); }
+  .tx p { font-size: clamp(1.125rem, 1.3vw, 1.4375rem); line-height: 1.5; text-wrap: pretty; }
+  .tx p + p { margin-top: 1em; }
+  .tx strong { font-size: 1.45em; font-weight: 600; line-height: 1.2; letter-spacing: -0.035em; }
+  .qd { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ld { display: flex; flex-direction: column; min-width: 0; height: clamp(500px, 40vw, 760px); padding: clamp(20px, 2vw, 38px); overflow: hidden; border-radius: 26px; background: #fff; }
+  .nao { background: #0a0a0a; color: #fff; padding-bottom: 0; }
+  h3 { font-size: clamp(1.3125rem, 1.75vw, 2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; text-wrap: balance; }
+  .rt { flex: 1; min-height: 0; margin-top: clamp(16px, 1.6vw, 28px); overflow: hidden; border-radius: 16px; container-type: size; }
+  /* terceira foto da folha (3 × 2), sempre um pouco maior que o quadro para a emenda não aparecer */
+  .rt::before { --t: max(104cqw, 104cqh); content: ''; display: block; height: 100%; background: url(/images/home/feed-com.webp) calc((100cqw - var(--t)) / 2 - 2 * var(--t)) 0 / calc(3 * var(--t)) auto no-repeat; }
+  .ld ul { margin-top: clamp(12px, 1.2vw, 22px); }
+  .ld li { display: flex; align-items: center; gap: 10px; padding: 10px 0; font-size: clamp(1.0625rem, 1.15vw, 1.25rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
+  .ld li + li { border-top: 1px solid #dcdcdc; }
+  .ld :global(li .i) { flex: none; width: 20px; height: 20px; }
+  .pf { --w: clamp(230px, 20vw, 380px); display: flex; justify-content: center; margin-top: clamp(16px, 1.6vw, 28px); }
+  .pf :global(.ig) { flex: none; }
+  figcaption { grid-column: 1 / -1; margin-top: 6px; text-align: right; font-size: 0.8125rem; color: #55555a; }
+  @media (max-width: 1000px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .qd { grid-template-columns: minmax(0, 1fr); } .ld { height: 440px; } .pf { --w: 66vw; } figcaption { text-align: center; } }
+</style>

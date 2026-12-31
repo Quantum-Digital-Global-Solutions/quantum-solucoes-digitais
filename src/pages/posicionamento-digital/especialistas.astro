@@ -1,0 +1,24 @@
+---
+/** Posicionamento digital para especialistas. Conteúdo em src/data/especialistas.ts. */
+import Pagina from '../../components/posicionamento/Pagina.astro';
+import Abertura from '../../components/posicionamento/Abertura.astro';
+import Olhares from '../../components/posicionamento/Olhares.astro';
+import Espaco from '../../components/posicionamento/Espaco.astro';
+import Estrategia from '../../components/posicionamento/Estrategia.astro';
+import Fechamento from '../../components/posicionamento/Fechamento.astro';
+import MarinaLink from '../../components/posicionamento/MarinaLink.astro';
+import Profile from '../../components/home/Profile.astro';
+import { PAGE, abertura, capas, espaco, estrategia, fechamento } from '../../data/especialistas';
+---
+
+<Pagina title={PAGE.title} description={PAGE.description} exemplo="marina">
+  <Abertura a={abertura}><Profile slot="perfil" good fixos capas={capas} /><MarinaLink slot="link" /></Abertura>
+  <Olhares />
+  <Espaco e={espaco} />
+  <Estrategia c={estrategia} tres>
+    <figure><figcaption>Antes</figcaption><Profile /></figure>
+    <figure><figcaption>Depois</figcaption><Profile good fixos capas={capas} /></figure>
+    <figure><figcaption>Link da bio</figcaption><MarinaLink /></figure>
+  </Estrategia>
+  <Fechamento c={fechamento} />
+</Pagina>

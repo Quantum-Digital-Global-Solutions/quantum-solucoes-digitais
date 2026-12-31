@@ -1,0 +1,18 @@
+---
+/** Página do link da bio da profissional fictícia. Mesma escala do perfil (Profile.astro): largura vem de --w. */
+---
+<div class="mlink" data-p="1" aria-hidden="true">
+  <div class="ft"></div>
+  <h4>Seu cão não para de se coçar?</h4>
+  <p>Vamos descobrir por que a coceira volta</p>
+  <ul><li>Agendar uma avaliação</li><li>Como é a primeira consulta</li><li>Atendimento online</li><li>Onde atendo</li><li>Tirar uma dúvida no WhatsApp</li></ul>
+</div>
+<style>
+  .mlink { width: var(--w); aspect-ratio: 26 / 49.3; font-size: calc(var(--w) / 26); overflow: hidden; border-radius: 2.6em; border: 0.5em solid #0a0a0a; background: #f1f2ee; color: #12362a; text-align: center; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 30px 70px rgba(0, 0, 0, 0.5); }
+  /* primeira foto da folha de fotos (3 × 2) */
+  .ft { height: 15.5em; background: url(/images/home/feed-com.webp) 0 12% / 300% auto; }
+  h4 { margin: 1em 0.8em 0; font: 600 2.15em/1.04 'Instrument Sans', var(--font); letter-spacing: -0.045em; text-wrap: balance; }
+  p { margin: 0.7em 1.6em 1.4em; font-size: 1.1em; line-height: 1.35; text-wrap: balance; }
+  li { margin: 0 1.4em 0.75em; padding: 0.95em; border-radius: 0.9em; background: #fff; font-size: 1.08em; font-weight: 600; letter-spacing: -0.01em; }
+  li:first-child { background: #2f6b55; color: #fff; }
+</style>

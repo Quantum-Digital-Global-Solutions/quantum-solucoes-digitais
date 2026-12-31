@@ -1,0 +1,70 @@
+---
+/** Celular da empresa fictícia: perfil do Instagram ou página do link da bio. Tudo em cqw: a largura vem de --pw, no pai. */
+interface Props { tela: 'perfil' | 'link' }
+const { tela } = Astro.props;
+const I = '/images/imoveis/';
+---
+<div class:list={['veio', tela]} aria-hidden="true"><div class="t">
+  {tela === 'perfil' ? (
+    <>
+      <p class="u">veio.moveis</p>
+      <div class="bio" data-p="0">
+        <span class="av">Veio</span>
+        <p><b>Veio | Móveis sob medida</b>Desenhamos, fabricamos e instalamos com a mesma equipe<br />Para montar a casa uma vez e montar bem</p>
+      </div>
+      <p class="lk" data-p="1">Atendimento com hora marcada<b>Agende a sua medição</b></p>
+      <ul class="ds" data-p="3">{['Cozinhas', 'Oficina', 'Etapas', 'Dúvidas'].map((d, k) => <li><i style={`--n:${k}`}><svg viewBox="0 0 24 24">{[<path d="M4 4h16v16H4zM4 11h16M9 7.5h2M9 14.5h2" />, <path d="M3 17 14 6l4 4L7 21H3zM12 8l4 4" />, <path d="M5 6h14M5 12h10M5 18h6" />, <path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18v.1" />][k]}</svg></i>{d}</li>)}</ul>
+      <div class="gr fx" data-p="2">
+        <span style={`background-image:url(${I}dentro.webp);background-position:78% 50%`}><b>Do desenho à instalação</b></span>
+        <span class="c1"><b>Quanto custa um móvel sob medida?</b></span>
+        <span style={`background-image:url(${I}sala-depois.webp);background-position:62% 80%`}><b>28 anos de oficina</b></span>
+      </div>
+      <div class="gr" data-p="x">
+        <span class="c2"><b>O que medir antes do orçamento</b></span>
+        <span style="background-image:url(/images/home/quarto-desejo.webp);background-position:30% 70%"></span>
+        <span style={`background-image:url(${I}loja-depois.webp);background-position:80% 60%`}></span>
+        <span style={`background-image:url(${I}dentro.webp);background-position:8% 70%`}></span>
+        <span class="c1"><b>Por que esta gaveta não faz barulho</b></span>
+        <span style={`background-image:url(${I}sala-depois.webp);background-position:20% 60%`}></span>
+      </div>
+    </>
+  ) : (
+    <>
+      <div class="cp" style={`background-image:url(${I}dentro.webp)`}><span>Veio</span></div>
+      <h4>Móveis feitos para a medida da sua casa</h4>
+      <p class="s">A mesma equipe desenha, fabrica e instala</p>
+      <p class="bt pr">Agendar uma medição</p>
+      <p class="bt">Ver casas entregues</p>
+      <p class="bt">Entender cada etapa</p>
+      <p class="bt">Tirar uma dúvida no WhatsApp</p>
+    </>
+  )}
+</div></div>
+<style>
+  .veio { width: var(--pw, 280px); container-type: inline-size; aspect-ratio: 390 / 800; border-radius: calc(var(--pw, 280px) * 0.14); background: #0b0b0c; padding: calc(var(--pw, 280px) * 0.026); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 30px 70px rgba(0, 0, 0, 0.4); color: #2c1a10; text-align: left; }
+  .t { height: 100%; overflow: hidden; border-radius: calc(var(--pw, 280px) * 0.115); background: #fff; font-size: 3.7cqw; line-height: 1.35; letter-spacing: -0.01em; }
+  .link .t { background: #f3ebdf; }
+  .u { padding: 7cqw 5cqw 3cqw; font-size: 4.8cqw; font-weight: 600; }
+  .bio { display: grid; grid-template-columns: 19cqw 1fr; gap: 4cqw; align-items: center; padding: 1.5cqw 5cqw; }
+  .av { display: grid; place-items: center; width: 19cqw; height: 19cqw; border-radius: 50%; background: #3d2314; color: #f3ebdf; font: 600 5.4cqw 'Instrument Sans', var(--font); letter-spacing: -0.05em; }
+  .bio b, .lk b { display: block; font-weight: 600; }
+  .lk { margin: 1.5cqw 5cqw 0; padding: 2.4cqw 3.5cqw; border-radius: 2.6cqw; background: #f3ebdf; }
+  .lk b { color: #9a4a1f; }
+  .ds { display: flex; justify-content: space-between; padding: 4cqw 5cqw 3cqw; text-align: center; font-size: 3.2cqw; }
+  .ds i { display: grid; place-items: center; width: 16cqw; height: 16cqw; margin: 0 auto 1.2cqw; border-radius: 50%; background: #3d2314; box-shadow: 0 0 0 0.7cqw #fff, 0 0 0 1.1cqw #cdbba6; }
+  .ds svg { width: 8cqw; fill: none; stroke: #f3ebdf; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .gr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6cqw; }
+  .gr + .gr { margin-top: 0.6cqw; }
+  .gr span { position: relative; aspect-ratio: 4 / 5; display: flex; align-items: flex-end; padding: 2.2cqw; background-size: 260%; color: #fff; }
+  .gr span:has(b):not(.c1):not(.c2) { box-shadow: inset 0 -22cqw 14cqw -8cqw rgba(20, 8, 2, 0.85); }
+  .gr b { font: 600 3.7cqw/1.08 'Instrument Sans', var(--font); letter-spacing: -0.035em; }
+  .fx span::after { content: ''; position: absolute; right: 2cqw; top: 2cqw; width: 3cqw; height: 3cqw; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #fff; }
+  .gr .c1 { background: #9a4a1f; }
+  .gr .c2 { background: #e2d2bd; color: #3d2314; }
+  .cp { height: 58cqw; display: grid; place-items: end center; background-size: cover; background-position: 75% 50%; }
+  .cp span { translate: 0 45%; display: grid; place-items: center; width: 23cqw; height: 23cqw; border-radius: 50%; background: #3d2314; color: #f3ebdf; font: 600 6.6cqw 'Instrument Sans', var(--font); letter-spacing: -0.05em; }
+  h4 { margin: 15cqw 7cqw 0; font: 600 7.4cqw/1.05 'Instrument Sans', var(--font); letter-spacing: -0.045em; text-align: center; text-wrap: balance; }
+  .s { margin: 3cqw 7cqw 6cqw; text-align: center; font-size: 4cqw; }
+  .bt { margin: 0 6cqw 2.8cqw; padding: 4cqw; border-radius: 3cqw; background: #fff; text-align: center; font-size: 4.1cqw; font-weight: 600; }
+  .bt.pr { background: #9a4a1f; color: #fff; }
+</style>

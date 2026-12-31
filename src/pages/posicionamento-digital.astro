@@ -1,0 +1,102 @@
+---
+/** Porta de entrada do posicionamento: duas portas, uma para empresas e outra para especialistas. Conteúdo em src/data/posicionamento.ts. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Phone from '../components/home/Phone.astro';
+import Icon from '../components/Icon.astro';
+import { PAGE, abertura, portas } from '../data/posicionamento';
+---
+
+<BaseLayout title={PAGE.title} description={PAGE.description}>
+  <section class="esc" data-tone="0" aria-labelledby="esc-title">
+    <header>
+      <p class="nome">{abertura.nome}</p>
+      <h1 id="esc-title">{abertura.titulo}</h1>
+      <p class="lead">{abertura.texto}</p>
+    </header>
+    <div class="portas">
+      {portas.map((p) => (
+        <a class:list={['porta', p.id]} href={p.href}>
+          <span class="tx">
+            <h2>{p.titulo}</h2>
+            <span class="d">{p.texto}</span>
+            <span class="b">{p.botao} <Icon name="right" /></span>
+          </span>
+          <span class="arte" aria-hidden="true">
+            <span class="web"><span class="barra"><i /><i /><i /></span><img src={p.pc} alt="" width="1440" height="900" /></span>
+            {p.cel.map((c) => <Phone eager src={c.src} w={c.w} h={c.h} />)}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .esc { display: flex; flex-direction: column; min-height: 100svh; padding: clamp(96px, 13svh, 132px) clamp(12px, 1.2vw, 24px) clamp(12px, 1.2vw, 24px); background: #000; color: #fafafa; overflow: hidden; }
+  header { width: min(100% - clamp(16px, 5vw, 96px), 1680px); margin-inline: auto; text-align: center; }
+  .nome { font-size: clamp(1rem, 1.2vw, 1.25rem); font-weight: 600; letter-spacing: -0.02em; }
+  h1 { margin-top: clamp(12px, 1.8svh, 20px); font-family: 'Instrument Sans', var(--font); font-size: clamp(2rem, min(3.7vw, 7.2svh), 4.75rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.05em; text-wrap: balance; }
+  .lead { margin-top: clamp(14px, 2.2svh, 24px); font-size: clamp(1.0625rem, 1.2vw, 1.375rem); line-height: 1.5; color: #d4d4d4; text-wrap: pretty; }
+
+  /* fundo sempre neutro: a cor vem só dos projetos */
+  .portas { --fundo: #f2f2f0; --letra: #0a0a0a; --apoio: #45454a; flex: 1; display: flex; gap: clamp(8px, 0.8vw, 14px); min-height: clamp(430px, 56svh, 680px); margin-top: clamp(26px, 4.4svh, 52px); }
+  .porta { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 28px; container-type: size; background: var(--fundo); color: var(--letra); transition: flex-grow 0.9s var(--ease-emphasis), filter 0.6s; }
+  .porta.empresa { view-transition-name: porta-empresa; } .porta.especialista { view-transition-name: porta-especialista; }
+  .porta:focus-visible { outline: 3px solid #0a0a0a; outline-offset: -8px; }
+  .tx { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; width: 45cqw; height: 100%; padding: clamp(24px, 2.6vw, 48px); padding-right: 0; }
+  h2 { font-size: clamp(1.625rem, 2.5vw, 3rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance; }
+  .d { margin-top: 16px; font-size: clamp(1rem, 1.15vw, 1.25rem); line-height: 1.5; color: var(--apoio); text-wrap: pretty; }
+  .b { margin-top: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 999px; background: var(--letra); color: var(--fundo); font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+  .b :global(.i) { transition: transform 0.4s var(--ease-emphasis); }
+
+  /* projetos reais: o site atrás, os dois celulares na frente */
+  .arte { position: absolute; inset: 0; --pw: min(21cqw, 40cqh); }
+  .web { position: absolute; left: 52cqw; top: 9cqh; height: 58cqh; overflow: hidden; border-radius: 12px; background: #111; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16); transition: translate 0.9s var(--ease-emphasis); }
+  .barra { display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 12px; }
+  .barra i { width: 7px; height: 7px; border-radius: 50%; background: #5a5a5a; }
+  .web img { width: auto; max-width: none; height: calc(100% - 22px); }
+  .arte :global(.phone) { position: absolute; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.2); transition: translate 0.9s var(--ease-emphasis), rotate 0.9s var(--ease-emphasis); }
+  .arte :global(.phone:nth-of-type(2)) { left: 53cqw; top: 38cqh; rotate: -3deg; }
+  .arte :global(.phone:nth-of-type(3)) { right: 3.5cqw; top: 25cqh; rotate: 3deg; }
+
+  /* a porta escolhida se abre e a outra cede espaço */
+  @media (hover: hover) and (min-width: 901px) {
+    .portas:has(.porta:hover) .porta:not(:hover), .portas:has(.porta:focus-visible) .porta:not(:focus-visible) { filter: brightness(0.8) saturate(0.55); }
+    .porta:hover, .porta:focus-visible { flex-grow: 1.28; }
+    .porta:hover .web { translate: 0 -2cqh; }
+    .porta:hover .arte :global(.phone:nth-of-type(2)) { translate: 0 -12cqh; rotate: 0deg; }
+    .porta:hover .arte :global(.phone:nth-of-type(3)) { translate: 0 -10cqh; rotate: 0deg; }
+    .porta:hover .b :global(.i) { transform: translateX(5px); }
+  }
+
+  /* chegada: as duas portas se abrem a partir do meio */
+  @media (prefers-reduced-motion: no-preference) {
+    header > * { animation: sobe 0.9s var(--ease-emphasis) both; }
+    header > :nth-child(2) { animation-delay: 0.08s; }
+    header > :nth-child(3) { animation-delay: 0.16s; }
+    .porta { animation: abreE 1.2s 0.3s var(--ease-curtain) both; }
+    .porta + .porta { animation-name: abreD; }
+    .arte { animation: sobe 1.2s 0.95s var(--ease-emphasis) both; }
+    @keyframes sobe { from { opacity: 0; transform: translateY(40px); } }
+    @keyframes abreE { from { clip-path: inset(0 0 0 100% round 28px); } to { clip-path: inset(0 0 0 0 round 28px); } }
+    @keyframes abreD { from { clip-path: inset(0 100% 0 0 round 28px); } to { clip-path: inset(0 0 0 0 round 28px); } }
+  }
+
+  @media (max-width: 900px) {
+    .esc { padding-top: 104px; }
+    h1 { font-size: clamp(1.875rem, 8.2vw, 3.5rem); }
+    .portas { flex-direction: column; }
+    .porta { flex: none; height: auto; container-type: inline-size; border-radius: 24px; }
+    .tx { width: 100%; height: auto; padding: 26px 22px 0; }
+    .b { order: 3; margin-top: 22px; width: 100%; justify-content: center; }
+    .arte { position: relative; inset: auto; display: block; height: 62cqw; margin-top: 26px; --pw: 34cqw; }
+    .web { left: 22px; top: 0; height: 46cqw; }
+    .arte :global(.phone:nth-of-type(2)) { left: 20cqw; top: 14cqw; }
+    .arte :global(.phone:nth-of-type(3)) { right: 7cqw; top: 6cqw; }
+  }
+</style>
+
+<style is:global>
+  /* a porta escolhida cresce até virar a página seguinte */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+</style>

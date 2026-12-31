@@ -1,0 +1,22 @@
+---
+/** "É nesse espaço que a Quantum atua". */
+interface Props { e: { titulo: string; textos: string[]; atuacao: string[] } }
+const { e } = Astro.props;
+---
+<section class="section rot" data-tone="0" aria-labelledby="rot-t">
+  <div class="container">
+    <h2 class="tt" id="rot-t" data-split>{e.titulo}</h2>
+    {e.textos.map((t) => <p class="sb rv">{t}</p>)}
+    <p class="esp rv">É nesse espaço que a Quantum atua</p>
+    <ol class="atua rv">{e.atuacao.map((a) => <li>{a}</li>)}</ol>
+  </div>
+</section>
+<style>
+  .rot { background: #000; color: #fafafa; }
+  .esp { margin-top: clamp(3rem, 5.6vw, 6rem); font-size: clamp(1.5rem, 2.5vw, 2.75rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; text-align: center; }
+  .atua { counter-reset: a; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: clamp(1.5rem, 2.6vw, 2.75rem); }
+  .atua li { display: flex; align-items: flex-end; min-height: clamp(170px, 15vw, 270px); padding: clamp(18px, 1.8vw, 32px); border-radius: 20px; font-size: clamp(1.25rem, 1.6vw, 1.875rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.035em; background: #161617; text-wrap: balance; }
+  .atua li:nth-child(2) { background: #232324; } .atua li:nth-child(3) { background: #343436; } .atua li:nth-child(4) { background: #f2f2f0; color: #0a0a0a; }
+  @media (max-width: 1000px) { .atua { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .atua { grid-template-columns: minmax(0, 1fr); } .atua li { min-height: 96px; } }
+</style>
