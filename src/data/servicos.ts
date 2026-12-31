@@ -3,7 +3,6 @@
  *
  * PARA COLOCAR O MATERIAL DO RAFAEL:
  * - verticais: .mp4 em public/videos/, capa em public/images/servicos/, e preencher `verticals`;
- * - horizontal: preencher `horizontal`.
  * Enquanto estiver `null`, o espaço reservado aparece só na prévia local, nunca no site publicado.
  */
 import { CONTACT, waLink } from './site';
@@ -17,8 +16,10 @@ export const PAGE = {
 export const waBase = `https://wa.me/${CONTACT.whatsapp}?text=`;
 export const quote = {
   site: W('Olá! Quero um orçamento para um site.'),
-  landing: W('Olá! Quero um orçamento para uma landing page.'),
-  video: W('Olá! Quero um orçamento de edição de vídeos ou de uma produção 100% com IA.'),
+  landing: W('Olá! Quero a minha página única de R$ 494.'),
+  pacote: W('Olá! Quero o pacote de 10 vídeos de R$ 494.'),
+  video: W('Olá! Quero um vídeo de R$ 98.'),
+  outros: W('Olá! Quero um orçamento de vídeos em outro formato ou quantidade.'),
   talk: W('Olá! Tenho um projeto em mente e quero conversar com a Quantum.'),
 };
 
@@ -36,6 +37,17 @@ export const sites = [
   { id: 'luiza', name: 'Luiza Bassotto', kind: 'Site de médica-veterinária', href: 'https://www.luizabassotto.com.br/', h: 5000 },
 ];
 export const siteItems = ['Design personalizado, feito para o seu negócio', 'Perfeito no celular e no computador', 'Quantas páginas você precisar', 'Preparado para o Google (SEO) e para as respostas de inteligência artificial (GEO)'];
+
+/** Por que o site não tem preço fixo. */
+export const custoSite = [
+  { t: 'Número de páginas', d: 'Um site com 3 páginas dá menos trabalho do que um com 15' },
+  { t: 'Funções', d: 'Reservas, catálogo, cardápio ou área de clientes aumentam a complexidade' },
+  { t: 'Conteúdo', d: 'Textos e fotos prontos ou criados do zero' },
+];
+/** Preço da página única. Ao mudar o valor, mudar também a mensagem `quote.landing`. */
+export const precoPagina = { vista: '494', parcelas: '12x de R$ 50,27', mensal: 'R$ 29', itens: ['Design personalizado', 'Perfeita no celular e no computador', 'Preparada para o Google e para as respostas de IA'] };
+/** Preço dos vídeos. Ao mudar, mudar também as mensagens `quote.pacote` e `quote.video`. */
+export const precoVideo = { qtd: 10, pacote: '494', parcelas: '12x de R$ 50,27', cada: 'R$ 49,40', um: '98', umParcelas: '12x de R$ 9,97', limite: 'Para vídeos de até 1 minuto' };
 
 /** Partes da página do Destrave: `y` é a posição na captura de celular (390px de largura). */
 export const anatomy = [
@@ -63,4 +75,3 @@ export const verticals: (Clip | null)[] = [
   { src: '/videos/edicao-imovel.mp4', poster: '/images/home/edicao-imovel.webp', alt: 'Vídeo vertical: um terreno vazio vira projeto, casa pronta e a vida dentro dela' },
   { src: '/videos/destrave.mp4', poster: '/images/servicos/destrave-v.webp', alt: 'Vídeo vertical: chamada para o programa Destrave Sistêmico' },
 ];
-export const horizontal: Clip | null = null;

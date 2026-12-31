@@ -1,6 +1,6 @@
 ---
 /** Vídeos: um editor aberto mostra a edição acontecendo; depois, o portfólio. */
-import { videoTypes, verticals, horizontal, quote } from '../../data/servicos';
+import { videoTypes, verticals, precoVideo as pv, quote } from '../../data/servicos';
 import Icon from '../Icon.astro';
 import Editor from './Editor.astro';
 const dev = import.meta.env.DEV;
@@ -25,11 +25,24 @@ const vs = verticals.map((v, k) => ({ v, k })).filter(({ v }) => v || dev);
         ) : <div class="cel vaga rv"><p><b>Vídeo {k + 1}</b>Espaço reservado para vídeo vertical</p></div>)}
       </div>
     </div>
-    {(horizontal || dev) && (
-      <div class="hz rv">{horizontal ? <video data-toca muted loop playsinline preload="none" poster={(horizontal as any).poster} aria-label={(horizontal as any).alt}><source src={(horizontal as any).src} type="video/mp4" /></video> : <div class="vaga"><p><b>Vídeo horizontal</b>Espaço reservado para um vídeo deitado, como institucional ou comercial</p></div>}</div>
-    )}
-    <p class="modo rv">Contrate <strong>vídeos individuais</strong> ou <strong>pacotes de edição</strong>, de acordo com a sua necessidade</p>
-    <p class="acao rv"><a class="go" href={quote.video} target="_blank" rel="noopener" data-mag>Solicite um orçamento <Icon name="arrow" /></a></p>
+    <div class="preco rv" id="preco-videos">
+      <div class="val">
+        <h3>Pacote com {pv.qtd} vídeos</h3>
+        <p class="n"><small>R$</small>{pv.pacote}</p>
+        <p class="parc">à vista, ou até <strong>{pv.parcelas}</strong></p>
+        <p class="cada">Cada vídeo sai por {pv.cada}</p>
+        <p class="lim">{pv.limite}</p>
+        <a class="go w" href={quote.pacote} target="_blank" rel="noopener" data-mag>Quero o pacote <Icon name="arrow" /></a>
+      </div>
+      <div class="val">
+        <h3>Vídeo individual</h3>
+        <p class="n"><small>R$</small>{pv.um}</p>
+        <p class="parc">à vista, ou até <strong>{pv.umParcelas}</strong></p>
+        <p class="lim">{pv.limite}</p>
+        <a class="go vz" href={quote.video} target="_blank" rel="noopener" data-mag>Quero um vídeo <Icon name="arrow" /></a>
+      </div>
+    </div>
+    <p class="mais rv">Precisa de vídeos mais longos ou de outra quantidade? <a href={quote.outros} target="_blank" rel="noopener">Fale com a gente</a></p>
   </div>
 </section>
 <script>
@@ -55,15 +68,26 @@ const vs = verticals.map((v, k) => ({ v, k })).filter(({ v }) => v || dev);
   video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .vaga { display: grid; place-items: center; padding: 14px; background: repeating-linear-gradient(135deg, #1e1e1e 0 14px, #181818 14px 28px); color: #d0d0d0; text-align: center; font-size: 0.875rem; line-height: 1.4; }
   .vaga b { display: block; margin-bottom: 6px; font-size: 1.0625rem; color: #fff; }
-  .hz { margin-top: clamp(3rem, 5vw, 5rem); aspect-ratio: 16 / 7; overflow: hidden; border-radius: 26px; background: #111; }
-  .hz .vaga { height: 100%; }
-  .modo { margin-top: clamp(2.5rem, 4.5vw, 4.5rem); text-align: center; text-wrap: balance; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; }
-  .modo strong { font-weight: 600; }
-  .vi .acao { margin-top: clamp(1.5rem, 2.4vw, 2.25rem); }
+  /* mesmo desenho dos blocos de preço de Sites e Páginas */
+  .preco { margin-top: clamp(3.5rem, 6vw, 6rem); display: grid; grid-template-columns: 1fr 1fr; border-radius: 26px; background: #0a0a0a; color: #fff; scroll-margin-top: 110px; }
+  .val { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(26px, 3.6vw, 64px); }
+  .preco h3 { font-size: clamp(1.25rem, 1.7vw, 1.875rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+  .n { display: flex; align-items: flex-start; margin-top: 10px; font-family: 'Instrument Sans', var(--font); font-size: clamp(5rem, 9vw, 9.5rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.06em; }
+  .n small { margin: 0.32em 0.35em 0 0; font-size: 0.26em; line-height: 1; letter-spacing: -0.02em; }
+  .parc { margin-top: 14px; font-size: clamp(1.125rem, 1.4vw, 1.5rem); letter-spacing: -0.02em; }
+  .preco strong { font-weight: 600; white-space: nowrap; }
+  .cada { margin-top: 6px; font-size: clamp(1.125rem, 1.4vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; color: #ffd23c; }
+  .val + .val { border-left: 1px solid #3a3a3d; }
+  .lim { margin: 14px 0 clamp(1.5rem, 2.2vw, 2.25rem); font-size: clamp(1.0625rem, 1.2vw, 1.25rem); line-height: 1.4; }
+  .preco .go { margin-top: auto; }
+  .preco .vz { background: none; box-shadow: inset 0 0 0 1.5px #fff; }
+  .preco .vz:hover { background: #fff; color: #0a0a0a; }
+  .mais { margin-top: clamp(2rem, 3.4vw, 3.5rem); text-align: center; text-wrap: balance; font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; }
+  .mais a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 860px) { .preco { grid-template-columns: minmax(0, 1fr); } .val + .val { border-left: 0; border-top: 1px solid #3a3a3d; } }
   @media (max-width: 860px) {
     .cels { --pw: 58vw; justify-content: flex-start; gap: 14px; margin-inline: calc(50% - 50vw); padding: 4px 24px 40px; overflow-x: auto; scrollbar-width: none; }
     .cels.n1 { justify-content: center; }
-    .hz { aspect-ratio: 16 / 10; }
-  }
+    }
   @media (max-width: 1100px) { .quebra { display: none; } }
 </style>
