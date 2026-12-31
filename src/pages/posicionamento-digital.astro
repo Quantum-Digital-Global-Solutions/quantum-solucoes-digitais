@@ -86,13 +86,16 @@ import { PAGE, abertura, portas } from '../data/posicionamento';
     .esc { padding-top: 104px; }
     h1 { font-size: clamp(1.875rem, 8.2vw, 3.5rem); }
     .portas { flex-direction: column; }
-    .porta { flex: none; height: auto; container-type: inline-size; border-radius: 24px; }
-    .tx { width: 100%; height: auto; padding: 26px 22px 0; }
-    .b { order: 3; margin-top: 22px; width: 100%; justify-content: center; }
-    .arte { position: relative; inset: auto; display: block; height: 62cqw; margin-top: 26px; --pw: 34cqw; }
-    .web { left: 22px; top: 0; height: 46cqw; }
-    .arte :global(.phone:nth-of-type(2)) { left: 20cqw; top: 14cqw; }
-    .arte :global(.phone:nth-of-type(3)) { right: 7cqw; top: 6cqw; }
+    /* no celular: título, texto, imagens inteiras e, por último, o botão */
+    .porta { flex: none; display: flex; flex-direction: column; height: auto; container-type: inline-size; border-radius: 24px; }
+    .tx { display: contents; }
+    h2 { margin: 26px 22px 0; }
+    .d { margin: 16px 22px 0; }
+    .b { order: 3; margin: 26px 22px 24px; justify-content: center; }
+    .arte { order: 2; position: relative; inset: auto; display: block; height: 76cqw; margin-top: 26px; --pw: 29cqw; }
+    .web { left: 22px; top: 0; height: 44cqw; }
+    .arte :global(.phone:nth-of-type(2)) { left: 22cqw; top: 13cqw; }
+    .arte :global(.phone:nth-of-type(3)) { right: 7cqw; top: 7cqw; }
   }
 </style>
 

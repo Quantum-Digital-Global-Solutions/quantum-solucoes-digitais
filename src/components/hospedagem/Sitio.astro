@@ -32,7 +32,8 @@ import { sitio } from '../../data/posicionamento-hospedagem';
   small { display: block; margin-top: clamp(20px, 2.4vw, 40px); text-align: center; font-size: 0.875rem; line-height: 1.45; color: #c4c4c4; text-wrap: balance; }
   @media (max-width: 1000px) { .topo { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) {
-    .cels { display: flex; gap: 16px; margin-inline: -24px; padding-inline: 24px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 24px; }
-    .cels figure { --pw: 50vw; flex: none; scroll-snap-align: start; }
+    .cels { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+    .cels figure { --pw: 36vw; align-content: start; }
+    .cels figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 </style>

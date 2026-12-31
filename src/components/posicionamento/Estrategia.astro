@@ -213,13 +213,14 @@ const { perguntas, direcao, diagnostico, guia, vitrine, mapa } = c;
     .ln > :first-child { padding: 20px 0 12px; }
     .ln > :last-child { margin: 0 0 6px; padding: 14px 18px; border: 0; border-radius: 12px; background: var(--papel); }
     .dir .fr { padding-block: 24px; }
-    .cels { --pw: 41vw; gap: 10px; }
+    .cels { --pw: 41vw; gap: 10px; padding-bottom: 54px; }
     .cels small { text-align: center; }
-    .tres .cels { --pw: 60vw; justify-content: flex-start; gap: 16px; margin-inline: -18px; padding-inline: 18px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 18px; }
-    .tres .cels :global(figure) { scroll-snap-align: start; }
-    .tres .cels small { left: 18px; }
-    .gu .it { display: flex; gap: 6px; margin-inline: -18px; padding-inline: 18px; overflow-x: auto; scrollbar-width: none; }
-    .gu .it button { width: auto; flex: none; padding: 10px 15px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, 0.14); white-space: nowrap; font-size: 0.9375rem; }
+    .tres .cels { --pw: 38vw; flex-wrap: wrap; gap: 28px 10px; }
+    .pl { font-size: 0.75rem; } .pl b { font-size: 0.8125rem; } .livre { top: 14%; height: 32%; padding-bottom: 5px; }
+    /* as páginas do guia viram números: o nome de cada uma já está na folha */
+    .gu .it { display: flex; gap: 5px; counter-reset: pag; }
+    .gu .it button { flex: 1; min-width: 0; height: 40px; padding: 0; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.14); text-align: center; font-size: 0; counter-increment: pag; }
+    .gu .it button::before { content: counter(pag); font-size: 0.9375rem; }
     .gu .it [aria-pressed='true'] { background: #fff; color: #0a0a0a; box-shadow: none; }
   }
 </style>

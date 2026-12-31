@@ -49,8 +49,14 @@ const { a } = Astro.props;
     @keyframes pa { from { opacity: 0; } }
     @keyframes ch { from { opacity: 0; transform: translateY(60px); } }
   }
-  @media (max-width: 700px) {
-    .mesa { --pw: 46vw; height: 98vw; }
-    .f1 { left: 50%; } .f2 { left: 74%; top: 40px; } .capa { right: 70%; }
+  /* no celular tudo cabe na largura: guia atrás, no alto, e os dois celulares inteiros lado a lado */
+  @media (max-width: 760px) {
+    .mesa { --pw: 41vw; height: 130vw; mask-image: linear-gradient(#000 86%, transparent); }
+    .com { height: 140vw; }
+    .f1, .f2 { top: 41vw; translate: none; }
+    .f1 { left: 6.5vw; rotate: -2.5deg; } .f2 { left: auto; right: 6.5vw; rotate: 2.5deg; }
+    .capa { right: auto; left: 50%; top: 0; width: 60vw; translate: -50% 0; rotate: none; padding: 5vw; text-align: center; }
+    .capa p { font-size: 3.1vw; } .capa strong { margin-top: 5vw; } .capa .m + span { display: none; }
+    .pe .go { padding-inline: 12px; font-size: min(1.0625rem, 4.2vw); }
   }
 </style>

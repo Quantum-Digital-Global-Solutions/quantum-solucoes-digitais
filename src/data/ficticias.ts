@@ -16,7 +16,7 @@ export const veio: Marca = {
 };
 const Q = '/images/home/quarto-desejo.webp';
 export const vagar: Marca = {
-  nome: 'Vagar', usuario: 'vagar.pousada', titulo: 'Vagar | Pousada na serra', bio: ['Seis quartos com varanda para o vale', 'Para casais que querem dois dias sem pressa'], chamada: ['Reserve direto com a pousada', 'Veja as datas livres'],
+  nome: 'Vagar', usuario: 'vagar.pousada', titulo: 'Vagar | Pousada na serra', bio: ['Seis quartos com varanda para o vale', 'Para casais que querem dois dias sem pressa'], chamada: ['Atendimento direto com a pousada', 'Reserve pelo site'],
   destaques: [['cama', 'Quartos'], ['xicara', 'Café'], ['mapa', 'Como chegar'], ['duvida', 'Dúvidas']],
   fixos: [{ t: 'Acordar com esta vista', foto: [Q, '80% 22%', '330%'] }, { t: 'Qual quarto combina com vocês?' }, { t: 'O café vai até você', foto: [Q, '14% 92%', '330%'] }],
   feed: [{ foto: [Q, '96% 62%', '420%'] }, { t: 'Dois dias na serra, sem roteiro', cor: 'c2' }, { foto: [Q, '26% 42%', '420%'] }, { t: 'O que levar no inverno', cor: 'c1' }, { foto: [Q, '62% 98%', '360%'] }, { foto: [Q, '52% 10%', '380%'] }],

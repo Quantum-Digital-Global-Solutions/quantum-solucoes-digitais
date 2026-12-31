@@ -84,8 +84,8 @@ const Q = '/images/home/quarto-desejo.webp', C = '/images/home/quarto-comum.webp
   small { display: block; margin-top: 10px; font-size: 0.8125rem; color: #b4b4b4; }
   .fecho { margin-top: clamp(2.5rem, 4.6vw, 5rem); text-align: center; text-wrap: balance; font-size: clamp(1.5rem, 2.5vw, 2.75rem); font-weight: 600; line-height: 1.14; letter-spacing: -0.04em; }
   @media (max-width: 760px) {
-    .lin { display: flex; gap: 0; margin: -8px -16px 0; padding: 8px 16px 0; overflow-x: auto; scrollbar-width: none; }
-    .lin button { flex: none; min-width: 132px; }
+    .lin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 0; }
+    .lin button { min-width: 0; }
     .palco { height: 470px; }
     .com { gap: 6px; padding: 8px; } .cd { padding: 6px 6px 8px; } .cd li { font-size: 0.8125rem; padding: 6px 0; } .cd > b { font-size: 0.9375rem; margin-top: 8px; }
     .fot { flex-direction: column; }

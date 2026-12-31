@@ -1,9 +1,8 @@
 /**
  * Conteúdo de /outros-servicos (sites, landing pages e vídeos).
  *
- * PARA COLOCAR O MATERIAL DO RAFAEL:
- * - verticais: .mp4 em public/videos/, capa em public/images/servicos/, e preencher `verticals`;
- * Enquanto estiver `null`, o espaço reservado aparece só na prévia local, nunca no site publicado.
+ * Vídeos de demonstração: .mp4 e capa .webp com o mesmo nome em public/videos/demonstracao/.
+ * Os personagens foram criados por IA; o aviso que diz isso na página deve continuar.
  */
 import { CONTACT, waLink } from './site';
 const W = (m: string) => waLink(m) ?? '/#contato';
@@ -69,9 +68,10 @@ export const videoTypes = [
   { t: 'Anúncios e campanhas', d: 'Para divulgar uma oferta, um produto ou um lançamento' },
   { t: 'Conteúdo educativo', d: 'Para especialistas que ensinam o que sabem' },
 ];
-export interface Clip { src: string; poster: string; alt: string }
-export const verticals: (Clip | null)[] = [
-  { src: '/videos/luiza.mp4', poster: '/images/servicos/luiza-v.webp', alt: 'Vídeo vertical: um cão e um gato apresentam o trabalho da veterinária Luiza Bassotto' },
-  { src: '/videos/edicao-imovel.mp4', poster: '/images/home/edicao-imovel.webp', alt: 'Vídeo vertical: um terreno vazio vira projeto, casa pronta e a vida dentro dela' },
-  { src: '/videos/destrave.mp4', poster: '/images/servicos/destrave-v.webp', alt: 'Vídeo vertical: chamada para o programa Destrave Sistêmico' },
+export const demonstracao = [
+  { id: 'demonstracao-1-minuto', nome: 'Vários estilos em 1 minuto', alt: 'Demonstração de 1 minuto com vários especialistas e estilos' },
+  { id: 'professor-geografia', nome: 'Mapa e filme de época', alt: 'Professor de geografia explica o Dia D com mapas' },
+  { id: 'professor-matematica', nome: 'Lousa animada', alt: 'Professor de matemática explica a área do círculo na lousa' },
+  { id: 'treinadora-corrida', nome: 'Letras grandes e ritmo', alt: 'Treinadora de corrida ensina a começar a correr' },
+  { id: 'paisagista', nome: 'Aquarela', alt: 'Paisagista monta um jardim em camadas' },
 ];
