@@ -51,7 +51,7 @@ export const solutions = [
   {
     id: 'posicionamento', kicker: 'Estratégia de posicionamento digital', title: 'Ser bom não basta se ninguém percebe',
     text: 'Organizamos o que você diz, mostra e oferece, para o cliente certo entender o seu valor e saber como chegar até você. Para especialistas, empresas e prestadores de serviços.',
-    cta: 'Quero me posicionar', href: W('Olá! Quero conversar com a Quantum sobre o posicionamento digital do meu negócio.'), rgb: '168, 40, 66',
+    cta: 'Quero me posicionar', href: '/posicionamento-digital', rgb: '168, 40, 66',
   },
   {
     id: 'outras', kicker: 'Outras soluções digitais', title: 'Você traz a ideia, a gente dá forma',
@@ -84,7 +84,7 @@ const ig = 'Olá! Vim pelo Instagram. ';
 export const bioCards = [
   { id: 'imoveis', guide: 'Trabalha com imóveis?', title: 'Desperte o desejo do seu comprador', cta: 'Quero vender meus imóveis', href: '/solucoes-para-imobiliarias', rgb: '226, 120, 50' },
   { id: 'hotel', guide: 'Tem hotel, pousada ou Airbnb?', title: 'Posicione sua hospedagem de forma estratégica para vender mais', cta: 'Quero atrair hóspedes', href: '/solucoes-para-hospedagem', rgb: '232, 178, 20' },
-  { id: 'posicao', guide: 'É especialista ou tem uma empresa?', title: 'Posicione seu negócio no digital e seja visto pelo valor que tem', cta: 'Quero me posicionar', href: W(`${ig}Quero conversar sobre o posicionamento digital do meu negócio.`), rgb: '190, 48, 78' },
+  { id: 'posicao', guide: 'É especialista ou tem uma empresa?', title: 'Posicione seu negócio no digital e seja visto pelo valor que tem', cta: 'Quero me posicionar', href: '/posicionamento-digital', rgb: '190, 48, 78' },
   { id: 'outras', guide: 'Precisa de outra solução?', title: 'Site, página de vendas e edição de vídeos', cta: 'Ver possibilidades', href: '/outros-servicos', rgb: '201, 160, 99' },
   { id: 'quantum', guide: 'Quer saber quem somos?', title: 'Conheça a Quantum', cta: 'Visitar o site', href: '/', rgb: '255, 255, 255' },
 ];
