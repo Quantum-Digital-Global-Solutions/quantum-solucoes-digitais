@@ -9,10 +9,10 @@
   for (const k in window.ARQ) alvos.push([window.ARQ, k]);
   for (const k of ['PERTO', 'LUZ', 'LUZA', 'LUZB', 'MOVEIS']) if (window[k]) {
     /* luz e móveis vêm compactados (.bin); navegador antigo usa a versão .json */
-    if (!window.DecompressionStream) window[k] = window[k].replace(/\.bin$/, '.json');
+    if (!window.DecompressionStream) window[k] = window[k].replace(/\.bin$/, '.json?v=3');
     alvos.push([window, k]);
   }
-  const peso = (u) => TAM[u.split('/').pop()] || 5e4;
+  const peso = (u) => TAM[u.split('/').pop().split('?')[0]] || 5e4;
   const total = alvos.reduce((s, [o, k]) => s + peso(o[k]), 0), feito = alvos.map(() => 0);
   const soma = () => mostra((feito.reduce((a, b) => a + b, 0) / total) * 0.85);
   const baixa = async ([o, k], i) => {
