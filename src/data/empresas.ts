@@ -78,7 +78,8 @@ export interface Estrategia {
 }
 export interface Fechamento {
   cta: { label: string; href: string }; etapas: TD[]; chamada: [string, string]; preco: { vista: string; vezes: string; parcela: string[]; itens: string[] }; duvidas: QR[];
-  casos: { nome: string; area?: string; grande?: boolean; texto: string; web: { src: string; alt: string }; cels: { src: string; alt: string; w: number; h: number; leg: string }[]; nota: string }[];
+  oferta?: string;
+  casos?: { nome: string; area?: string; grande?: boolean; texto: string; web: { src: string; alt: string }; cels: { src: string; alt: string; w: number; h: number; leg: string }[]; nota: string }[];
 }
 export const abertura = {
   nome: 'Posicionamento Digital Estratégico para Empresas',

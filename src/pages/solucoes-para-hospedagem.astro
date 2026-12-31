@@ -1,66 +1,35 @@
 ---
-/**
- * Soluções para Hospedagem — ordem aprovada em site-novo.md:
- * Hero · Impacto da presença digital · Autoridade · Três caminhos · Jornada e operação · CTA final.
- * Hero: ds3.html · restante: ds2.html. Fatos e preços: briefing-quantum.md §4.1.
- */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HospHero from '../components/hospedagem/HospHero.astro';
-import HospImpact from '../components/hospedagem/HospImpact.astro';
-import HospAuthority from '../components/hospedagem/HospAuthority.astro';
-import HospPaths from '../components/hospedagem/HospPaths.astro';
-import HospJourney from '../components/hospedagem/HospJourney.astro';
-import HospFinalCta from '../components/hospedagem/HospFinalCta.astro';
-import { PAGE, paths } from '../data/hospedagem';
+/** Posicionamento digital para hospedagens. Conteúdo em src/data/posicionamento-hospedagem.ts. */
+import Pagina from '../components/posicionamento/Pagina.astro';
+import Abertura from '../components/posicionamento/Abertura.astro';
+import Espaco from '../components/posicionamento/Espaco.astro';
+import Estrategia from '../components/posicionamento/Estrategia.astro';
+import Fechamento from '../components/posicionamento/Fechamento.astro';
+import Celular from '../components/posicionamento/Celular.astro';
+import Jornada from '../components/hospedagem/Jornada.astro';
+import Trajetoria from '../components/hospedagem/Trajetoria.astro';
+import Sitio from '../components/hospedagem/Sitio.astro';
+import Relato from '../components/hospedagem/Relato.astro';
+import Outras from '../components/hospedagem/Outras.astro';
+import { vagar } from '../data/ficticias';
 import { SITE } from '../data/site';
+import { PAGE, abertura, espaco, estrategia, fechamento } from '../data/posicionamento-hospedagem';
 
-/** Dados estruturados espelham apenas o conteúdo visível (sem preços, métricas ou avaliações). */
-const origin = new URL(PAGE.canonical).origin;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${origin}/#organization`,
-      name: SITE.name,
-      url: `${origin}/`,
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${PAGE.canonical}#webpage`,
-      url: PAGE.canonical,
-      name: PAGE.title,
-      description: PAGE.description,
-      inLanguage: SITE.lang,
-      isPartOf: { '@id': `${origin}/#organization` },
-      about: { '@id': `${PAGE.canonical}#service` },
-    },
-    {
-      '@type': 'Service',
-      '@id': `${PAGE.canonical}#service`,
-      name: 'Soluções para hospedagem',
-      description: PAGE.description,
-      provider: { '@id': `${origin}/#organization` },
-      audience: { '@type': 'Audience', audienceType: 'Hotéis, pousadas, imóveis de temporada e Airbnb' },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Soluções para hospedagem',
-        itemListElement: paths.items.map((p) => ({
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: p.title, description: p.subtitle },
-        })),
-      },
-    },
-  ],
+const dados = {
+  '@context': 'https://schema.org', '@type': 'Service', name: abertura.nome, description: PAGE.description, url: PAGE.canonical,
+  provider: { '@type': 'Organization', name: SITE.name, url: new URL('/', PAGE.canonical).href },
+  audience: { '@type': 'Audience', audienceType: 'Hotéis, pousadas, imóveis de temporada e acomodações independentes' },
 };
 ---
 
-<BaseLayout title={PAGE.title} description={PAGE.description} canonical={PAGE.canonical}>
-  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
-  <HospHero />
-  <HospImpact />
-  <HospAuthority />
-  <HospPaths />
-  <HospJourney />
-  <HospFinalCta />
-</BaseLayout>
+<Pagina title={PAGE.title} description={PAGE.description} canonical={PAGE.canonical} dados={dados} exemplo="vagar">
+  <Abertura a={abertura}><Celular m={vagar} slot="perfil" tela="perfil" /><Celular m={vagar} slot="link" tela="link" /></Abertura>
+  <Jornada />
+  <Espaco e={espaco} />
+  <Trajetoria />
+  <Estrategia c={estrategia}><Celular m={vagar} tela="perfil" /><Celular m={vagar} tela="link" /></Estrategia>
+  <Fechamento c={fechamento}>
+    <Fragment slot="projetos"><Sitio /><Relato /></Fragment>
+    <Outras slot="extras" />
+  </Fechamento>
+</Pagina>

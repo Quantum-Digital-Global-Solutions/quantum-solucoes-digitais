@@ -1,0 +1,58 @@
+---
+/** Celular de uma empresa fictícia: perfil do Instagram ou página do link da bio. Tudo em cqw: a largura vem de --pw, no pai. Marcas em src/data/ficticias.ts. */
+import type { Marca } from '../../data/ficticias';
+interface Props { m: Marca; tela: 'perfil' | 'link' }
+const { m, tela } = Astro.props;
+const fundo = (f: [string, string, string?]) => `background-image:url(${f[0]});background-position:${f[1]};background-size:${f[2] ?? '260%'}`;
+const icone: Record<string, string> = {
+  planta: 'M4 4h16v16H4zM4 11h16M9 7.5h2M9 14.5h2', serra: 'M3 17 14 6l4 4L7 21H3zM12 8l4 4', lista: 'M5 6h14M5 12h10M5 18h6', duvida: 'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18v.1',
+  cama: 'M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5v.1', xicara: 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 5h-2M9 3v3M12.5 3v3', mapa: 'M12 21s6-5.5 6-10.5a6 6 0 0 0-12 0C6 15.5 12 21 12 21zM12 10.5v.1',
+};
+---
+<div class:list={['veio', tela]} aria-hidden="true"><div class="t">
+  {tela === 'perfil' ? (
+    <>
+      <p class="u">{m.usuario}</p>
+      <div class="bio" data-p="0"><span class="av">{m.nome}</span><p><b>{m.titulo}</b>{m.bio[0]}<br />{m.bio[1]}</p></div>
+      <p class="lk" data-p="1">{m.chamada[0]}<b>{m.chamada[1]}</b></p>
+      <ul class="ds" data-p="3">{m.destaques.map(([i, d]) => <li><i><svg viewBox="0 0 24 24"><path d={icone[i]} /></svg></i>{d}</li>)}</ul>
+      <div class="gr fx" data-p="2">{m.fixos.map((f) => f.foto ? <span style={fundo(f.foto)}><b>{f.t}</b></span> : <span class="c1"><b>{f.t}</b></span>)}</div>
+      <div class="gr" data-p="x">{m.feed.map((f) => f.foto ? <span style={fundo(f.foto)}></span> : <span class={f.cor}><b>{f.t}</b></span>)}</div>
+    </>
+  ) : (
+    <>
+      <div class="cp" style={`background-image:url(${m.capa[0]});background-position:${m.capa[1]}`}><span>{m.nome}</span></div>
+      <h4>{m.link.titulo}</h4>
+      <p class="s">{m.link.texto}</p>
+      {m.link.botoes.map((b, k) => <p class:list={['bt', { pr: !k }]}>{b}</p>)}
+    </>
+  )}
+</div></div>
+<style>
+  .veio { width: var(--pw, 280px); container-type: inline-size; aspect-ratio: 390 / 800; border-radius: calc(var(--pw, 280px) * 0.14); background: #0b0b0c; padding: calc(var(--pw, 280px) * 0.026); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 30px 70px rgba(0, 0, 0, 0.4); color: var(--tinta); text-align: left; }
+  .t { height: 100%; overflow: hidden; border-radius: calc(var(--pw, 280px) * 0.115); background: #fff; font-size: 3.7cqw; line-height: 1.35; letter-spacing: -0.01em; }
+  .link .t { background: var(--papel); }
+  .u { padding: 7cqw 5cqw 3cqw; font-size: 4.8cqw; font-weight: 600; }
+  .bio { display: grid; grid-template-columns: 19cqw 1fr; gap: 4cqw; align-items: center; padding: 1.5cqw 5cqw; }
+  .av { display: grid; place-items: center; width: 19cqw; height: 19cqw; border-radius: 50%; background: var(--tinta); color: var(--papel); font: 600 5.4cqw 'Instrument Sans', var(--font); letter-spacing: -0.05em; }
+  .bio b, .lk b { display: block; font-weight: 600; }
+  .lk { margin: 1.5cqw 5cqw 0; padding: 2.4cqw 3.5cqw; border-radius: 2.6cqw; background: var(--papel); }
+  .lk b { color: var(--forte); }
+  .ds { display: flex; justify-content: space-between; padding: 4cqw 5cqw 3cqw; text-align: center; font-size: 3.2cqw; }
+  .ds i { display: grid; place-items: center; width: 16cqw; height: 16cqw; margin: 0 auto 1.2cqw; border-radius: 50%; background: var(--tinta); box-shadow: 0 0 0 0.7cqw #fff, 0 0 0 1.1cqw var(--fio); }
+  .ds svg { width: 8cqw; fill: none; stroke: var(--papel); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .gr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6cqw; }
+  .gr + .gr { margin-top: 0.6cqw; }
+  .gr span { position: relative; aspect-ratio: 4 / 5; display: flex; align-items: flex-end; padding: 2.2cqw; background-size: 260%; color: #fff; }
+  .gr span:has(b):not(.c1):not(.c2) { box-shadow: inset 0 -22cqw 14cqw -8cqw rgba(20, 8, 2, 0.85); }
+  .gr b { font: 600 3.7cqw/1.08 'Instrument Sans', var(--font); letter-spacing: -0.035em; }
+  .fx span::after { content: ''; position: absolute; right: 2cqw; top: 2cqw; width: 3cqw; height: 3cqw; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #fff; }
+  .gr .c1 { background: var(--forte); }
+  .gr .c2 { background: var(--claro); color: var(--tinta); }
+  .cp { height: 58cqw; display: grid; place-items: end center; background-size: cover; }
+  .cp span { translate: 0 45%; display: grid; place-items: center; width: 23cqw; height: 23cqw; border-radius: 50%; background: var(--tinta); color: var(--papel); font: 600 6.6cqw 'Instrument Sans', var(--font); letter-spacing: -0.05em; }
+  h4 { margin: 15cqw 7cqw 0; font: 600 7.4cqw/1.05 'Instrument Sans', var(--font); letter-spacing: -0.045em; text-align: center; text-wrap: balance; }
+  .s { margin: 3cqw 7cqw 6cqw; text-align: center; font-size: 4cqw; }
+  .bt { margin: 0 6cqw 2.8cqw; padding: 4cqw; border-radius: 3cqw; background: #fff; text-align: center; font-size: 4.1cqw; font-weight: 600; }
+  .bt.pr { background: var(--forte); color: #fff; }
+</style>

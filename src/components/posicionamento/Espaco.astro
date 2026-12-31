@@ -1,6 +1,6 @@
 ---
 /** "É nesse espaço que a Quantum atua". */
-interface Props { e: { titulo: string; textos: string[]; atuacao: string[] } }
+interface Props { e: { titulo: string; textos: string[]; atuacao?: string[] } }
 const { e } = Astro.props;
 ---
 <section class="section rot" data-tone="0" aria-labelledby="rot-t">
@@ -8,7 +8,7 @@ const { e } = Astro.props;
     <h2 class="tt" id="rot-t" data-split>{e.titulo}</h2>
     {e.textos.map((t) => <p class="sb rv">{t}</p>)}
     <p class="esp rv">É nesse espaço que a Quantum atua</p>
-    <ol class="atua rv">{e.atuacao.map((a) => <li>{a}</li>)}</ol>
+    {e.atuacao && <ol class="atua rv">{e.atuacao.map((a) => <li>{a}</li>)}</ol>}
   </div>
 </section>
 <style>

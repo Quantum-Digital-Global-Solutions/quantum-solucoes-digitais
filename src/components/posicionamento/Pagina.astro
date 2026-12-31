@@ -1,16 +1,17 @@
 ---
 /** Moldura comum das páginas de posicionamento (empresas e especialistas). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-interface Props { title: string; description: string; exemplo?: 'marina' }
-const { title, description, exemplo } = Astro.props;
+interface Props { title: string; description: string; exemplo?: 'marina' | 'vagar'; canonical?: string; dados?: object }
+const { title, description, exemplo, canonical, dados } = Astro.props;
 ---
-<BaseLayout title={title} description={description}><div class:list={['emp', exemplo]}><slot /></div></BaseLayout>
+<BaseLayout title={title} description={description} canonical={canonical}>{dados && <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(dados)} />}<div class:list={['emp', exemplo]}><slot /></div></BaseLayout>
 
 <style is:global>
   @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
   /* cores do material do exemplo: a página em si fica sempre neutra */
-  .emp { --papel: #f3ebdf; --tinta: #3d2314; --marca: #8a5230; --fio: #d3c1a8; --grifo: #e9c9a0; --pilha1: #dccdb8; --pilha2: #c6b49b; }
+  .emp { --papel: #f3ebdf; --tinta: #3d2314; --marca: #8a5230; --fio: #d3c1a8; --grifo: #e9c9a0; --pilha1: #dccdb8; --pilha2: #c6b49b; --forte: #9a4a1f; --claro: #e2d2bd; }
   .emp.marina { --papel: #f1f2ee; --tinta: #12362a; --marca: #2f6b55; --fio: #cdd1c7; --grifo: #c9e0d1; --pilha1: #dcded6; --pilha2: #c3c7bc; }
+  .emp.vagar { --papel: #f4f1ec; --tinta: #1d2f3d; --marca: #a24f22; --fio: #d3cdc3; --grifo: #f3d2a6; --pilha1: #dfdad1; --pilha2: #c8c1b5; --forte: #b4551f; --claro: #d9e0e4; }
   @media (min-width: 861px) { body .emp .container { width: min(100% - clamp(48px, 7vw, 128px), 1680px); } }
   .emp .tt { font-size: clamp(2.125rem, 4.3vw, 4.75rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; text-align: center; text-wrap: balance; }
   .emp .sb { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.35vw, 1.5rem); line-height: 1.5; text-align: center; text-wrap: pretty; }

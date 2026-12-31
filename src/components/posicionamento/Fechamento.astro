@@ -14,10 +14,11 @@ const { cta, etapas, preco, duvidas } = c;
   </div>
 </section>
 
+<slot name="projetos">
 <section class="section cas" data-tone="0" aria-labelledby="cas-t">
   <div class="container">
     <h2 class="tt" id="cas-t" data-split>Conheça nosso trabalho na prática</h2>
-    {c.casos.map((k) => (
+    {c.casos?.map((k) => (
       <article class:list={['sitio rv', { um: k.cels.length === 1, grande: k.grande }]}>
         <div class="tx"><h3>{k.nome}</h3>{k.area && <p class="ar">{k.area}</p>}<p>{k.texto}</p></div>
         <div class="ob">
@@ -29,12 +30,13 @@ const { cta, etapas, preco, duvidas } = c;
     ))}
   </div>
 </section>
+</slot>
 
 <section class="section pre" id="investimento" data-tone="1" aria-labelledby="pre-t">
   <div class="container">
     <h2 class="tt" id="pre-t" data-split>{c.chamada[0]}<br /> {c.chamada[1]}</h2>
     <div class="ficha rv">
-      <div class="det"><h3>Posicionamento Digital Estratégico</h3><ul>{preco.itens.map((i) => <li><Icon name="check" />{i}</li>)}</ul></div>
+      <div class="det"><h3>{c.oferta ?? 'Posicionamento Digital Estratégico'}</h3><ul>{preco.itens.map((i) => <li><Icon name="check" />{i}</li>)}</ul></div>
       <div class="val">
         <p class="vz">{preco.vezes}</p>
         <p class="n"><small>R$</small>{preco.parcela[0]}<sup>{preco.parcela[1]}</sup></p>
@@ -42,6 +44,7 @@ const { cta, etapas, preco, duvidas } = c;
         <a class="go w" href={cta.href} target="_blank" rel="noopener" data-mag>{cta.label} <Icon name="arrow" /></a>
       </div>
     </div>
+    <slot name="extras" />
     <h2 class="tt fq" id="duvidas">Dúvidas frequentes</h2>
     <div class="faq">{duvidas.map((d) => <details name="duvidas"><summary>{d.q}<span aria-hidden="true" /></summary><p>{d.r}</p></details>)}</div>
     <p class="acao"><a class="go" href={cta.href} target="_blank" rel="noopener" data-mag>{cta.label} <Icon name="arrow" /></a></p>

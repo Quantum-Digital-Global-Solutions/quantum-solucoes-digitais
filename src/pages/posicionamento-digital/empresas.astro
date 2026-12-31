@@ -6,14 +6,15 @@ import Mercado from '../../components/posicionamento/Mercado.astro';
 import Espaco from '../../components/posicionamento/Espaco.astro';
 import Estrategia from '../../components/posicionamento/Estrategia.astro';
 import Fechamento from '../../components/posicionamento/Fechamento.astro';
-import Veio from '../../components/posicionamento/Veio.astro';
+import Celular from '../../components/posicionamento/Celular.astro';
+import { veio } from '../../data/ficticias';
 import { PAGE, abertura, espaco, estrategia, fechamento } from '../../data/empresas';
 ---
 
 <Pagina title={PAGE.title} description={PAGE.description}>
-  <Abertura a={abertura}><Veio slot="perfil" tela="perfil" /><Veio slot="link" tela="link" /></Abertura>
+  <Abertura a={abertura}><Celular m={veio} slot="perfil" tela="perfil" /><Celular m={veio} slot="link" tela="link" /></Abertura>
   <Mercado />
   <Espaco e={espaco} />
-  <Estrategia c={estrategia}><Veio tela="perfil" /><Veio tela="link" /></Estrategia>
+  <Estrategia c={estrategia}><Celular m={veio} tela="perfil" /><Celular m={veio} tela="link" /></Estrategia>
   <Fechamento c={fechamento} />
 </Pagina>

@@ -1,0 +1,38 @@
+---
+/** Sítio Hotel & Eventos: o site inteiro passando e, embaixo, cada ferramenta em um celular. */
+import Phone from '../home/Phone.astro';
+import { sitio } from '../../data/posicionamento-hospedagem';
+---
+<section class="section sit" data-tone="0" aria-labelledby="sit-t">
+  <div class="container">
+    <h2 class="tt" id="sit-t" data-split>Da estratégia à prática</h2>
+    <div class="qd rv">
+      <div class="topo">
+        <div class="tx"><h3>Sítio Hotel & Eventos</h3><p>Experiência em gestão hoteleira e desenvolvimento de soluções digitais aplicadas a uma operação real.</p></div>
+        <div class="web"><p aria-hidden="true"><i /><i /><i /></p><div><img src="/images/servicos/sitio.webp" alt="Site do Sítio Hotel, do topo ao rodapé" width="1440" height="4600" loading="lazy" decoding="async" /></div></div>
+      </div>
+      <div class="cels" tabindex="0" role="group" aria-label="Ferramentas do Sítio Hotel">{sitio.map((s) => <figure><Phone src={s.src} alt={s.alt} w={1170} h={2007} /><figcaption>{s.t}</figcaption></figure>)}</div>
+      <small>O posicionamento inclui o Instagram e o link da bio. As outras soluções são contratadas separadamente</small>
+    </div>
+  </div>
+</section>
+<style>
+  .sit { background: #000; color: #fafafa; }
+  .qd { margin-top: clamp(2.5rem, 4.4vw, 4.5rem); padding: clamp(24px, 3.6vw, 68px); border-radius: 28px; background: #1b1b1c; }
+  .topo { display: grid; grid-template-columns: 0.62fr 1.38fr; gap: clamp(28px, 3.4vw, 64px); align-items: center; }
+  h3 { font-size: clamp(2rem, 3.6vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
+  .tx p { margin-top: 1rem; font-size: clamp(1.0625rem, 1.3vw, 1.4375rem); line-height: 1.5; text-wrap: pretty; }
+  .web { overflow: hidden; border-radius: 14px; background: #111; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 30px 70px rgba(0, 0, 0, 0.35); }
+  .web > p { display: flex; gap: 6px; padding: 10px 14px; } i { width: 8px; height: 8px; border-radius: 50%; background: #5a5a5a; }
+  .web > div { aspect-ratio: 1440 / 900; overflow: hidden; } .web img { display: block; width: 100%; height: auto; }
+  @media (prefers-reduced-motion: no-preference) { .web img { animation: desce 38s 2s ease-in-out infinite alternate; } @keyframes desce { 0%, 8% { transform: none; } 92%, to { transform: translateY(calc(-100% * 3700 / 4600)); } } }
+  .cels { --pw: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 2.2vw, 44px); margin-top: clamp(32px, 4vw, 76px); container-type: inline-size; }
+  .cels figure { --pw: 17cqw; display: grid; justify-items: center; }
+  figcaption { margin-top: 14px; text-align: center; font-size: clamp(1rem, 1.2vw, 1.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; }
+  small { display: block; margin-top: clamp(20px, 2.4vw, 40px); text-align: center; font-size: 0.875rem; line-height: 1.45; color: #c4c4c4; text-wrap: balance; }
+  @media (max-width: 1000px) { .topo { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    .cels { display: flex; gap: 16px; margin-inline: -24px; padding-inline: 24px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 24px; }
+    .cels figure { --pw: 50vw; flex: none; scroll-snap-align: start; }
+  }
+</style>

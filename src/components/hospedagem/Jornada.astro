@@ -1,0 +1,95 @@
+---
+/** A jornada digital do hóspede: meia hora, cinco paradas. O movimento vem do motor [data-ciclo] de Estrategia.astro. */
+import { jornada } from '../../data/posicionamento-hospedagem';
+const Q = '/images/home/quarto-desejo.webp', C = '/images/home/quarto-comum.webp', F = '/images/home/imovel-quarto.webp';
+---
+<section class="section jor" data-tone="1" aria-labelledby="jor-t">
+  <div class="container">
+    <h2 class="tt" id="jor-t" data-split>A experiência do seu hóspede começa muito antes do check-in</h2>
+    <p class="sb rv">Antes de reservar, seu potencial hóspede pesquisa, compara acomodações, observa fotografias, consulta avaliações e busca informações em diferentes plataformas. Cada um desses pontos de contato influencia sua decisão.</p>
+    <div class="cx rv" data-ciclo="4200" data-k="0">
+      <div class="lin">{jornada.map((j, k) => <button type="button" data-b aria-pressed={k ? 'false' : 'true'}><time>{j.h}</time><b>{j.t}</b></button>)}</div>
+      <div class="palco">
+        <div class="v bus" data-v>
+          <p class="barra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4" /></svg>pousada na serra para casal</p>
+          {[[F, 'Pousada A', 'Hospedagem na serra'], [Q, 'Vagar', 'Seis quartos com varanda para o vale'], [C, 'Pousada B', 'Quartos confortáveis']].map(([i, n, d]) => <div class:list={['r', { sim: n === 'Vagar' }]}><span class="ft" style={`background-image:url(${i})`} /><p><b>{n}</b>{d}</p></div>)}
+        </div>
+        <div class="v com" data-v>
+          {[[F, 'Pousada A', ['Ótima localização', 'Quartos completos', 'Café da manhã']], [Q, 'Vagar', ['Varanda para o vale', 'Só seis quartos', 'Café servido no quarto']], [C, 'Pousada B', ['Ambiente familiar', 'Quartos confortáveis', 'Bom atendimento']]].map(([i, n, l]) => <div class:list={['cd', { sim: n === 'Vagar' }]}><span class="ft" style={`background-image:url(${i})`} /><b>{n}</b><ul>{(l as string[]).map((x) => <li>{x}</li>)}</ul></div>)}
+        </div>
+        <div class="v fot" data-v>
+          <figure style={`background-image:url(${C})`}><figcaption>Um quarto</figcaption></figure>
+          <figure style={`background-image:url(${Q})`}><figcaption>O mesmo quarto, com vontade de estar nele</figcaption></figure>
+        </div>
+        <div class="v ava" data-v>
+          <div><p class="q">A vista é ainda mais bonita do que nas fotos. Já escolhemos a data para voltar.</p><p class="re"><b>Resposta da pousada</b>Que alegria ler isso. No inverno, a neblina cobre o vale inteiro. Esperamos vocês.</p></div>
+          <div><p class="q">Chegamos à noite e tivemos dificuldade com a estrada.</p><p class="re"><b>Resposta da pousada</b>Você tem razão. Agora enviamos um vídeo do caminho para todos os hóspedes antes da chegada.</p></div>
+        </div>
+        <div class="v res" data-v style={`background-image:url(${Q})`}>
+          <div class="fic"><b>Vagar</b><p>Quarto com varanda para o vale</p><dl><div><dt>Chegada</dt><dd>Sexta, 14h</dd></div><div><dt>Saída</dt><dd>Domingo, 12h</dd></div></dl><p class="bt">Reservar direto com a pousada</p><p class="du">Ficou com dúvida? Fale com a gente</p></div>
+        </div>
+      </div>
+      <div class="leg" aria-live="off">{jornada.map((j, k) => <p class:list={{ on: !k }} data-l={k}>{j.d}</p>)}</div>
+      <small>Simulação ilustrativa, com hospedagens fictícias</small>
+    </div>
+    <p class="fecho rv">Sua presença digital precisa despertar desejo, transmitir confiança, comunicar seus diferenciais e facilitar o caminho até a reserva</p>
+  </div>
+</section>
+<style>
+  .jor { background: #f5f5f5; color: #0a0a0a; }
+  .cx { margin-top: clamp(2.5rem, 4.4vw, 4.5rem); padding: clamp(16px, 2.4vw, 44px); border-radius: 28px; background: #0a0a0a; color: #fff; }
+  /* linha do tempo */
+  .lin { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .lin button { position: relative; padding: 24px 12px 0 0; text-align: left; color: #b4b4b4; transition: color 0.4s; }
+  .lin button::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: #4a4a4d; }
+  .lin button::after { content: ''; position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #6a6a6e; box-shadow: 0 0 0 5px #0a0a0a; transition: background 0.4s, scale 0.4s var(--ease-emphasis); }
+  .lin [aria-pressed='true'] { color: #fff; } .lin [aria-pressed='true']::after { background: #fff; scale: 1.25; } .lin button:hover { color: #fff; }
+  .lin time { display: block; font-size: clamp(0.9375rem, 1.05vw, 1.125rem); }
+  .lin b { display: block; margin-top: 2px; font-size: clamp(1.125rem, 1.6vw, 1.75rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; }
+
+  .palco { position: relative; height: clamp(380px, 33vw, 620px); margin-top: clamp(18px, 2vw, 34px); overflow: hidden; border-radius: 20px; background: #f2f2f0; color: #0a0a0a; }
+  .v { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s; }
+  .v.on { opacity: 1; visibility: visible; transition: opacity 0.6s; }
+  .ft { display: block; border-radius: 12px; background: center / cover; }
+  .bus { display: flex; flex-direction: column; gap: 12px; padding: clamp(14px, 2vw, 36px); }
+  .barra { display: flex; align-items: center; gap: 12px; padding: clamp(12px, 1.2vw, 20px) 20px; border-radius: 99px; background: #fff; font-size: clamp(1.0625rem, 1.4vw, 1.5rem); letter-spacing: -0.02em; }
+  .barra svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .r { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(96px, 15vw, 280px) 1fr; gap: clamp(14px, 1.6vw, 28px); align-items: center; padding: 10px; border-radius: 16px; background: #fff; transition: opacity 0.6s 0.8s, box-shadow 0.6s 0.8s; }
+  .r .ft { height: 100%; }
+  .r p { font-size: clamp(1rem, 1.25vw, 1.375rem); line-height: 1.35; letter-spacing: -0.015em; } .r b { display: block; font-size: 1.2em; font-weight: 600; letter-spacing: -0.03em; }
+  .com { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1vw, 18px); padding: clamp(14px, 2vw, 36px); }
+  .cd { display: flex; flex-direction: column; min-width: 0; padding: clamp(8px, 0.8vw, 14px); border-radius: 18px; background: #fff; transition: opacity 0.6s 0.8s, box-shadow 0.6s 0.8s; }
+  .cd .ft { flex: 1; min-height: 0; }
+  .cd > b { margin-top: 14px; font-size: clamp(1.125rem, 1.6vw, 1.75rem); font-weight: 600; letter-spacing: -0.035em; }
+  .cd li { padding: 8px 0; border-top: 1px solid #dcdcdc; font-size: clamp(0.9375rem, 1.1vw, 1.25rem); line-height: 1.25; } .cd ul { margin-top: 8px; }
+  .on :is(.r, .cd):not(.sim) { opacity: 0.42; } .on .sim { box-shadow: 0 0 0 2px #0a0a0a; }
+  .fot { display: flex; gap: 6px; background: #0a0a0a; }
+  .fot figure { position: relative; flex: 1; border-radius: 16px; background: center / cover; transition: flex-grow 1.4s 0.7s var(--ease-emphasis); }
+  .fot.on figure:last-child { flex-grow: 2.6; }
+  .fot figcaption { position: absolute; left: 14px; bottom: 14px; right: 14px; width: fit-content; padding: 8px 16px; border-radius: 14px; background: #fff; font-size: clamp(0.9375rem, 1.1vw, 1.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  .ava { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1vw, 18px); padding: clamp(14px, 2vw, 36px); }
+  .ava > div { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: clamp(16px, 2vw, 38px); border-radius: 18px; background: #fff; }
+  .q { font-size: clamp(1.125rem, 1.9vw, 2.125rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance; }
+  .re { padding: clamp(12px, 1.2vw, 22px); border-radius: 14px; background: #f0f0ee; font-size: clamp(0.9375rem, 1.1vw, 1.25rem); line-height: 1.4; } .re b { display: block; font-weight: 600; }
+  .res { display: grid; align-items: center; justify-items: end; padding: clamp(14px, 3vw, 56px); background: 50% 40% / cover; }
+  .fic { width: min(100%, clamp(280px, 27vw, 480px)); padding: clamp(18px, 1.8vw, 34px); border-radius: 20px; background: #fff; }
+  .fic > b { font: 600 clamp(1.75rem, 2.4vw, 2.75rem)/1 'Instrument Sans', var(--font); letter-spacing: -0.055em; color: #1d2f3d; }
+  .fic p { margin-top: 6px; font-size: clamp(1rem, 1.1vw, 1.1875rem); line-height: 1.35; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; } dl div { padding: 10px 14px; border-radius: 12px; background: #f0f0ee; } dt { font-size: 0.875rem; } dd { font-weight: 600; letter-spacing: -0.02em; }
+  .fic .bt { margin-top: 14px; padding: 15px; border-radius: 99px; background: #1d2f3d; color: #fff; text-align: center; font-weight: 600; } .fic .du { text-align: center; font-size: 0.9375rem; }
+
+  .leg { display: grid; margin-top: clamp(16px, 1.8vw, 30px); font-size: clamp(1.1875rem, 1.9vw, 2.125rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2; }
+  .leg p { grid-area: 1 / 1; opacity: 0; transition: opacity 0.4s; }
+  .cx[data-k='0'] [data-l='0'], .cx[data-k='1'] [data-l='1'], .cx[data-k='2'] [data-l='2'], .cx[data-k='3'] [data-l='3'], .cx[data-k='4'] [data-l='4'] { opacity: 1; }
+  small { display: block; margin-top: 10px; font-size: 0.8125rem; color: #b4b4b4; }
+  .fecho { margin-top: clamp(2.5rem, 4.6vw, 5rem); text-align: center; text-wrap: balance; font-size: clamp(1.5rem, 2.5vw, 2.75rem); font-weight: 600; line-height: 1.14; letter-spacing: -0.04em; }
+  @media (max-width: 760px) {
+    .lin { display: flex; gap: 0; margin: -8px -16px 0; padding: 8px 16px 0; overflow-x: auto; scrollbar-width: none; }
+    .lin button { flex: none; min-width: 132px; }
+    .palco { height: 470px; }
+    .com { gap: 6px; padding: 8px; } .cd { padding: 6px 6px 8px; } .cd li { font-size: 0.8125rem; padding: 6px 0; } .cd > b { font-size: 0.9375rem; margin-top: 8px; }
+    .fot { flex-direction: column; }
+    .ava { grid-template-columns: minmax(0, 1fr); padding: 8px; } .ava > div { padding: 14px; gap: 8px; } .q { font-size: 1.0625rem; } .re { padding: 10px 12px; font-size: 0.875rem; }
+    .res { align-items: end; }
+  }
+</style>
